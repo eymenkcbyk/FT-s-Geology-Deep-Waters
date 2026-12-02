@@ -1,6 +1,6 @@
 ![FT's Geology: Deep Waters](https://raw.githubusercontent.com/eymenkcbyk/FT-s-Geology-Deep-Waters/main/docs/brand/banner-1200x400.png)
 
-[▶ Watch the trailer](TRAILER_URL)
+[▶ Watch the trailer](https://youtu.be/1TttrFN6SZA)
 
 # The sea goes on below the shelf.
 
