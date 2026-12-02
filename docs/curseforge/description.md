@@ -111,7 +111,6 @@ or a submarine.
 
 ## 💚 Support the project
 
-Deep Waters is free and open source under the GPL-3.0. If you enjoy it and want to support its development, you can
-donate here: DONATE_URL. Thank you!
+Deep Waters is free and open source under the GPL-3.0. Bug reports, ideas and pull requests are welcome on GitHub.
 
 **Source code and issues:** https://github.com/eymenkcbyk/FT-s-Geology-Deep-Waters

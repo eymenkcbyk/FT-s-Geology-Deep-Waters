@@ -13,7 +13,6 @@ meet 99 sea creatures and seven mythic bosses, and find wrecks, lighthouses and 
 ⬇ Download on CurseForge: CURSEFORGE_URL
 📖 Wiki: https://eymenkcbyk.github.io/FT-s-Geology-Deep-Waters/wiki.html
 💻 Source code (GPL-3.0): https://github.com/eymenkcbyk/FT-s-Geology-Deep-Waters
-💚 Support the project: DONATE_URL
 
 Minecraft 1.20.1 · Forge · requires FT's Geology and GeckoLib
 

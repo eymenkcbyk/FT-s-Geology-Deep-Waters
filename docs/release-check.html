@@ -44,11 +44,11 @@ ol{margin:0;padding-left:22px;display:grid;gap:6px}
 <section>
   <h2>Yayından önce yapılması gerekenler</h2>
   <p>Bunların hepsi hesap ya da bağlantı gerektiriyor, bu yüzden senin elinde. Bağlantılar gelince hepsini tek seferde ben doldurabilirim.</p>
-  <div class="row b"><span class="tag">Engelliyor</span><h3>GitHub deposunu aç, adresini ver</h3><p><code>gradle.properties</code> içindeki <code>repo_url</code> şu an <code>CHANGE-ME</code>. Bu adres oyundaki mod listesine (kaynak ve hata bildirimi bağlantısı) gömülüyor. <code>gradlew checkRelease</code> yer tutucu kaldıkça hata veriyor; adres girilince jar yeniden derlenmeli.</p></div>
-  <div class="row b"><span class="tag">Engelliyor</span><h3>Bağış bağlantısı</h3><p>Ko-fi, GitHub Sponsors, Patreon ya da PayPal'dan birini aç. Bağlantı üç yere girecek: <code>.github/FUNDING.yml</code>, CurseForge açıklamasındaki <code>DONATE_URL</code>, CurseForge proje ayarlarındaki bağış alanı.</p></div>
-  <div class="row b"><span class="tag">Engelliyor</span><h3>Wiki'yi herkese açık bir yere koy</h3><p>Wiki şu an yalnızca sana açık bir Claude sayfası. En kolayı GitHub Pages: depo ayarlarında Pages'i <code>docs/</code> klasöründen yayınla, wiki <code>…github.io/fts-deepwaters/wiki.html</code> adresinde açılır. Bu adres <code>WIKI_URL</code> yerine yazılacak.</p></div>
-  <div class="row b"><span class="tag">Engelliyor</span><h3>İlk commit ve push</h3><p>Depo hazır, 1193 dosya sahnede ve commit'ini senin onayına bıraktım. Üçüncü taraf jar'lar, test dünyaları, fragman ve geliştirme çıktıları <code>.gitignore</code> ile dışarıda.</p></div>
-  <div class="row b"><span class="tag">Engelliyor</span><h3>Fragmanı izle, sonra yükle</h3><p>Ben müziği ve sesi dinleyemiyorum; yalnızca dalga biçimine ve ses yüksekliğine (−15,5 LUFS) bakabildim. Yüklemeden önce bir kez baştan sona izle. Yükledikten sonra YouTube bağlantısı açıklamadaki <code>TRAILER_URL</code> yerine yazılacak.</p></div>
+  <div class="row b"><span class="tag">Engelliyor</span><h3>Push</h3><p>İlk commit hazır, GitHub'daki depoya (SHA-256) uyduruldu ve oradaki ilk commit'in üstüne eklendi. Proje klasöründe <code>git push origin main</code> çalıştır; şifre yerine bir Personal Access Token ister.</p></div>
+  <div class="row n"><span class="tag">Sonra</span><h3>Bağış bağlantısı</h3><p>Ko-fi sonra açılacak. Şimdilik açıklamada ve YouTube metninde bağış satırı yok, <code>.github/FUNDING.yml</code> yorum halinde. Adres gelince üç yere girer: FUNDING.yml, CurseForge açıklaması ve proje ayarlarındaki bağış alanı.</p></div>
+  <div class="row b"><span class="tag">Engelliyor</span><h3>GitHub Pages'i aç</h3><p>Depo ayarlarında Pages kaynağı: <code>main</code> dalı, <code>/docs</code> klasörü. Wiki <code>https://eymenkcbyk.github.io/FT-s-Geology-Deep-Waters/wiki.html</code> adresinde açılır; açıklama ve YouTube metni bu adresi zaten kullanıyor.</p></div>
+
+  <div class="row b"><span class="tag">Engelliyor</span><h3>Fragmanı YouTube'a yükle</h3><p>Fragmanı izleyip onayladın. <code>docs/curseforge/youtube.md</code>'deki başlık, açıklama ve küçük resimle yükle. Yükledikten sonra YouTube bağlantısı açıklamadaki <code>TRAILER_URL</code> yerine yazılacak.</p></div>
   <div class="row n"><span class="tag">Öneri</span><h3>Geliştirme raporları depoda kalsın mı?</h3><p><code>PLAN.md</code>, <code>docs/qa-report.html</code>, <code>docs/review.html</code> ve <code>docs/test-guide.html</code> Türkçe iç çalışma belgeleri. Kişisel bilgi içermiyorlar ve depoda kalabilirler, ama ziyaretçi için <code>docs/dev/</code> altına almak daha düzenli olur.</p></div>
   <div class="row n"><span class="tag">Öneri</span><h3>Kaynaktan derleme</h3><p>Geology ve GeckoLib jar'ları herkese açık bir Maven deposunda olmadığından, derlemek isteyenin bunları <code>libs/</code> klasörüne elle koyması gerekiyor (README'de anlatıldı). İleride bunları CurseMaven üzerinden çekecek şekilde ayarlayabilirim.</p></div>
   <div class="row n"><span class="tag">Not</span><h3>Gerçek ortamda denenmemiş olanlar</h3><p>Özel (dedicated) sunucuda yayın jar'ı, çok oyuncu, Flowing Fluids ve Small Ships yalnızca geliştirme ortamında ya da hiç denenmedi. Bunlar test kılavuzunda madde olarak var. İlk sürümü CurseForge'da <b>Beta</b> olarak işaretlemeni öneririm.</p></div>
@@ -60,7 +60,7 @@ ol{margin:0;padding-left:22px;display:grid;gap:6px}
   <div class="row d"><span class="tag">Depo</span><h3>README, değişiklik günlüğü, Gradle wrapper</h3><p>Proje kökündeki artık klasörler silindi. Bilgisayarına özel Java yolu kullanıcı Gradle ayarına taşındı, depoda kişisel bilgi kalmadı. Jar adı <code>fts-deepwaters-1.20.1-0.1.0.jar</code>.</p></div>
   <div class="row d"><span class="tag">Marka</span><h3>Deep Waters logosu</h3><p>F/T'nin geometrisi, su çizgisinde batmış harfler. Kare logo, CurseForge ikonu, banner, başlık kartı ve oyundaki mod listesi logosu (<code>tools/logo.py</code>, Noto fontları, OFL).</p></div>
   <div class="row d"><span class="tag">Sayfa</span><h3>CurseForge açıklaması ve galeri</h3><p>İngilizce açıklama, 14 galeri görseli (1920×1080, Complementary ile), başlık ve altyazılar.</p></div>
-  <div class="row d"><span class="tag">Fragman</span><h3>99 saniye, 1920×1080, özgün müzik</h3><p>Yüzeyden hendeğe bir iniş: 12 sinematik çekim, derinlik sayacı, F/T başlık kartları. Müzik ve ses efektleri sıfırdan sentezlendi (<code>tools/trailer_music.py</code>); Minecraft sesi, telifli müzik ya da Mojang logosu yok. YouTube açıklaması ve küçük resmi hazır.</p></div>
+  <div class="row d"><span class="tag">Fragman</span><h3>100 saniye, 1920×1080, özgün müzik</h3><p>Yüzeyden hendeğe bir iniş: 12 sinematik çekim, her birinde sağ altta başlık ve açıklama, sol altta derinlik sayacı, açıklamalı ara kartlar. Müzik ve ses efektleri sıfırdan sentezlendi (<code>tools/trailer_music.py</code>); Minecraft sesi, telifli müzik ya da Mojang logosu yok. YouTube açıklaması ve küçük resmi hazır.</p></div>
   <div class="row d"><span class="tag">Hata</span><h3>Yolda bulunan bir hata düzeltildi</h3><p>Shader açıkken F1 ile arayüz gizlenince derinlik karanlığı da kayboluyordu (oyun arayüz katmanlarını hiç çizmiyor). Artık karanlık arayüzden bağımsız çiziliyor.</p></div>
   <div class="row d"><span class="tag">Test</span><h3>Son sondalar temiz</h3><p>Yeni dünya varsayılan olarak Deep Waters; yapılar, <code>/locate</code>, bekçiler, işçi kolu ve matkap uçları, araçlar, bosslar, dalış modeli ve hendekler. Dokuz sondada sıfır hata.</p></div>
 </section>
@@ -88,14 +88,14 @@ ol{margin:0;padding-left:22px;display:grid;gap:6px}
     <tr><td>Özet</td><td>Takes FT's Geology's ocean down to its real depth, with realistic diving, submarines, 99 sea creatures and seven mythic bosses.</td></tr>
     <tr><td>Lisans</td><td>GNU General Public License v3.0</td></tr>
     <tr><td>Logo</td><td><code>docs/brand/icon-400.png</code></td></tr>
-    <tr><td>Bağlantılar</td><td>Source: repo adresi · Issues: repo/issues · Wiki: GitHub Pages adresi</td></tr>
+    <tr><td>Bağlantılar</td><td>Source: https://github.com/eymenkcbyk/FT-s-Geology-Deep-Waters · Issues: …/issues · Wiki: https://eymenkcbyk.github.io/FT-s-Geology-Deep-Waters/wiki.html</td></tr>
     <tr><td>Dosya</td><td>Jar, sürüm türü <b>Beta</b>, Minecraft 1.20.1, Forge, Java 17, Client + Server; değişiklik günlüğü <code>CHANGELOG.md</code></td></tr>
     <tr><td>Bağımlılıklar</td><td>Required: FT's Geology, GeckoLib · Optional: Oculus, Flowing Fluids, Immersive Aircraft, Small Ships</td></tr>
   </table></div>
   <ol>
     <li>Proje oluştur, alanları yukarıdaki gibi doldur, açıklamaya <code>description.md</code>'yi yapıştır (CurseForge Markdown kabul ediyor).</li>
     <li>Jar'ı yükle, bağımlılıkları ekle. Onaydan sonra galeri görsellerini <code>gallery.md</code>'deki sırayla ve başlıklarla yükle; ilk görseli öne çıkarılmış görsel yap.</li>
-    <li>Ayarlarda bağış bağlantısını gir. Gelir için yazar panelinden Authors Rewards Program'a katıl; açık kaynak modlar programa katılabiliyor.</li>
+    <li>Ko-fi açılınca ayarlarda bağış bağlantısını gir. Gelir için yazar panelinden Authors Rewards Program'a katıl; açık kaynak modlar programa katılabiliyor.</li>
     <li>Fragmanı YouTube'a <code>youtube.md</code>'deki başlık, açıklama ve küçük resimle yükle; bağlantısını açıklamaya ekle.</li>
   </ol>
 </section>
