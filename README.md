@@ -82,4 +82,5 @@ link on the CurseForge page are the places to do it. Thank you.
 
 ## Credits
 
-Made by Jelada Studios, on FT's Geology.
+Made by Eymen Koçbıyık.
+Thanks to Jelada Studios for FT's Geology.
