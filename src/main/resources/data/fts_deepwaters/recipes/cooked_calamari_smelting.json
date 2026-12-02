@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": {
+    "item": "fts_deepwaters:calamari"
+  },
+  "result": "fts_deepwaters:cooked_calamari",
+  "experience": 0.35,
+  "cookingtime": 200
+}

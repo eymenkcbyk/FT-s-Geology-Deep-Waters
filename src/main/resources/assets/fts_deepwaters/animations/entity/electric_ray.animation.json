@@ -1,0 +1,73 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.electric_ray.swim": {
+   "loop": true,
+   "animation_length": 1.6,
+   "bones": {
+    "wing_l": {
+     "rotation": [
+      0,
+      0,
+      "math.sin((query.anim_time / 1.6 * 1 + 0) * 360) * -12"
+     ]
+    },
+    "wingtip_l": {
+     "rotation": [
+      0,
+      0,
+      "math.sin((query.anim_time / 1.6 * 1 + 0.15) * 360) * -20"
+     ]
+    },
+    "wing_r": {
+     "rotation": [
+      0,
+      0,
+      "math.sin((query.anim_time / 1.6 * 1 + 0) * 360) * 12"
+     ]
+    },
+    "wingtip_r": {
+     "rotation": [
+      0,
+      0,
+      "math.sin((query.anim_time / 1.6 * 1 + 0.15) * 360) * 20"
+     ]
+    },
+    "tail": {
+     "rotation": [
+      0,
+      "math.sin((query.anim_time / 1.6 * 1 + 0.3) * 360) * 8",
+      0
+     ]
+    }
+   }
+  },
+  "animation.electric_ray.idle": {
+   "loop": true,
+   "animation_length": 3.5200000000000005,
+   "bones": {
+    "wingtip_l": {
+     "rotation": [
+      0,
+      0,
+      "math.sin((query.anim_time / 3.5200000000000005 * 1 + 0.15) * 360) * -5"
+     ]
+    },
+    "wingtip_r": {
+     "rotation": [
+      0,
+      0,
+      "math.sin((query.anim_time / 3.5200000000000005 * 1 + 0.15) * 360) * 5"
+     ]
+    },
+    "tail": {
+     "rotation": [
+      0,
+      "math.sin((query.anim_time / 3.5200000000000005 * 1 + 0.3) * 360) * 3",
+      0
+     ]
+    }
+   }
+  }
+ }
+}

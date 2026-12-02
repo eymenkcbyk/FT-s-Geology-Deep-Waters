@@ -1,0 +1,84 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "immersive_aircraft"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "PGP",
+          "HBH",
+          "PEP"
+        ],
+        "key": {
+          "P": {
+            "item": "fts_deepwaters:pressure_plate"
+          },
+          "G": {
+            "item": "minecraft:glass"
+          },
+          "H": {
+            "item": "immersive_aircraft:hull"
+          },
+          "B": {
+            "item": "fts_deepwaters:battery_pack"
+          },
+          "E": {
+            "item": "fts_deepwaters:electric_thruster"
+          }
+        },
+        "result": {
+          "item": "fts_deepwaters:explorer_submarine",
+          "count": 1
+        }
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "forge:not",
+          "value": {
+            "type": "forge:mod_loaded",
+            "modid": "immersive_aircraft"
+          }
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "PGP",
+          "CBC",
+          "PEP"
+        ],
+        "key": {
+          "P": {
+            "item": "fts_deepwaters:pressure_plate"
+          },
+          "G": {
+            "item": "minecraft:glass"
+          },
+          "C": {
+            "item": "minecraft:copper_block"
+          },
+          "B": {
+            "item": "fts_deepwaters:battery_pack"
+          },
+          "E": {
+            "item": "fts_deepwaters:electric_thruster"
+          }
+        },
+        "result": {
+          "item": "fts_deepwaters:explorer_submarine",
+          "count": 1
+        }
+      }
+    }
+  ]
+}

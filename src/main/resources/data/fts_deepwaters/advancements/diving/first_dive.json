@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:heart_of_the_sea"
+    },
+    "title": {
+      "translate": "advancements.fts_deepwaters.diving.first_dive.title"
+    },
+    "description": {
+      "translate": "advancements.fts_deepwaters.diving.first_dive.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "fts_deepwaters:diving/compressor"
+}

@@ -1,0 +1,5488 @@
+[
+ {
+  "id": "anchovy",
+  "name": "Hamsi",
+  "plan": "fish",
+  "archetype": "school",
+  "zone": "epi",
+  "y": [
+   63,
+   48
+  ],
+  "metres": [
+   0,
+   150
+  ],
+  "width": 0.3,
+  "height": 0.2,
+  "health": 2,
+  "speed": 1.4,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   10,
+   24
+  ],
+  "abilities": [],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   10467010,
+   5220553
+  ],
+  "cubes": 17,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 0.63,
+  "model_height": 0.34,
+  "model_width": 0.38,
+  "boss": false
+ },
+ {
+  "id": "bluefin_tuna",
+  "name": "Mavi Yüzgeçli Orkinos",
+  "plan": "fish",
+  "archetype": "pelagic",
+  "zone": "epi",
+  "y": [
+   63,
+   17
+  ],
+  "metres": [
+   0,
+   500
+  ],
+  "width": 1.0,
+  "height": 0.6,
+  "health": 30,
+  "speed": 1.6,
+  "damage": 4,
+  "aggression": 2,
+  "group": [
+   3,
+   6
+  ],
+  "abilities": [
+   "bite"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "L",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   5926790,
+   15123274
+  ],
+  "cubes": 37,
+  "texture": [
+   64,
+   64
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 2.25,
+  "model_height": 0.97,
+  "model_width": 0.88,
+  "boss": false
+ },
+ {
+  "id": "great_white",
+  "name": "Büyük Beyaz Köpekbalığı",
+  "plan": "shark",
+  "archetype": "pelagic",
+  "zone": "epi",
+  "y": [
+   63,
+   -39
+  ],
+  "metres": [
+   0,
+   1200
+  ],
+  "width": 2.2,
+  "height": 1.1,
+  "health": 80,
+  "speed": 1.2,
+  "damage": 12,
+  "aggression": 3,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "bite",
+   "smell_blood"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "XL",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   7305861,
+   2830390
+  ],
+  "cubes": 41,
+  "texture": [
+   128,
+   256
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 5.8,
+  "model_height": 1.94,
+  "model_width": 2.38,
+  "boss": false
+ },
+ {
+  "id": "humpback_whale",
+  "name": "Kambur Balina",
+  "plan": "whale",
+  "archetype": "mammal",
+  "zone": "epi",
+  "y": [
+   63,
+   9
+  ],
+  "metres": [
+   0,
+   600
+  ],
+  "width": 4.0,
+  "height": 2.2,
+  "health": 200,
+  "speed": 0.8,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   1,
+   2
+  ],
+  "abilities": [
+   "breathes_air",
+   "song"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "XL",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   4081232,
+   13225168
+  ],
+  "cubes": 12,
+  "texture": [
+   256,
+   256
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 10.86,
+  "model_height": 2.38,
+  "model_width": 7.88,
+  "boss": false
+ },
+ {
+  "id": "loggerhead",
+  "name": "İribaş Deniz Kaplumbağası (Caretta)",
+  "plan": "turtle",
+  "archetype": "reptile",
+  "zone": "kiyi",
+  "y": [
+   63,
+   43
+  ],
+  "metres": [
+   0,
+   200
+  ],
+  "width": 0.9,
+  "height": 0.45,
+  "health": 24,
+  "speed": 0.9,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "breathes_air"
+  ],
+  "prey": false,
+  "climate": "warm",
+  "size": "M",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   11039807,
+   5913118
+  ],
+  "cubes": 10,
+  "texture": [
+   64,
+   64
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 1.25,
+  "model_height": 0.41,
+  "model_width": 2.05,
+  "boss": false
+ },
+ {
+  "id": "dusky_grouper",
+  "name": "Orfoz",
+  "plan": "fish",
+  "archetype": "ambush",
+  "zone": "kiyi",
+  "y": [
+   63,
+   33
+  ],
+  "metres": [
+   0,
+   300
+  ],
+  "width": 0.9,
+  "height": 0.6,
+  "health": 26,
+  "speed": 0.8,
+  "damage": 4,
+  "aggression": 1,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "bite",
+   "home"
+  ],
+  "prey": false,
+  "climate": "warm",
+  "size": "L",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   6968128,
+   15262408
+  ],
+  "cubes": 21,
+  "texture": [
+   64,
+   64
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 1.76,
+  "model_height": 0.85,
+  "model_width": 0.75,
+  "boss": false
+ },
+ {
+  "id": "moray",
+  "name": "Müren",
+  "plan": "eel",
+  "archetype": "ambush",
+  "zone": "kiyi",
+  "y": [
+   63,
+   55
+  ],
+  "metres": [
+   0,
+   80
+  ],
+  "width": 0.5,
+  "height": 0.35,
+  "health": 18,
+  "speed": 0.7,
+  "damage": 5,
+  "aggression": 1,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "bite",
+   "home",
+   "ambush"
+  ],
+  "prey": false,
+  "climate": "warm",
+  "size": "M",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   8021552,
+   15259530
+  ],
+  "cubes": 16,
+  "texture": [
+   64,
+   32
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 1.81,
+  "model_height": 0.32,
+  "model_width": 0.25,
+  "boss": false
+ },
+ {
+  "id": "octopus",
+  "name": "Ahtapot",
+  "plan": "octopus",
+  "archetype": "cephalopod",
+  "zone": "kiyi",
+  "y": [
+   63,
+   43
+  ],
+  "metres": [
+   0,
+   200
+  ],
+  "width": 0.6,
+  "height": 0.6,
+  "health": 14,
+  "speed": 1.0,
+  "damage": 2,
+  "aggression": 1,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "ink",
+   "thief",
+   "camouflage"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "M",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   11033669,
+   15913664
+  ],
+  "cubes": 29,
+  "texture": [
+   64,
+   32
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 0.52,
+  "model_height": 1.52,
+  "model_width": 0.4,
+  "boss": false
+ },
+ {
+  "id": "cuttlefish",
+  "name": "Mürekkep Balığı",
+  "plan": "squid",
+  "archetype": "cephalopod",
+  "zone": "kiyi",
+  "y": [
+   63,
+   43
+  ],
+  "metres": [
+   0,
+   200
+  ],
+  "width": 0.45,
+  "height": 0.3,
+  "health": 10,
+  "speed": 1.0,
+  "damage": 1,
+  "aggression": 0,
+  "group": [
+   1,
+   2
+  ],
+  "abilities": [
+   "ink",
+   "flash"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   10125670,
+   15919832
+  ],
+  "cubes": 18,
+  "texture": [
+   64,
+   32
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 0.76,
+  "model_height": 0.28,
+  "model_width": 0.62,
+  "boss": false
+ },
+ {
+  "id": "parrotfish",
+  "name": "Papağan Balığı",
+  "plan": "fish",
+  "archetype": "benthic",
+  "zone": "kiyi",
+  "y": [
+   63,
+   58
+  ],
+  "metres": [
+   0,
+   50
+  ],
+  "width": 0.55,
+  "height": 0.4,
+  "health": 10,
+  "speed": 1.0,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   2,
+   5
+  ],
+  "abilities": [
+   "sand"
+  ],
+  "prey": true,
+  "climate": "warm",
+  "size": "M",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   3126156,
+   15913546
+  ],
+  "cubes": 26,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 1.02,
+  "model_height": 0.63,
+  "model_width": 0.5,
+  "boss": false
+ },
+ {
+  "id": "lionfish",
+  "name": "Aslan Balığı",
+  "plan": "fish",
+  "archetype": "ambush",
+  "zone": "kiyi",
+  "y": [
+   63,
+   46
+  ],
+  "metres": [
+   0,
+   175
+  ],
+  "width": 0.5,
+  "height": 0.45,
+  "health": 8,
+  "speed": 0.6,
+  "damage": 2,
+  "aggression": 1,
+  "group": [
+   1,
+   2
+  ],
+  "abilities": [
+   "venom_touch"
+  ],
+  "prey": false,
+  "climate": "warm",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   14243900,
+   16773862
+  ],
+  "cubes": 30,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 0.81,
+  "model_height": 0.76,
+  "model_width": 0.81,
+  "boss": false
+ },
+ {
+  "id": "stingray",
+  "name": "Dikenli Vatoz",
+  "plan": "ray",
+  "archetype": "benthic",
+  "zone": "kiyi",
+  "y": [
+   63,
+   43
+  ],
+  "metres": [
+   0,
+   200
+  ],
+  "width": 1.0,
+  "height": 0.2,
+  "health": 16,
+  "speed": 0.7,
+  "damage": 3,
+  "aggression": 1,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "sting",
+   "bury"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "M",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   8023381,
+   2762272
+  ],
+  "cubes": 9,
+  "texture": [
+   64,
+   64
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 1.68,
+  "model_height": 0.22,
+  "model_width": 1.1,
+  "boss": false
+ },
+ {
+  "id": "moon_jelly",
+  "name": "Ay Denizanası",
+  "plan": "jelly",
+  "archetype": "drifter",
+  "zone": "epi",
+  "y": [
+   63,
+   43
+  ],
+  "metres": [
+   0,
+   200
+  ],
+  "width": 0.5,
+  "height": 0.4,
+  "health": 4,
+  "speed": 0.15,
+  "damage": 1,
+  "aggression": 0,
+  "group": [
+   4,
+   12
+  ],
+  "abilities": [
+   "sting_touch",
+   "drift"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": true,
+  "egg": [
+   12375778,
+   12880584
+  ],
+  "cubes": 22,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 0.54,
+  "model_height": 0.47,
+  "model_width": 0.54,
+  "boss": false
+ },
+ {
+  "id": "man_o_war",
+  "name": "Portekiz Savaş Gemisi",
+  "plan": "man_o_war",
+  "archetype": "drifter",
+  "zone": "epi",
+  "y": [
+   63,
+   63
+  ],
+  "metres": [
+   0,
+   1
+  ],
+  "width": 0.5,
+  "height": 0.3,
+  "health": 4,
+  "speed": 0.1,
+  "damage": 4,
+  "aggression": 0,
+  "group": [
+   2,
+   6
+  ],
+  "abilities": [
+   "sting_touch",
+   "drift",
+   "surface"
+  ],
+  "prey": false,
+  "climate": "warm",
+  "size": "S",
+  "glow": false,
+  "translucent": true,
+  "egg": [
+   9087216,
+   13794008
+  ],
+  "cubes": 27,
+  "texture": [
+   64,
+   64
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 0.88,
+  "model_height": 2.56,
+  "model_width": 0.38,
+  "boss": false
+ },
+ {
+  "id": "lanternfish",
+  "name": "Fener Balığı (Miktofid)",
+  "plan": "fish",
+  "archetype": "school",
+  "zone": "meso",
+  "y": [
+   33,
+   -39
+  ],
+  "metres": [
+   300,
+   1200
+  ],
+  "width": 0.3,
+  "height": 0.2,
+  "health": 2,
+  "speed": 1.2,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   12,
+   30
+  ],
+  "abilities": [
+   "migrate",
+   "glow"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": true,
+  "translucent": false,
+  "egg": [
+   4871526,
+   8319231
+  ],
+  "cubes": 16,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 0.63,
+  "model_height": 0.28,
+  "model_width": 0.38,
+  "boss": false
+ },
+ {
+  "id": "hatchetfish",
+  "name": "Balta Balığı",
+  "plan": "fish",
+  "archetype": "school",
+  "zone": "meso",
+  "y": [
+   43,
+   9
+  ],
+  "metres": [
+   200,
+   600
+  ],
+  "width": 0.25,
+  "height": 0.3,
+  "health": 2,
+  "speed": 0.9,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   8,
+   20
+  ],
+  "abilities": [
+   "migrate",
+   "glow"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": true,
+  "translucent": false,
+  "egg": [
+   12109522,
+   9368831
+  ],
+  "cubes": 20,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 0.46,
+  "model_height": 0.51,
+  "model_width": 0.31,
+  "boss": false
+ },
+ {
+  "id": "vampire_squid",
+  "name": "Vampir Mürekkep Balığı",
+  "plan": "octopus",
+  "archetype": "cephalopod",
+  "zone": "meso",
+  "y": [
+   9,
+   -39
+  ],
+  "metres": [
+   600,
+   1200
+  ],
+  "width": 0.5,
+  "height": 0.5,
+  "health": 10,
+  "speed": 0.6,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "glow",
+   "glow_cloud"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": true,
+  "translucent": false,
+  "egg": [
+   5903908,
+   8319231
+  ],
+  "cubes": 32,
+  "texture": [
+   64,
+   32
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 0.53,
+  "model_height": 1.08,
+  "model_width": 0.69,
+  "boss": false
+ },
+ {
+  "id": "humboldt_squid",
+  "name": "Humboldt Kalamarı",
+  "plan": "squid",
+  "archetype": "cephalopod",
+  "zone": "meso",
+  "y": [
+   43,
+   1
+  ],
+  "metres": [
+   200,
+   700
+  ],
+  "width": 0.6,
+  "height": 0.4,
+  "health": 20,
+  "speed": 1.3,
+  "damage": 4,
+  "aggression": 3,
+  "group": [
+   4,
+   8
+  ],
+  "abilities": [
+   "bite",
+   "ink",
+   "flash",
+   "migrate"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "M",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   12071466,
+   16777215
+  ],
+  "cubes": 17,
+  "texture": [
+   64,
+   64
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 1.8,
+  "model_height": 0.38,
+  "model_width": 1.06,
+  "boss": false
+ },
+ {
+  "id": "siphonophore",
+  "name": "Dev Sifonofor",
+  "plan": "siphonophore",
+  "archetype": "drifter",
+  "zone": "meso",
+  "y": [
+   1,
+   -23
+  ],
+  "metres": [
+   700,
+   1000
+  ],
+  "width": 0.5,
+  "height": 0.5,
+  "health": 8,
+  "speed": 0.15,
+  "damage": 3,
+  "aggression": 0,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "sting_touch",
+   "drift",
+   "glow"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "XL",
+  "glow": true,
+  "translucent": true,
+  "egg": [
+   13164780,
+   9368800
+  ],
+  "cubes": 69,
+  "texture": [
+   128,
+   128
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 15.0,
+  "model_height": 0.5,
+  "model_width": 0.25,
+  "boss": false
+ },
+ {
+  "id": "anglerfish",
+  "name": "Kambur Fener Balığı",
+  "plan": "fish",
+  "archetype": "ambush",
+  "zone": "bathy",
+  "y": [
+   -23,
+   -307
+  ],
+  "metres": [
+   1000,
+   4500
+  ],
+  "width": 0.45,
+  "height": 0.4,
+  "health": 8,
+  "speed": 0.5,
+  "damage": 4,
+  "aggression": 2,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "bite",
+   "ambush",
+   "lure",
+   "glow"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "S",
+  "glow": true,
+  "translucent": false,
+  "egg": [
+   2367518,
+   9368831
+  ],
+  "cubes": 20,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 0.97,
+  "model_height": 0.68,
+  "model_width": 0.56,
+  "boss": false
+ },
+ {
+  "id": "dumbo_octopus",
+  "name": "Dumbo Ahtapotu",
+  "plan": "dumbo",
+  "archetype": "cephalopod",
+  "zone": "bathy",
+  "y": [
+   -23,
+   -505
+  ],
+  "metres": [
+   1000,
+   7000
+  ],
+  "width": 0.5,
+  "height": 0.45,
+  "health": 8,
+  "speed": 0.5,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   1,
+   2
+  ],
+  "abilities": [
+   "curious"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   15909048,
+   16777215
+  ],
+  "cubes": 17,
+  "texture": [
+   64,
+   64
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 0.75,
+  "model_height": 0.97,
+  "model_width": 0.75,
+  "boss": false
+ },
+ {
+  "id": "giant_isopod",
+  "name": "Dev İzopod",
+  "plan": "isopod",
+  "archetype": "scavenger",
+  "zone": "bathy",
+  "y": [
+   46,
+   -114
+  ],
+  "metres": [
+   170,
+   2140
+  ],
+  "width": 0.5,
+  "height": 0.25,
+  "health": 14,
+  "speed": 0.5,
+  "damage": 2,
+  "aggression": 0,
+  "group": [
+   1,
+   3
+  ],
+  "abilities": [
+   "walker",
+   "scavenger",
+   "curl"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "M",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   14207168,
+   15788256
+  ],
+  "cubes": 27,
+  "texture": [
+   64,
+   32
+  ],
+  "animations": [
+   "idle",
+   "retract",
+   "swim"
+  ],
+  "length": 0.92,
+  "model_height": 0.29,
+  "model_width": 0.55,
+  "boss": false
+ },
+ {
+  "id": "hagfish",
+  "name": "Sümüklü Balık",
+  "plan": "eel",
+  "archetype": "scavenger",
+  "zone": "bathy",
+  "y": [
+   53,
+   -159
+  ],
+  "metres": [
+   100,
+   2700
+  ],
+  "width": 0.35,
+  "height": 0.2,
+  "health": 6,
+  "speed": 0.6,
+  "damage": 1,
+  "aggression": 0,
+  "group": [
+   2,
+   6
+  ],
+  "abilities": [
+   "scavenger",
+   "slime"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   13144204,
+   15782092
+  ],
+  "cubes": 9,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 0.76,
+  "model_height": 0.14,
+  "model_width": 0.19,
+  "boss": false
+ },
+ {
+  "id": "grenadier",
+  "name": "Abisal Grenadier",
+  "plan": "fish",
+  "archetype": "scavenger",
+  "zone": "abyss",
+  "y": [
+   -103,
+   -337
+  ],
+  "metres": [
+   2000,
+   4800
+  ],
+  "width": 0.5,
+  "height": 0.3,
+  "health": 8,
+  "speed": 0.7,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   2,
+   6
+  ],
+  "abilities": [
+   "scavenger"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "M",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   8026750,
+   14211292
+  ],
+  "cubes": 16,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 1.25,
+  "model_height": 0.41,
+  "model_width": 0.44,
+  "boss": false
+ },
+ {
+  "id": "sea_pig",
+  "name": "Deniz Domuzu",
+  "plan": "sea_pig",
+  "archetype": "benthic",
+  "zone": "abyss",
+  "y": [
+   -23,
+   -457
+  ],
+  "metres": [
+   1000,
+   6000
+  ],
+  "width": 0.4,
+  "height": 0.3,
+  "health": 6,
+  "speed": 0.25,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   4,
+   10
+  ],
+  "abilities": [
+   "walker",
+   "translucent_skin"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": true,
+  "egg": [
+   15252676,
+   16777215
+  ],
+  "cubes": 15,
+  "texture": [
+   64,
+   32
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 0.62,
+  "model_height": 0.62,
+  "model_width": 0.31,
+  "boss": false
+ },
+ {
+  "id": "snailfish",
+  "name": "Mariana Salyangoz Balığı",
+  "plan": "fish",
+  "archetype": "benthic",
+  "zone": "hadal",
+  "y": [
+   -457,
+   -506
+  ],
+  "metres": [
+   6000,
+   8200
+  ],
+  "width": 0.4,
+  "height": 0.3,
+  "health": 4,
+  "speed": 0.4,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   2,
+   5
+  ],
+  "abilities": [
+   "pressure_fragile"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": true,
+  "egg": [
+   15915224,
+   16777215
+  ],
+  "cubes": 15,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 0.75,
+  "model_height": 0.34,
+  "model_width": 0.44,
+  "boss": false
+ },
+ {
+  "id": "tube_worm",
+  "name": "Dev Tüp Solucanı",
+  "plan": "tube_worms",
+  "archetype": "sessile",
+  "zone": "vent",
+  "y": [
+   -63,
+   -183
+  ],
+  "metres": [
+   1500,
+   3000
+  ],
+  "width": 0.7,
+  "height": 1.4,
+  "health": 8,
+  "speed": 0.0,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   2,
+   5
+  ],
+  "abilities": [
+   "sessile",
+   "retract",
+   "vent"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "M",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   15262422,
+   15219258
+  ],
+  "cubes": 18,
+  "texture": [
+   64,
+   64
+  ],
+  "animations": [
+   "idle",
+   "retract",
+   "swim"
+  ],
+  "length": 0.79,
+  "model_height": 1.53,
+  "model_width": 0.53,
+  "boss": false
+ },
+ {
+  "id": "bluefish",
+  "name": "Lüfer",
+  "plan": "fish",
+  "archetype": "school",
+  "zone": "epi",
+  "y": [
+   63,
+   43
+  ],
+  "metres": [
+   0,
+   200
+  ],
+  "width": 0.5,
+  "height": 0.35,
+  "health": 8,
+  "speed": 1.4,
+  "damage": 3,
+  "aggression": 2,
+  "group": [
+   4,
+   10
+  ],
+  "abilities": [
+   "bite"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "M",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   7312296,
+   10473704
+  ],
+  "cubes": 20,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 1.0,
+  "model_height": 0.51,
+  "model_width": 0.44,
+  "boss": false
+ },
+ {
+  "id": "swordfish",
+  "name": "Kılıç Balığı",
+  "plan": "fish",
+  "archetype": "pelagic",
+  "zone": "epi",
+  "y": [
+   63,
+   9
+  ],
+  "metres": [
+   0,
+   600
+  ],
+  "width": 1.6,
+  "height": 0.8,
+  "health": 40,
+  "speed": 1.7,
+  "damage": 8,
+  "aggression": 1,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "bite"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "L",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   4939644,
+   13226716
+  ],
+  "cubes": 46,
+  "texture": [
+   128,
+   128
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 5.47,
+  "model_height": 2.12,
+  "model_width": 1.31,
+  "boss": false
+ },
+ {
+  "id": "sailfish",
+  "name": "Yelken Balığı",
+  "plan": "fish",
+  "archetype": "pelagic",
+  "zone": "epi",
+  "y": [
+   63,
+   43
+  ],
+  "metres": [
+   0,
+   200
+  ],
+  "width": 1.4,
+  "height": 0.8,
+  "health": 30,
+  "speed": 1.8,
+  "damage": 5,
+  "aggression": 1,
+  "group": [
+   1,
+   3
+  ],
+  "abilities": [
+   "bite"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "L",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   3104666,
+   5943536
+  ],
+  "cubes": 45,
+  "texture": [
+   128,
+   128
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 4.52,
+  "model_height": 2.06,
+  "model_width": 1.19,
+  "boss": false
+ },
+ {
+  "id": "sunfish",
+  "name": "Ay Balığı",
+  "plan": "fish",
+  "archetype": "drifter",
+  "zone": "epi",
+  "y": [
+   63,
+   9
+  ],
+  "metres": [
+   0,
+   600
+  ],
+  "width": 2.0,
+  "height": 2.4,
+  "health": 40,
+  "speed": 0.4,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "drift",
+   "curious"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "XL",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   9082528,
+   13160662
+  ],
+  "cubes": 31,
+  "texture": [
+   128,
+   128
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 2.75,
+  "model_height": 6.04,
+  "model_width": 0.94,
+  "boss": false
+ },
+ {
+  "id": "manta_ray",
+  "name": "Dev Manta Vatozu",
+  "plan": "ray",
+  "archetype": "filter",
+  "zone": "epi",
+  "y": [
+   63,
+   -23
+  ],
+  "metres": [
+   0,
+   1000
+  ],
+  "width": 4.0,
+  "height": 0.6,
+  "health": 60,
+  "speed": 0.7,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   1,
+   2
+  ],
+  "abilities": [
+   "curious"
+  ],
+  "prey": false,
+  "climate": "warm",
+  "size": "XL",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   3028028,
+   16777215
+  ],
+  "cubes": 9,
+  "texture": [
+   256,
+   256
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 7.12,
+  "model_height": 0.53,
+  "model_width": 6.86,
+  "boss": false
+ },
+ {
+  "id": "whale_shark",
+  "name": "Balina Köpekbalığı",
+  "plan": "shark",
+  "archetype": "filter",
+  "zone": "epi",
+  "y": [
+   63,
+   -95
+  ],
+  "metres": [
+   0,
+   1900
+  ],
+  "width": 4.0,
+  "height": 2.0,
+  "health": 160,
+  "speed": 0.6,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [],
+  "prey": false,
+  "climate": "warm",
+  "size": "XL",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   4085360,
+   15922422
+  ],
+  "cubes": 41,
+  "texture": [
+   256,
+   512
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 15.05,
+  "model_height": 4.0,
+  "model_width": 6.5,
+  "boss": false
+ },
+ {
+  "id": "tiger_shark",
+  "name": "Kaplan Köpekbalığı",
+  "plan": "shark",
+  "archetype": "pelagic",
+  "zone": "epi",
+  "y": [
+   63,
+   29
+  ],
+  "metres": [
+   0,
+   350
+  ],
+  "width": 2.0,
+  "height": 1.0,
+  "health": 60,
+  "speed": 1.2,
+  "damage": 10,
+  "aggression": 3,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "bite",
+   "smell_blood"
+  ],
+  "prey": false,
+  "climate": "warm",
+  "size": "L",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   7238758,
+   2763814
+  ],
+  "cubes": 41,
+  "texture": [
+   128,
+   128
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 5.2,
+  "model_height": 1.81,
+  "model_width": 2.25,
+  "boss": false
+ },
+ {
+  "id": "blue_whale",
+  "name": "Mavi Balina",
+  "plan": "whale",
+  "archetype": "mammal",
+  "zone": "epi",
+  "y": [
+   63,
+   17
+  ],
+  "metres": [
+   0,
+   500
+  ],
+  "width": 5.0,
+  "height": 2.6,
+  "health": 300,
+  "speed": 0.7,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "breathes_air",
+   "song"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "XL",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   5662842,
+   10135732
+  ],
+  "cubes": 12,
+  "texture": [
+   256,
+   512
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 20.44,
+  "model_height": 2.94,
+  "model_width": 13.62,
+  "boss": false
+ },
+ {
+  "id": "dugong",
+  "name": "Dugong",
+  "plan": "whale",
+  "archetype": "mammal",
+  "zone": "kiyi",
+  "y": [
+   63,
+   61
+  ],
+  "metres": [
+   0,
+   20
+  ],
+  "width": 1.4,
+  "height": 0.8,
+  "health": 30,
+  "speed": 0.5,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   1,
+   2
+  ],
+  "abilities": [
+   "breathes_air",
+   "curious"
+  ],
+  "prey": false,
+  "climate": "warm",
+  "size": "L",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   11050128,
+   13156020
+  ],
+  "cubes": 12,
+  "texture": [
+   128,
+   64
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 3.24,
+  "model_height": 0.88,
+  "model_width": 2.65,
+  "boss": false
+ },
+ {
+  "id": "leatherback",
+  "name": "Deri Sırtlı Kaplumbağa",
+  "plan": "turtle",
+  "archetype": "reptile",
+  "zone": "epi",
+  "y": [
+   63,
+   -39
+  ],
+  "metres": [
+   0,
+   1200
+  ],
+  "width": 1.6,
+  "height": 0.6,
+  "health": 40,
+  "speed": 0.9,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "breathes_air"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "L",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   4080712,
+   15265007
+  ],
+  "cubes": 10,
+  "texture": [
+   128,
+   128
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 2.5,
+  "model_height": 0.59,
+  "model_width": 3.75,
+  "boss": false
+ },
+ {
+  "id": "barracuda",
+  "name": "Barakuda",
+  "plan": "fish",
+  "archetype": "ambush",
+  "zone": "kiyi",
+  "y": [
+   63,
+   53
+  ],
+  "metres": [
+   0,
+   100
+  ],
+  "width": 0.9,
+  "height": 0.4,
+  "health": 14,
+  "speed": 1.6,
+  "damage": 5,
+  "aggression": 2,
+  "group": [
+   1,
+   3
+  ],
+  "abilities": [
+   "bite",
+   "ambush"
+  ],
+  "prey": false,
+  "climate": "warm",
+  "size": "M",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   10135730,
+   2764854
+  ],
+  "cubes": 22,
+  "texture": [
+   64,
+   64
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 2.07,
+  "model_height": 0.51,
+  "model_width": 0.62,
+  "boss": false
+ },
+ {
+  "id": "stonefish",
+  "name": "Taş Balığı",
+  "plan": "fish",
+  "archetype": "ambush",
+  "zone": "kiyi",
+  "y": [
+   63,
+   60
+  ],
+  "metres": [
+   0,
+   30
+  ],
+  "width": 0.5,
+  "height": 0.35,
+  "health": 8,
+  "speed": 0.3,
+  "damage": 6,
+  "aggression": 1,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "venom_touch",
+   "ambush",
+   "camouflage"
+  ],
+  "prey": false,
+  "climate": "warm",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   8022610,
+   13146730
+  ],
+  "cubes": 18,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 0.88,
+  "model_height": 0.63,
+  "model_width": 0.62,
+  "boss": false
+ },
+ {
+  "id": "electric_ray",
+  "name": "Torpil Balığı",
+  "plan": "ray",
+  "archetype": "benthic",
+  "zone": "kiyi",
+  "y": [
+   63,
+   27
+  ],
+  "metres": [
+   0,
+   370
+  ],
+  "width": 1.0,
+  "height": 0.25,
+  "health": 14,
+  "speed": 0.6,
+  "damage": 4,
+  "aggression": 1,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "shock",
+   "bury"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "M",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   9071176,
+   3811870
+  ],
+  "cubes": 9,
+  "texture": [
+   64,
+   128
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 2.13,
+  "model_height": 0.25,
+  "model_width": 1.1,
+  "boss": false
+ },
+ {
+  "id": "box_jelly",
+  "name": "Kutu Denizanası",
+  "plan": "jelly",
+  "archetype": "drifter",
+  "zone": "kiyi",
+  "y": [
+   63,
+   61
+  ],
+  "metres": [
+   0,
+   20
+  ],
+  "width": 0.4,
+  "height": 0.5,
+  "health": 4,
+  "speed": 0.3,
+  "damage": 6,
+  "aggression": 0,
+  "group": [
+   1,
+   3
+  ],
+  "abilities": [
+   "sting_touch",
+   "drift"
+  ],
+  "prey": false,
+  "climate": "warm",
+  "size": "S",
+  "glow": false,
+  "translucent": true,
+  "egg": [
+   13166318,
+   10148072
+  ],
+  "cubes": 10,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 0.42,
+  "model_height": 1.23,
+  "model_width": 0.42,
+  "boss": false
+ },
+ {
+  "id": "lions_mane",
+  "name": "Aslan Yelesi Denizanası",
+  "plan": "jelly",
+  "archetype": "drifter",
+  "zone": "epi",
+  "y": [
+   63,
+   43
+  ],
+  "metres": [
+   0,
+   200
+  ],
+  "width": 1.2,
+  "height": 1.2,
+  "health": 10,
+  "speed": 0.1,
+  "damage": 4,
+  "aggression": 0,
+  "group": [
+   1,
+   2
+  ],
+  "abilities": [
+   "sting_touch",
+   "drift"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "L",
+  "glow": false,
+  "translucent": true,
+  "egg": [
+   14715450,
+   15915176
+  ],
+  "cubes": 22,
+  "texture": [
+   128,
+   64
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 1.25,
+  "model_height": 2.9,
+  "model_width": 1.26,
+  "boss": false
+ },
+ {
+  "id": "sea_snake",
+  "name": "Sarı Karınlı Deniz Yılanı",
+  "plan": "eel",
+  "archetype": "reptile",
+  "zone": "kiyi",
+  "y": [
+   63,
+   58
+  ],
+  "metres": [
+   0,
+   50
+  ],
+  "width": 0.3,
+  "height": 0.2,
+  "health": 8,
+  "speed": 0.9,
+  "damage": 5,
+  "aggression": 1,
+  "group": [
+   1,
+   2
+  ],
+  "abilities": [
+   "venom_touch",
+   "breathes_air"
+  ],
+  "prey": false,
+  "climate": "warm",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   15255626,
+   15255626
+  ],
+  "cubes": 10,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 1.32,
+  "model_height": 0.14,
+  "model_width": 0.19,
+  "boss": false
+ },
+ {
+  "id": "king_crab",
+  "name": "Kırmızı Kral Yengeç",
+  "plan": "crab",
+  "archetype": "crustacean",
+  "zone": "epi",
+  "y": [
+   63,
+   25
+  ],
+  "metres": [
+   0,
+   400
+  ],
+  "width": 1.0,
+  "height": 0.5,
+  "health": 16,
+  "speed": 0.5,
+  "damage": 3,
+  "aggression": 1,
+  "group": [
+   1,
+   3
+  ],
+  "abilities": [
+   "walker",
+   "scavenger"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "M",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   12075050,
+   15913144
+  ],
+  "cubes": 21,
+  "texture": [
+   64,
+   64
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "retract",
+   "swim"
+  ],
+  "length": 1.34,
+  "model_height": 0.61,
+  "model_width": 2.02,
+  "boss": false
+ },
+ {
+  "id": "crown_of_thorns",
+  "name": "Taç Dikeni Denizyıldızı",
+  "plan": "starfish",
+  "archetype": "benthic",
+  "zone": "kiyi",
+  "y": [
+   63,
+   60
+  ],
+  "metres": [
+   0,
+   30
+  ],
+  "width": 0.8,
+  "height": 0.2,
+  "health": 8,
+  "speed": 0.1,
+  "damage": 2,
+  "aggression": 0,
+  "group": [
+   1,
+   3
+  ],
+  "abilities": [
+   "walker",
+   "venom_touch"
+  ],
+  "prey": false,
+  "climate": "warm",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   9058954,
+   15227450
+  ],
+  "cubes": 57,
+  "texture": [
+   64,
+   128
+  ],
+  "animations": [
+   "idle",
+   "retract"
+  ],
+  "length": 0.88,
+  "model_height": 0.19,
+  "model_width": 0.25,
+  "boss": false
+ },
+ {
+  "id": "cleaner_shrimp",
+  "name": "Temizlikçi Karides",
+  "plan": "shrimp",
+  "archetype": "crustacean",
+  "zone": "kiyi",
+  "y": [
+   63,
+   59
+  ],
+  "metres": [
+   0,
+   40
+  ],
+  "width": 0.3,
+  "height": 0.2,
+  "health": 2,
+  "speed": 0.8,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   2,
+   4
+  ],
+  "abilities": [
+   "walker",
+   "curious"
+  ],
+  "prey": true,
+  "climate": "warm",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   15919328,
+   16777215
+  ],
+  "cubes": 16,
+  "texture": [
+   64,
+   32
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 1.5,
+  "model_height": 0.32,
+  "model_width": 0.25,
+  "boss": false
+ },
+ {
+  "id": "turbot",
+  "name": "Kalkan",
+  "plan": "ray",
+  "archetype": "ambush",
+  "zone": "kiyi",
+  "y": [
+   63,
+   53
+  ],
+  "metres": [
+   0,
+   100
+  ],
+  "width": 1.0,
+  "height": 0.2,
+  "health": 12,
+  "speed": 0.6,
+  "damage": 2,
+  "aggression": 1,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "ambush",
+   "bury",
+   "camouflage"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "M",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   9075808,
+   3813926
+  ],
+  "cubes": 9,
+  "texture": [
+   64,
+   128
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 2.62,
+  "model_height": 0.25,
+  "model_width": 1.1,
+  "boss": false
+ },
+ {
+  "id": "red_mullet",
+  "name": "Barbunya",
+  "plan": "fish",
+  "archetype": "school",
+  "zone": "epi",
+  "y": [
+   62,
+   33
+  ],
+  "metres": [
+   15,
+   300
+  ],
+  "width": 0.4,
+  "height": 0.3,
+  "health": 4,
+  "speed": 1.0,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   3,
+   8
+  ],
+  "abilities": [
+   "sand"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   15235674,
+   15910986
+  ],
+  "cubes": 19,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 0.75,
+  "model_height": 0.4,
+  "model_width": 0.44,
+  "boss": false
+ },
+ {
+  "id": "krill",
+  "name": "Antarktik Krili",
+  "plan": "shrimp",
+  "archetype": "school",
+  "zone": "epi",
+  "y": [
+   63,
+   43
+  ],
+  "metres": [
+   0,
+   200
+  ],
+  "width": 0.15,
+  "height": 0.15,
+  "health": 1,
+  "speed": 1.0,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   20,
+   40
+  ],
+  "abilities": [
+   "glow"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": true,
+  "egg": [
+   15902858,
+   9368831
+  ],
+  "cubes": 15,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 0.53,
+  "model_height": 0.23,
+  "model_width": 0.11,
+  "boss": false
+ },
+ {
+  "id": "bristlemouth",
+  "name": "Kıl Ağızlı Balık",
+  "plan": "fish",
+  "archetype": "school",
+  "zone": "meso",
+  "y": [
+   43,
+   -63
+  ],
+  "metres": [
+   200,
+   1500
+  ],
+  "width": 0.2,
+  "height": 0.15,
+  "health": 1,
+  "speed": 1.0,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   12,
+   30
+  ],
+  "abilities": [
+   "migrate",
+   "glow"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   4079174,
+   8319231
+  ],
+  "cubes": 16,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 0.44,
+  "model_height": 0.23,
+  "model_width": 0.31,
+  "boss": false
+ },
+ {
+  "id": "barreleye",
+  "name": "Namlu Gözlü Balık",
+  "plan": "fish",
+  "archetype": "ambush",
+  "zone": "meso",
+  "y": [
+   9,
+   -7
+  ],
+  "metres": [
+   600,
+   800
+  ],
+  "width": 0.4,
+  "height": 0.3,
+  "health": 4,
+  "speed": 0.5,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "curious"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": true,
+  "translucent": false,
+  "egg": [
+   5921382,
+   4911242
+  ],
+  "cubes": 20,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 0.81,
+  "model_height": 0.4,
+  "model_width": 0.44,
+  "boss": false
+ },
+ {
+  "id": "opah",
+  "name": "Ay Balığı Opah",
+  "plan": "fish",
+  "archetype": "pelagic",
+  "zone": "meso",
+  "y": [
+   58,
+   17
+  ],
+  "metres": [
+   50,
+   500
+  ],
+  "width": 1.4,
+  "height": 1.2,
+  "health": 26,
+  "speed": 1.0,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [],
+  "prey": false,
+  "climate": "any",
+  "size": "L",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   13126218,
+   15921906
+  ],
+  "cubes": 44,
+  "texture": [
+   64,
+   128
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 2.92,
+  "model_height": 3.5,
+  "model_width": 0.88,
+  "boss": false
+ },
+ {
+  "id": "oarfish",
+  "name": "Kurdele Balığı",
+  "plan": "eel",
+  "archetype": "drifter",
+  "zone": "meso",
+  "y": [
+   43,
+   -23
+  ],
+  "metres": [
+   200,
+   1000
+  ],
+  "width": 2.0,
+  "height": 1.0,
+  "health": 40,
+  "speed": 0.3,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "drift"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "XL",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   14738664,
+   15227482
+  ],
+  "cubes": 28,
+  "texture": [
+   128,
+   256
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 12.75,
+  "model_height": 1.16,
+  "model_width": 0.25,
+  "boss": false
+ },
+ {
+  "id": "sixgill_shark",
+  "name": "Altı Solungaçlı Köpekbalığı",
+  "plan": "shark",
+  "archetype": "pelagic",
+  "zone": "meso",
+  "y": [
+   43,
+   -31
+  ],
+  "metres": [
+   200,
+   1100
+  ],
+  "width": 2.0,
+  "height": 1.0,
+  "health": 70,
+  "speed": 0.8,
+  "damage": 10,
+  "aggression": 2,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "bite",
+   "scavenger",
+   "smell_blood"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "L",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   5656650,
+   4911264
+  ],
+  "cubes": 41,
+  "texture": [
+   128,
+   256
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 6.07,
+  "model_height": 1.88,
+  "model_width": 2.38,
+  "boss": false
+ },
+ {
+  "id": "goblin_shark",
+  "name": "Goblin Köpekbalığı",
+  "plan": "shark",
+  "archetype": "ambush",
+  "zone": "meso",
+  "y": [
+   36,
+   -47
+  ],
+  "metres": [
+   270,
+   1300
+  ],
+  "width": 1.8,
+  "height": 0.8,
+  "health": 40,
+  "speed": 0.7,
+  "damage": 9,
+  "aggression": 2,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "bite",
+   "ambush"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "L",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   15252668,
+   13138554
+  ],
+  "cubes": 41,
+  "texture": [
+   128,
+   128
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 5.54,
+  "model_height": 1.12,
+  "model_width": 2.06,
+  "boss": false
+ },
+ {
+  "id": "cookiecutter",
+  "name": "Kurabiye Kesici Köpekbalığı",
+  "plan": "shark",
+  "archetype": "pelagic",
+  "zone": "meso",
+  "y": [
+   54,
+   -23
+  ],
+  "metres": [
+   85,
+   1000
+  ],
+  "width": 0.3,
+  "height": 0.2,
+  "health": 4,
+  "speed": 1.1,
+  "damage": 3,
+  "aggression": 3,
+  "group": [
+   2,
+   6
+  ],
+  "abilities": [
+   "bite",
+   "glow",
+   "migrate"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "S",
+  "glow": true,
+  "translucent": false,
+  "egg": [
+   8022610,
+   8319231
+  ],
+  "cubes": 18,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 0.7,
+  "model_height": 0.31,
+  "model_width": 0.44,
+  "boss": false
+ },
+ {
+  "id": "megamouth",
+  "name": "Koca Ağızlı Köpekbalığı",
+  "plan": "shark",
+  "archetype": "filter",
+  "zone": "meso",
+  "y": [
+   51,
+   -23
+  ],
+  "metres": [
+   120,
+   1000
+  ],
+  "width": 3.0,
+  "height": 1.4,
+  "health": 90,
+  "speed": 0.5,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "migrate"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "XL",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   5791334,
+   15265007
+  ],
+  "cubes": 41,
+  "texture": [
+   256,
+   256
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 8.23,
+  "model_height": 2.5,
+  "model_width": 3.62,
+  "boss": false
+ },
+ {
+  "id": "atolla",
+  "name": "Atolla Denizanası",
+  "plan": "jelly",
+  "archetype": "drifter",
+  "zone": "meso",
+  "y": [
+   17,
+   -63
+  ],
+  "metres": [
+   500,
+   1500
+  ],
+  "width": 0.6,
+  "height": 0.4,
+  "health": 4,
+  "speed": 0.2,
+  "damage": 2,
+  "aggression": 0,
+  "group": [
+   1,
+   3
+  ],
+  "abilities": [
+   "sting_touch",
+   "drift",
+   "glow"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": true,
+  "egg": [
+   11020858,
+   5959935
+  ],
+  "cubes": 26,
+  "texture": [
+   64,
+   32
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 0.66,
+  "model_height": 0.61,
+  "model_width": 0.66,
+  "boss": false
+ },
+ {
+  "id": "viperfish",
+  "name": "Engerek Balığı",
+  "plan": "fish",
+  "archetype": "ambush",
+  "zone": "meso",
+  "y": [
+   43,
+   -23
+  ],
+  "metres": [
+   200,
+   1000
+  ],
+  "width": 0.4,
+  "height": 0.3,
+  "health": 6,
+  "speed": 0.9,
+  "damage": 4,
+  "aggression": 2,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "bite",
+   "ambush",
+   "glow"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "S",
+  "glow": true,
+  "translucent": false,
+  "egg": [
+   3032656,
+   8319231
+  ],
+  "cubes": 21,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 0.88,
+  "model_height": 0.4,
+  "model_width": 0.38,
+  "boss": false
+ },
+ {
+  "id": "chimaera",
+  "name": "Kimera (Tavşan Balığı)",
+  "plan": "fish",
+  "archetype": "benthic",
+  "zone": "meso",
+  "y": [
+   33,
+   -23
+  ],
+  "metres": [
+   300,
+   1000
+  ],
+  "width": 0.9,
+  "height": 0.5,
+  "health": 14,
+  "speed": 0.6,
+  "damage": 2,
+  "aggression": 0,
+  "group": [
+   1,
+   2
+  ],
+  "abilities": [
+   "venom_touch"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "M",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   10133672,
+   15265008
+  ],
+  "cubes": 27,
+  "texture": [
+   64,
+   64
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 2.42,
+  "model_height": 0.8,
+  "model_width": 1.12,
+  "boss": false
+ },
+ {
+  "id": "vomit_shrimp",
+  "name": "Işık Kusan Karides",
+  "plan": "shrimp",
+  "archetype": "crustacean",
+  "zone": "meso",
+  "y": [
+   43,
+   -63
+  ],
+  "metres": [
+   200,
+   1500
+  ],
+  "width": 0.25,
+  "height": 0.2,
+  "health": 2,
+  "speed": 0.9,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   3,
+   8
+  ],
+  "abilities": [
+   "glow_cloud",
+   "glow"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   13122106,
+   8319231
+  ],
+  "cubes": 16,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 1.02,
+  "model_height": 0.32,
+  "model_width": 0.19,
+  "boss": false
+ },
+ {
+  "id": "pelican_eel",
+  "name": "Pelikan Yılan Balığı",
+  "plan": "eel",
+  "archetype": "ambush",
+  "zone": "bathy",
+  "y": [
+   17,
+   -183
+  ],
+  "metres": [
+   500,
+   3000
+  ],
+  "width": 0.6,
+  "height": 0.4,
+  "health": 8,
+  "speed": 0.6,
+  "damage": 3,
+  "aggression": 1,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "bite",
+   "ambush",
+   "glow"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "M",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   2367518,
+   16738954
+  ],
+  "cubes": 13,
+  "texture": [
+   64,
+   32
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 2.56,
+  "model_height": 0.47,
+  "model_width": 0.44,
+  "boss": false
+ },
+ {
+  "id": "black_swallower",
+  "name": "Kara Yutucu",
+  "plan": "fish",
+  "archetype": "ambush",
+  "zone": "bathy",
+  "y": [
+   1,
+   -159
+  ],
+  "metres": [
+   700,
+   2700
+  ],
+  "width": 0.3,
+  "height": 0.25,
+  "health": 4,
+  "speed": 0.7,
+  "damage": 3,
+  "aggression": 2,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "bite",
+   "ambush"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   2761760,
+   3814448
+  ],
+  "cubes": 21,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 0.63,
+  "model_height": 0.58,
+  "model_width": 0.44,
+  "boss": false
+ },
+ {
+  "id": "fangtooth",
+  "name": "Dişli Balık",
+  "plan": "fish",
+  "archetype": "ambush",
+  "zone": "bathy",
+  "y": [
+   17,
+   -357
+  ],
+  "metres": [
+   500,
+   5000
+  ],
+  "width": 0.35,
+  "height": 0.3,
+  "health": 6,
+  "speed": 0.6,
+  "damage": 4,
+  "aggression": 2,
+  "group": [
+   1,
+   2
+  ],
+  "abilities": [
+   "bite",
+   "ambush"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   4075048,
+   13154472
+  ],
+  "cubes": 25,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 0.7,
+  "model_height": 0.63,
+  "model_width": 0.5,
+  "boss": false
+ },
+ {
+  "id": "dragonfish",
+  "name": "Kara Ejder Balığı",
+  "plan": "eel",
+  "archetype": "ambush",
+  "zone": "bathy",
+  "y": [
+   17,
+   -103
+  ],
+  "metres": [
+   500,
+   2000
+  ],
+  "width": 0.4,
+  "height": 0.2,
+  "health": 6,
+  "speed": 0.8,
+  "damage": 4,
+  "aggression": 2,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "bite",
+   "ambush",
+   "glow",
+   "lure"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "S",
+  "glow": true,
+  "translucent": false,
+  "egg": [
+   1710626,
+   16730730
+  ],
+  "cubes": 17,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 1.38,
+  "model_height": 0.59,
+  "model_width": 0.19,
+  "boss": false
+ },
+ {
+  "id": "colossal_squid",
+  "name": "Devasa Kalamar",
+  "plan": "squid",
+  "archetype": "cephalopod",
+  "zone": "bathy",
+  "y": [
+   -23,
+   -119
+  ],
+  "metres": [
+   1000,
+   2200
+  ],
+  "width": 3.0,
+  "height": 2.0,
+  "health": 120,
+  "speed": 0.8,
+  "damage": 10,
+  "aggression": 2,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "bite",
+   "ink"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "XL",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   11022384,
+   5959935
+  ],
+  "cubes": 17,
+  "texture": [
+   512,
+   512
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 11.5,
+  "model_height": 2.0,
+  "model_width": 6.0,
+  "boss": false
+ },
+ {
+  "id": "greenland_shark",
+  "name": "Grönland Köpekbalığı",
+  "plan": "shark",
+  "archetype": "scavenger",
+  "zone": "bathy",
+  "y": [
+   63,
+   -119
+  ],
+  "metres": [
+   0,
+   2200
+  ],
+  "width": 3.0,
+  "height": 1.2,
+  "health": 100,
+  "speed": 0.3,
+  "damage": 8,
+  "aggression": 1,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "bite",
+   "scavenger"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "XL",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   6184538,
+   13166832
+  ],
+  "cubes": 41,
+  "texture": [
+   256,
+   256
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 8.23,
+  "model_height": 2.25,
+  "model_width": 3.5,
+  "boss": false
+ },
+ {
+  "id": "headless_chicken",
+  "name": "Başsız Tavuk Canavarı",
+  "plan": "sea_pig",
+  "archetype": "drifter",
+  "zone": "bathy",
+  "y": [
+   17,
+   -357
+  ],
+  "metres": [
+   500,
+   5000
+  ],
+  "width": 0.4,
+  "height": 0.4,
+  "health": 4,
+  "speed": 0.3,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   1,
+   3
+  ],
+  "abilities": [
+   "drift",
+   "translucent_skin",
+   "glow"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": true,
+  "egg": [
+   15231610,
+   16777215
+  ],
+  "cubes": 15,
+  "texture": [
+   64,
+   32
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 0.62,
+  "model_height": 0.75,
+  "model_width": 0.31,
+  "boss": false
+ },
+ {
+  "id": "glowing_octopus",
+  "name": "Işıldayan Ahtapot",
+  "plan": "dumbo",
+  "archetype": "cephalopod",
+  "zone": "bathy",
+  "y": [
+   1,
+   -143
+  ],
+  "metres": [
+   700,
+   2500
+  ],
+  "width": 0.4,
+  "height": 0.4,
+  "health": 6,
+  "speed": 0.5,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "glow",
+   "curious"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": true,
+  "egg": [
+   15253708,
+   8319231
+  ],
+  "cubes": 17,
+  "texture": [
+   64,
+   64
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 0.63,
+  "model_height": 0.82,
+  "model_width": 0.63,
+  "boss": false
+ },
+ {
+  "id": "bigfin_squid",
+  "name": "Uzun Kollu Kalamar",
+  "plan": "squid",
+  "archetype": "cephalopod",
+  "zone": "bathy",
+  "y": [
+   -95,
+   -477
+  ],
+  "metres": [
+   1900,
+   6200
+  ],
+  "width": 0.6,
+  "height": 0.6,
+  "health": 14,
+  "speed": 0.3,
+  "damage": 2,
+  "aggression": 0,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "drift",
+   "sting_touch"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "L",
+  "glow": false,
+  "translucent": true,
+  "egg": [
+   15915212,
+   16777215
+  ],
+  "cubes": 17,
+  "texture": [
+   256,
+   256
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 3.44,
+  "model_height": 0.38,
+  "model_width": 1.23,
+  "boss": false
+ },
+ {
+  "id": "tripod_fish",
+  "name": "Üç Ayaklı Balık",
+  "plan": "fish",
+  "archetype": "ambush",
+  "zone": "abyss",
+  "y": [
+   -7,
+   -327
+  ],
+  "metres": [
+   800,
+   4700
+  ],
+  "width": 0.4,
+  "height": 0.6,
+  "health": 6,
+  "speed": 0.5,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   1,
+   2
+  ],
+  "abilities": [
+   "ambush",
+   "home"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   9080470,
+   15265008
+  ],
+  "cubes": 19,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 0.88,
+  "model_height": 0.91,
+  "model_width": 0.44,
+  "boss": false
+ },
+ {
+  "id": "brisingid",
+  "name": "Sepet Yıldızı",
+  "plan": "starfish",
+  "archetype": "sessile",
+  "zone": "abyss",
+  "y": [
+   -23,
+   -457
+  ],
+  "metres": [
+   1000,
+   6000
+  ],
+  "width": 0.8,
+  "height": 0.4,
+  "health": 4,
+  "speed": 0.0,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   1,
+   3
+  ],
+  "abilities": [
+   "sessile",
+   "retract"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   15895130,
+   16767160
+  ],
+  "cubes": 13,
+  "texture": [
+   64,
+   128
+  ],
+  "animations": [
+   "idle",
+   "retract",
+   "swim"
+  ],
+  "length": 0.88,
+  "model_height": 0.12,
+  "model_width": 0.25,
+  "boss": false
+ },
+ {
+  "id": "brittle_star",
+  "name": "Kırılgan Yıldız Kümesi",
+  "plan": "starfish",
+  "archetype": "benthic",
+  "zone": "abyss",
+  "y": [
+   17,
+   -457
+  ],
+  "metres": [
+   500,
+   6000
+  ],
+  "width": 0.6,
+  "height": 0.15,
+  "health": 3,
+  "speed": 0.4,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   3,
+   8
+  ],
+  "abilities": [
+   "walker",
+   "scavenger"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   11044986,
+   15259848
+  ],
+  "cubes": 6,
+  "texture": [
+   64,
+   32
+  ],
+  "animations": [
+   "idle",
+   "retract",
+   "swim"
+  ],
+  "length": 0.72,
+  "model_height": 0.12,
+  "model_width": 0.19,
+  "boss": false
+ },
+ {
+  "id": "lizardfish",
+  "name": "Abisal Kertenkele Balığı",
+  "plan": "fish",
+  "archetype": "ambush",
+  "zone": "abyss",
+  "y": [
+   9,
+   -223
+  ],
+  "metres": [
+   600,
+   3500
+  ],
+  "width": 0.8,
+  "height": 0.35,
+  "health": 12,
+  "speed": 0.8,
+  "damage": 5,
+  "aggression": 2,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "bite",
+   "ambush"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "M",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   6972504,
+   14209216
+  ],
+  "cubes": 22,
+  "texture": [
+   64,
+   32
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 1.94,
+  "model_height": 0.51,
+  "model_width": 0.62,
+  "boss": false
+ },
+ {
+  "id": "supergiant_amphipod",
+  "name": "Dev Amfipod",
+  "plan": "shrimp",
+  "archetype": "scavenger",
+  "zone": "abyss",
+  "y": [
+   -337,
+   -505
+  ],
+  "metres": [
+   4800,
+   7000
+  ],
+  "width": 0.35,
+  "height": 0.3,
+  "health": 4,
+  "speed": 0.6,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   2,
+   6
+  ],
+  "abilities": [
+   "scavenger",
+   "walker"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": true,
+  "egg": [
+   15920358,
+   16777215
+  ],
+  "cubes": 16,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 1.18,
+  "model_height": 0.38,
+  "model_width": 0.38,
+  "boss": false
+ },
+ {
+  "id": "cusk_eel",
+  "name": "Hadal Kılçıksız Yılan Balığı",
+  "plan": "eel",
+  "archetype": "benthic",
+  "zone": "hadal",
+  "y": [
+   -183,
+   -506
+  ],
+  "metres": [
+   3000,
+   8370
+  ],
+  "width": 0.6,
+  "height": 0.3,
+  "health": 10,
+  "speed": 0.5,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   1,
+   2
+  ],
+  "abilities": [
+   "scavenger",
+   "pressure_fragile"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "M",
+  "glow": false,
+  "translucent": true,
+  "egg": [
+   15918816,
+   16777215
+  ],
+  "cubes": 16,
+  "texture": [
+   64,
+   32
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 1.88,
+  "model_height": 0.38,
+  "model_width": 0.31,
+  "boss": false
+ },
+ {
+  "id": "hadal_amphipod",
+  "name": "Hadal Amfipod",
+  "plan": "shrimp",
+  "archetype": "scavenger",
+  "zone": "hadal",
+  "y": [
+   -457,
+   -506
+  ],
+  "metres": [
+   6000,
+   11000
+  ],
+  "width": 0.2,
+  "height": 0.2,
+  "health": 2,
+  "speed": 0.7,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   6,
+   16
+  ],
+  "abilities": [
+   "scavenger",
+   "walker"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   16446186,
+   16777215
+  ],
+  "cubes": 16,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 0.65,
+  "model_height": 0.28,
+  "model_width": 0.19,
+  "boss": false
+ },
+ {
+  "id": "scaly_foot_snail",
+  "name": "Pullu Ayaklı Salyangoz",
+  "plan": "snail",
+  "archetype": "benthic",
+  "zone": "vent",
+  "y": [
+   -135,
+   -175
+  ],
+  "metres": [
+   2400,
+   2900
+  ],
+  "width": 0.3,
+  "height": 0.3,
+  "health": 6,
+  "speed": 0.1,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   3,
+   8
+  ],
+  "abilities": [
+   "walker",
+   "vent",
+   "curl"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   4079172,
+   13150282
+  ],
+  "cubes": 7,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "idle",
+   "retract",
+   "swim"
+  ],
+  "length": 0.46,
+  "model_height": 0.62,
+  "model_width": 0.31,
+  "boss": false
+ },
+ {
+  "id": "vent_shrimp",
+  "name": "Baca Karidesi",
+  "plan": "shrimp",
+  "archetype": "crustacean",
+  "zone": "vent",
+  "y": [
+   -79,
+   -263
+  ],
+  "metres": [
+   1700,
+   4000
+  ],
+  "width": 0.25,
+  "height": 0.2,
+  "health": 2,
+  "speed": 0.8,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   8,
+   20
+  ],
+  "abilities": [
+   "vent",
+   "walker"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   15920352,
+   15910986
+  ],
+  "cubes": 16,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 0.91,
+  "model_height": 0.28,
+  "model_width": 0.19,
+  "boss": false
+ },
+ {
+  "id": "pompeii_worm",
+  "name": "Pompeii Solucanı",
+  "plan": "tube_worms",
+  "archetype": "sessile",
+  "zone": "vent",
+  "y": [
+   -103,
+   -183
+  ],
+  "metres": [
+   2000,
+   3000
+  ],
+  "width": 0.5,
+  "height": 0.8,
+  "health": 4,
+  "speed": 0.0,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   2,
+   4
+  ],
+  "abilities": [
+   "sessile",
+   "retract",
+   "vent"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   13156536,
+   15247528
+  ],
+  "cubes": 15,
+  "texture": [
+   64,
+   32
+  ],
+  "animations": [
+   "idle",
+   "retract",
+   "swim"
+  ],
+  "length": 0.77,
+  "model_height": 0.8,
+  "model_width": 0.55,
+  "boss": false
+ },
+ {
+  "id": "yeti_crab",
+  "name": "Yeti Yengeci",
+  "plan": "crab",
+  "archetype": "crustacean",
+  "zone": "vent",
+  "y": [
+   -119,
+   -135
+  ],
+  "metres": [
+   2200,
+   2400
+  ],
+  "width": 0.6,
+  "height": 0.4,
+  "health": 8,
+  "speed": 0.4,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   2,
+   6
+  ],
+  "abilities": [
+   "walker",
+   "vent",
+   "scavenger"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   16447216,
+   15259840
+  ],
+  "cubes": 29,
+  "texture": [
+   64,
+   64
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "retract",
+   "swim"
+  ],
+  "length": 0.95,
+  "model_height": 0.56,
+  "model_width": 1.15,
+  "boss": false
+ },
+ {
+  "id": "ice_worm",
+  "name": "Metan Buzu Solucanı",
+  "plan": "eel",
+  "archetype": "benthic",
+  "zone": "vent",
+  "y": [
+   17,
+   -103
+  ],
+  "metres": [
+   500,
+   2000
+  ],
+  "width": 0.2,
+  "height": 0.15,
+  "health": 2,
+  "speed": 0.2,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   2,
+   6
+  ],
+  "abilities": [
+   "walker",
+   "vent"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   15909068,
+   16777215
+  ],
+  "cubes": 8,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 0.63,
+  "model_height": 0.14,
+  "model_width": 0.19,
+  "boss": false
+ },
+ {
+  "id": "zombie_worm",
+  "name": "Kemik Yiyen Solucan",
+  "plan": "tube_worms",
+  "archetype": "sessile",
+  "zone": "vent",
+  "y": [
+   60,
+   -263
+  ],
+  "metres": [
+   30,
+   4000
+  ],
+  "width": 0.4,
+  "height": 0.4,
+  "health": 2,
+  "speed": 0.0,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   3,
+   8
+  ],
+  "abilities": [
+   "sessile",
+   "retract"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   15231594,
+   16747146
+  ],
+  "cubes": 24,
+  "texture": [
+   64,
+   32
+  ],
+  "animations": [
+   "idle",
+   "retract",
+   "swim"
+  ],
+  "length": 0.7,
+  "model_height": 0.59,
+  "model_width": 0.72,
+  "boss": false
+ },
+ {
+  "id": "coelacanth",
+  "name": "Selakant",
+  "plan": "fish",
+  "archetype": "benthic",
+  "zone": "cave",
+  "y": [
+   48,
+   1
+  ],
+  "metres": [
+   150,
+   700
+  ],
+  "width": 1.6,
+  "height": 0.8,
+  "health": 30,
+  "speed": 0.5,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "home"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "L",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   4084854,
+   15265007
+  ],
+  "cubes": 31,
+  "texture": [
+   128,
+   128
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 4.01,
+  "model_height": 1.36,
+  "model_width": 2.12,
+  "boss": false
+ },
+ {
+  "id": "remipede",
+  "name": "Remiped",
+  "plan": "shrimp",
+  "archetype": "crustacean",
+  "zone": "cave",
+  "y": [
+   63,
+   59
+  ],
+  "metres": [
+   0,
+   40
+  ],
+  "width": 0.25,
+  "height": 0.15,
+  "health": 2,
+  "speed": 0.7,
+  "damage": 1,
+  "aggression": 0,
+  "group": [
+   1,
+   3
+  ],
+  "abilities": [
+   "venom_touch"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": true,
+  "egg": [
+   16447216,
+   16777215
+  ],
+  "cubes": 18,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 0.88,
+  "model_height": 0.23,
+  "model_width": 0.19,
+  "boss": false
+ },
+ {
+  "id": "lumivore",
+  "name": "Işık Yutan",
+  "plan": "fish",
+  "archetype": "ambush",
+  "zone": "bathy",
+  "y": [
+   -7,
+   -223
+  ],
+  "metres": [
+   800,
+   3500
+  ],
+  "width": 1.4,
+  "height": 0.8,
+  "health": 40,
+  "speed": 0.7,
+  "damage": 8,
+  "aggression": 2,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "bite",
+   "ambush",
+   "curious"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "L",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   1315870,
+   16747050
+  ],
+  "cubes": 29,
+  "texture": [
+   64,
+   128
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 3.62,
+  "model_height": 1.36,
+  "model_width": 1.12,
+  "boss": false
+ },
+ {
+  "id": "barojelly",
+  "name": "Basınç Medüzü",
+  "plan": "jelly",
+  "archetype": "drifter",
+  "zone": "bathy",
+  "y": [
+   -23,
+   -357
+  ],
+  "metres": [
+   1000,
+   5000
+  ],
+  "width": 0.9,
+  "height": 0.9,
+  "health": 10,
+  "speed": 0.2,
+  "damage": 4,
+  "aggression": 0,
+  "group": [
+   1,
+   2
+  ],
+  "abilities": [
+   "sting_touch",
+   "drift",
+   "glow"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "M",
+  "glow": false,
+  "translucent": true,
+  "egg": [
+   6965936,
+   9368831
+  ],
+  "cubes": 20,
+  "texture": [
+   64,
+   64
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 1.0,
+  "model_height": 1.81,
+  "model_width": 1.01,
+  "boss": false
+ },
+ {
+  "id": "echo_shoal",
+  "name": "Yankı Sürüsü",
+  "plan": "fish",
+  "archetype": "school",
+  "zone": "meso",
+  "y": [
+   43,
+   -15
+  ],
+  "metres": [
+   200,
+   900
+  ],
+  "width": 0.25,
+  "height": 0.2,
+  "health": 2,
+  "speed": 1.3,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   15,
+   30
+  ],
+  "abilities": [
+   "glow",
+   "migrate"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": true,
+  "translucent": false,
+  "egg": [
+   5933744,
+   8319231
+  ],
+  "cubes": 16,
+  "texture": [
+   64,
+   16
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 0.56,
+  "model_height": 0.28,
+  "model_width": 0.38,
+  "boss": false
+ },
+ {
+  "id": "ferric_eel",
+  "name": "Demir Pullu Yılan Balığı",
+  "plan": "eel",
+  "archetype": "pelagic",
+  "zone": "abyss",
+  "y": [
+   -103,
+   -357
+  ],
+  "metres": [
+   2000,
+   5000
+  ],
+  "width": 0.8,
+  "height": 0.4,
+  "health": 22,
+  "speed": 0.9,
+  "damage": 6,
+  "aggression": 2,
+  "group": [
+   1,
+   2
+  ],
+  "abilities": [
+   "bite"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "M",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   9067066,
+   15247434
+  ],
+  "cubes": 20,
+  "texture": [
+   64,
+   32
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 2.38,
+  "model_height": 0.38,
+  "model_width": 0.38,
+  "boss": false
+ },
+ {
+  "id": "crystal_crab",
+  "name": "Kristal Kabuklu Yengeç",
+  "plan": "crab",
+  "archetype": "crustacean",
+  "zone": "vent",
+  "y": [
+   -63,
+   -223
+  ],
+  "metres": [
+   1500,
+   3500
+  ],
+  "width": 0.8,
+  "height": 0.5,
+  "health": 20,
+  "speed": 0.4,
+  "damage": 4,
+  "aggression": 1,
+  "group": [
+   1,
+   2
+  ],
+  "abilities": [
+   "walker",
+   "vent",
+   "glow"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "M",
+  "glow": true,
+  "translucent": false,
+  "egg": [
+   10119880,
+   15259903
+  ],
+  "cubes": 27,
+  "texture": [
+   64,
+   64
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "retract",
+   "swim"
+  ],
+  "length": 1.14,
+  "model_height": 0.71,
+  "model_width": 1.76,
+  "boss": false
+ },
+ {
+  "id": "umbra_ray",
+  "name": "Gölge Vatozu",
+  "plan": "ray",
+  "archetype": "ambush",
+  "zone": "abyss",
+  "y": [
+   -183,
+   -457
+  ],
+  "metres": [
+   3000,
+   6000
+  ],
+  "width": 4.0,
+  "height": 0.6,
+  "health": 80,
+  "speed": 0.6,
+  "damage": 8,
+  "aggression": 2,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "ambush",
+   "bury",
+   "bite"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "XL",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   1052694,
+   5917424
+  ],
+  "cubes": 9,
+  "texture": [
+   512,
+   256
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 9.5,
+  "model_height": 0.53,
+  "model_width": 8.74,
+  "boss": false
+ },
+ {
+  "id": "watcher",
+  "name": "Fener Gözcü",
+  "plan": "fish",
+  "archetype": "benthic",
+  "zone": "bathy",
+  "y": [
+   -63,
+   -357
+  ],
+  "metres": [
+   1500,
+   5000
+  ],
+  "width": 0.4,
+  "height": 0.4,
+  "health": 6,
+  "speed": 0.3,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "glow",
+   "curious",
+   "home"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "S",
+  "glow": true,
+  "translucent": false,
+  "egg": [
+   4075070,
+   15919178
+  ],
+  "cubes": 19,
+  "texture": [
+   64,
+   32
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 0.81,
+  "model_height": 0.8,
+  "model_width": 0.75,
+  "boss": false
+ },
+ {
+  "id": "boneweaver",
+  "name": "Kemik Dokumacı",
+  "plan": "crab",
+  "archetype": "crustacean",
+  "zone": "vent",
+  "y": [
+   -23,
+   -357
+  ],
+  "metres": [
+   1000,
+   5000
+  ],
+  "width": 0.8,
+  "height": 0.5,
+  "health": 18,
+  "speed": 0.5,
+  "damage": 3,
+  "aggression": 1,
+  "group": [
+   1,
+   2
+  ],
+  "abilities": [
+   "walker",
+   "scavenger"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "M",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   15262422,
+   16777215
+  ],
+  "cubes": 21,
+  "texture": [
+   64,
+   64
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "retract",
+   "swim"
+  ],
+  "length": 1.2,
+  "model_height": 0.61,
+  "model_width": 1.77,
+  "boss": false
+ },
+ {
+  "id": "thermocline_wraith",
+  "name": "Termoklin Hayaleti",
+  "plan": "jelly",
+  "archetype": "drifter",
+  "zone": "meso",
+  "y": [
+   48,
+   25
+  ],
+  "metres": [
+   150,
+   400
+  ],
+  "width": 2.0,
+  "height": 2.0,
+  "health": 30,
+  "speed": 0.15,
+  "damage": 3,
+  "aggression": 0,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "drift",
+   "glow",
+   "sting_touch"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "XL",
+  "glow": false,
+  "translucent": true,
+  "egg": [
+   14214898,
+   9368831
+  ],
+  "cubes": 30,
+  "texture": [
+   256,
+   128
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 2.5,
+  "model_height": 4.43,
+  "model_width": 2.5,
+  "boss": false
+ },
+ {
+  "id": "methane_beetle",
+  "name": "Metan Böceği",
+  "plan": "isopod",
+  "archetype": "crustacean",
+  "zone": "vent",
+  "y": [
+   17,
+   -183
+  ],
+  "metres": [
+   500,
+   3000
+  ],
+  "width": 0.4,
+  "height": 0.25,
+  "health": 6,
+  "speed": 0.5,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   2,
+   5
+  ],
+  "abilities": [
+   "walker",
+   "scavenger",
+   "curl",
+   "vent"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   6968384,
+   15910986
+  ],
+  "cubes": 27,
+  "texture": [
+   64,
+   32
+  ],
+  "animations": [
+   "idle",
+   "retract",
+   "swim"
+  ],
+  "length": 0.74,
+  "model_height": 0.29,
+  "model_width": 0.5,
+  "boss": false
+ },
+ {
+  "id": "amberlight_cuttle",
+  "name": "Kehribar Mürekkep Balığı",
+  "plan": "squid",
+  "archetype": "cephalopod",
+  "zone": "meso",
+  "y": [
+   43,
+   -7
+  ],
+  "metres": [
+   200,
+   800
+  ],
+  "width": 0.45,
+  "height": 0.3,
+  "health": 10,
+  "speed": 1.0,
+  "damage": 1,
+  "aggression": 0,
+  "group": [
+   1,
+   3
+  ],
+  "abilities": [
+   "ink",
+   "flash",
+   "glow"
+  ],
+  "prey": true,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   13141546,
+   16758858
+  ],
+  "cubes": 18,
+  "texture": [
+   64,
+   32
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 0.76,
+  "model_height": 0.28,
+  "model_width": 0.62,
+  "boss": false
+ },
+ {
+  "id": "reef_warden",
+  "name": "Resif Bekçisi",
+  "plan": "fish",
+  "archetype": "pelagic",
+  "zone": "kiyi",
+  "y": [
+   63,
+   57
+  ],
+  "metres": [
+   0,
+   60
+  ],
+  "width": 1.4,
+  "height": 0.9,
+  "health": 40,
+  "speed": 0.9,
+  "damage": 7,
+  "aggression": 1,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "bite",
+   "home"
+  ],
+  "prey": false,
+  "climate": "warm",
+  "size": "L",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   2787962,
+   15913546
+  ],
+  "cubes": 33,
+  "texture": [
+   64,
+   128
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 3.44,
+  "model_height": 1.59,
+  "model_width": 1.38,
+  "boss": false
+ },
+ {
+  "id": "wreckling",
+  "name": "Batık Keşişi",
+  "plan": "crab",
+  "archetype": "crustacean",
+  "zone": "epi",
+  "y": [
+   63,
+   -263
+  ],
+  "metres": [
+   0,
+   4000
+  ],
+  "width": 0.4,
+  "height": 0.4,
+  "health": 6,
+  "speed": 0.5,
+  "damage": 0,
+  "aggression": 0,
+  "group": [
+   1,
+   3
+  ],
+  "abilities": [
+   "walker",
+   "thief",
+   "curl"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "S",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   13141578,
+   6969930
+  ],
+  "cubes": 23,
+  "texture": [
+   64,
+   32
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "retract",
+   "swim"
+  ],
+  "length": 0.79,
+  "model_height": 0.77,
+  "model_width": 0.95,
+  "boss": false
+ },
+ {
+  "id": "storm_eel",
+  "name": "Fırtına Yılan Balığı",
+  "plan": "eel",
+  "archetype": "pelagic",
+  "zone": "epi",
+  "y": [
+   63,
+   58
+  ],
+  "metres": [
+   0,
+   50
+  ],
+  "width": 0.6,
+  "height": 0.3,
+  "health": 16,
+  "speed": 1.1,
+  "damage": 5,
+  "aggression": 2,
+  "group": [
+   1,
+   2
+  ],
+  "abilities": [
+   "shock",
+   "glow"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "M",
+  "glow": true,
+  "translucent": false,
+  "egg": [
+   2771578,
+   9368831
+  ],
+  "cubes": 20,
+  "texture": [
+   64,
+   32
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 2.38,
+  "model_height": 0.32,
+  "model_width": 0.31,
+  "boss": false
+ },
+ {
+  "id": "kraken",
+  "name": "Kraken",
+  "plan": "octopus",
+  "archetype": "boss",
+  "zone": "epi",
+  "y": [
+   63,
+   -143
+  ],
+  "metres": [
+   0,
+   2500
+  ],
+  "width": 4.0,
+  "height": 4.0,
+  "health": 420,
+  "speed": 0.9,
+  "damage": 14,
+  "aggression": 3,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "boss",
+   "kraken"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "XL",
+  "glow": true,
+  "translucent": false,
+  "egg": [
+   8001568,
+   16767072
+  ],
+  "cubes": 32,
+  "texture": [
+   256,
+   256
+  ],
+  "animations": [
+   "idle",
+   "swim"
+  ],
+  "length": 2.53,
+  "model_height": 9.68,
+  "model_width": 2.01,
+  "boss": true
+ },
+ {
+  "id": "megalodon",
+  "name": "Megalodon",
+  "plan": "shark",
+  "archetype": "boss",
+  "zone": "meso",
+  "y": [
+   63,
+   -63
+  ],
+  "metres": [
+   0,
+   1500
+  ],
+  "width": 5.0,
+  "height": 3.0,
+  "health": 320,
+  "speed": 1.4,
+  "damage": 18,
+  "aggression": 3,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "boss",
+   "megalodon"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "XL",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   4871004,
+   1711392
+  ],
+  "cubes": 41,
+  "texture": [
+   512,
+   512
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 19.3,
+  "model_height": 6.12,
+  "model_width": 8.88,
+  "boss": true
+ },
+ {
+  "id": "leviathan",
+  "name": "Hendek Leviathanı",
+  "plan": "eel",
+  "archetype": "boss",
+  "zone": "hadal",
+  "y": [
+   -457,
+   -506
+  ],
+  "metres": [
+   6000,
+   11000
+  ],
+  "width": 4.0,
+  "height": 3.0,
+  "health": 650,
+  "speed": 1.1,
+  "damage": 20,
+  "aggression": 3,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "boss",
+   "leviathan"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "XL",
+  "glow": true,
+  "translucent": false,
+  "egg": [
+   1450540,
+   4124927
+  ],
+  "cubes": 127,
+  "texture": [
+   512,
+   1024
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 24.75,
+  "model_height": 5.69,
+  "model_width": 4.56,
+  "boss": true
+ },
+ {
+  "id": "charybdis",
+  "name": "Karybdis",
+  "plan": "charybdis",
+  "archetype": "boss",
+  "zone": "epi",
+  "y": [
+   63,
+   33
+  ],
+  "metres": [
+   0,
+   300
+  ],
+  "width": 6.0,
+  "height": 3.0,
+  "health": 380,
+  "speed": 0.0,
+  "damage": 12,
+  "aggression": 3,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "boss",
+   "charybdis"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "XL",
+  "glow": false,
+  "translucent": false,
+  "egg": [
+   5914676,
+   15919832
+  ],
+  "cubes": 63,
+  "texture": [
+   512,
+   512
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 6.5,
+  "model_height": 5.5,
+  "model_width": 6.5,
+  "boss": true
+ },
+ {
+  "id": "sea_serpent",
+  "name": "Deniz Ejderi",
+  "plan": "eel",
+  "archetype": "boss",
+  "zone": "epi",
+  "y": [
+   63,
+   43
+  ],
+  "metres": [
+   0,
+   200
+  ],
+  "width": 3.0,
+  "height": 2.0,
+  "health": 360,
+  "speed": 1.3,
+  "damage": 13,
+  "aggression": 3,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "boss",
+   "sea_serpent"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "XL",
+  "glow": true,
+  "translucent": false,
+  "egg": [
+   2058842,
+   15917146
+  ],
+  "cubes": 110,
+  "texture": [
+   512,
+   512
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 19.66,
+  "model_height": 4.06,
+  "model_width": 3.0,
+  "boss": true
+ },
+ {
+  "id": "siren",
+  "name": "Derin Sireni",
+  "plan": "siren",
+  "archetype": "boss",
+  "zone": "cave",
+  "y": [
+   58,
+   -7
+  ],
+  "metres": [
+   50,
+   800
+  ],
+  "width": 1.0,
+  "height": 2.6,
+  "health": 240,
+  "speed": 0.9,
+  "damage": 8,
+  "aggression": 3,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "boss",
+   "siren"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "XL",
+  "glow": true,
+  "translucent": false,
+  "egg": [
+   9085100,
+   9368831
+  ],
+  "cubes": 45,
+  "texture": [
+   64,
+   128
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 0.78,
+  "model_height": 4.44,
+  "model_width": 0.81,
+  "boss": true
+ },
+ {
+  "id": "trench_crawler",
+  "name": "Hendek Sürüngeni",
+  "plan": "eel",
+  "archetype": "boss",
+  "zone": "hadal",
+  "y": [
+   -407,
+   -506
+  ],
+  "metres": [
+   5500,
+   11000
+  ],
+  "width": 2.0,
+  "height": 1.2,
+  "health": 160,
+  "speed": 0.9,
+  "damage": 10,
+  "aggression": 3,
+  "group": [
+   1,
+   1
+  ],
+  "abilities": [
+   "boss",
+   "trench_crawler"
+  ],
+  "prey": false,
+  "climate": "any",
+  "size": "XL",
+  "glow": true,
+  "translucent": false,
+  "egg": [
+   12103840,
+   15788248
+  ],
+  "cubes": 45,
+  "texture": [
+   256,
+   256
+  ],
+  "animations": [
+   "attack",
+   "idle",
+   "swim"
+  ],
+  "length": 8.94,
+  "model_height": 1.62,
+  "model_width": 3.12,
+  "boss": true
+ }
+]

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "fts_deepwaters:block/abyssal_clay"
+      },
+      {
+        "model": "fts_deepwaters:block/abyssal_clay",
+        "y": 90
+      },
+      {
+        "model": "fts_deepwaters:block/abyssal_clay",
+        "y": 180
+      },
+      {
+        "model": "fts_deepwaters:block/abyssal_clay",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,169 @@
+<title>Deep Waters Test Kılavuzu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: tek sütun saha kontrol listesi; her bölüm bir dalış seviyesi gibi, maddeler işaretlenir ve ilerleme üstte sayılır */
+:root{
+  --bg:#f1f5f7; --panel:#ffffff; --fg:#13222c; --muted:#56707f; --line:#d3dde3;
+  --accent:#0b6e8e; --done:#2f7d4a; --warn:#9a6a00;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a151c; --panel:#10202a; --fg:#dae7ed; --muted:#8ba6b4; --line:#20343f; --accent:#4bb7d6; --done:#79c48c; --warn:#e0b44f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a151c; --panel:#10202a; --fg:#dae7ed; --muted:#8ba6b4; --line:#20343f; --accent:#4bb7d6; --done:#79c48c; --warn:#e0b44f; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+main{max-width:860px;margin:0 auto;display:grid;gap:36px}
+h1,h2,h3{font-family:var(--display);line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:1.9rem}
+h2{font-size:1.3rem;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2 .count{font:500 12px var(--mono);color:var(--muted)}
+p{margin:0;max-width:68ch}
+.lede{color:var(--muted)}
+section{display:grid;gap:12px}
+code,kbd{font:13px var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:0 5px;overflow-wrap:anywhere}
+kbd{border-bottom-width:2px}
+.progress{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bar{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--done);transition:width .3s}
+.progress span{font:500 13px var(--mono);font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.progress button{font:500 12px var(--mono);background:none;border:1px solid var(--line);color:var(--muted);border-radius:4px;padding:3px 8px;cursor:pointer}
+.progress button:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.items{display:grid;gap:8px}
+label.item{display:grid;grid-template-columns:22px 1fr;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;cursor:pointer}
+label.item input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--done)}
+label.item div{min-width:0;display:grid;gap:4px}
+label.item b{font-weight:600}
+label.item .see{color:var(--muted);font-size:14px}
+label.item .see::before{content:"Beklenen: ";color:var(--accent);font-weight:600}
+label.item:has(input:checked){border-color:var(--done)}
+label.item:has(input:checked) b{text-decoration:line-through;text-decoration-color:var(--done)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.shots figure{margin:0;display:grid;gap:4px}
+.shots img{border-radius:6px;border:1px solid var(--line);display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.shots figcaption{font:12px var(--mono);color:var(--muted)}
+.note{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:6px;padding:10px 14px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+<main>
+<header style="display:grid;gap:10px">
+  <h1>FT's Geology: Deep Waters test kılavuzu</h1>
+  <p class="lede">Bu sürümdeki yenilikleri ve önceki raporda benim test edemediğim noktaları kendi oyununda sırayla denemek için. İşaretlediklerin bu tarayıcıda saklanır.</p>
+</header>
+
+<div class="progress" role="status"><div class="bar"><i id="fill"></i></div><span id="count">0 / 0</span><button type="button" id="reset">Sıfırla</button></div>
+
+<section>
+  <h2>Hazırlık</h2>
+  <p>Kurulu jar: <code>mods/fts-deepwaters-0.1.0.jar</code>. Geology 0.11.4 (S98) veya 0.12.0-beta.1 ile çalışır. Yapılar yalnızca <b>yeni üretilen</b> chunk'larda çıkar: ya yeni dünya aç ya da eski dünyada daha önce gitmediğin yerlere git.</p>
+  <div class="tw"><table>
+    <tr><th>Dosya</th><th>Nerede</th></tr>
+    <tr><td>Sunucu ayarları (dalış)</td><td><code>saves/&lt;dünya&gt;/serverconfig/fts_deepwaters-server.toml</code></td></tr>
+    <tr><td>İstemci ayarları (kararma)</td><td><code>config/fts_deepwaters-client.toml</code></td></tr>
+  </table></div>
+  <p class="lede">Forge ayar dosyalarını oyun açıkken izler: kaydettiğin değişiklik birkaç saniye içinde geçerli olur. Olmazsa dünyadan çıkıp yeniden gir.</p>
+</section>
+
+<section>
+  <h2>Ayarlar <span class="count" data-group="cfg"></span></h2>
+  <div class="items" data-group="cfg">
+    <label class="item"><input type="checkbox" id="cfg-1"><div><b><code>divingMechanics = false</code> ile 40 blok derine tüple in, sonra hızla çık</b><span class="see">Dalış bilgisayarı durak istemez, vurgun, narkoz ve soğuk olmaz. Tüp hava verir ve azalır. Denizaltıda ve çanda boğulmazsın.</span></div></label>
+    <label class="item"><input type="checkbox" id="cfg-2"><div><b><code>gearRequirement = 0</code>: elbisesiz soğuk suda bekle; sert zırhla sınırının altına in</b><span class="see">Isı göstergesi düşmez, zırh ezilmez. <code>2</code> yapınca soğuk iki kat hızlı, ezilme iki kat sert.</span></div></label>
+    <label class="item"><input type="checkbox" id="cfg-3"><div><b><code>decompressionStops = 2</code> ile 25 dakika 40 m'de kal</b><span class="see">Bilgisayardaki yüzeye çıkış süresi aşağı yukarı iki katına çıkar (sondada 38 dk'dan 72 dk'ya). Duraksız süre değişmez.</span></div></label>
+    <label class="item"><input type="checkbox" id="cfg-4"><div><b><code>decompressionStops = 0</code> ile aynı dalış</b><span class="see">Bilgisayar hiç DURAK göstermez, hızlı çıkışta vurgun belirtisi olmaz.</span></div></label>
+    <label class="item"><input type="checkbox" id="cfg-5"><div><b>İstemcide <code>depthDarkness = false</code>; sonra <code>true</code> ve <code>depthDarknessStrength = 0.5</code> ve <code>1.5</code></b><span class="see">Kapalıyken su her derinlikte vanilla rengindedir. 0.5'te derin su belirgin şekilde daha açık, 1.5'te daha koyu. Shader açıkken de aynı oranda değişir.</span></div></label>
+  </div>
+</section>
+
+<section>
+  <h2>Denizaltı kabini <span class="count" data-group="cab"></span></h2>
+  <div class="shots"><figure><img src="qa/cockpit.jpg" alt="Kabinden görünüm: pirinç çerçeveli cam paneller, alt ortada lövye ve göstergeli konsol"><figcaption>Keşif denizaltısı, 30 m</figcaption></figure></div>
+  <div class="items" data-group="cab">
+    <label class="item"><input type="checkbox" id="cab-1"><div><b>Bir denizaltıya bin, <kbd>F5</kbd> ile birinci şahsa geç</b><span class="see">Önde, üstte, yanlarda ve altta pirinç çerçeveli cam paneller; arkada perçinli çelik duvar ve ızgara zemin. Alt ortada kırmızı başlıklı lövye ve iki göstergeli konsol.</span></div></label>
+    <label class="item"><input type="checkbox" id="cab-2"><div><b><kbd>W</kbd> <kbd>S</kbd> <kbd>A</kbd> <kbd>D</kbd> ile sür, <kbd>Boşluk</kbd> ve <kbd>C</kbd> ile yüksel/alçal</b><span class="see">Lövye ileri, geri, sola, sağa yumuşakça eğilir; yükselip alçalırken biraz kalkar ve iner. Tuşu bırakınca ortaya döner.</span></div></label>
+    <label class="item"><input type="checkbox" id="cab-3"><div><b>Aşağı ve yukarı bak; batiskafla 3000 m altına in ve <kbd>L</kbd> ile lambaları aç</b><span class="see">Alt ve üst camdan dışarısı görünür. Lambalar açıkken çevre aydınlanır, kabin içi okunur. Kabin içinde ağzından kabarcık çıkmaz.</span></div></label>
+    <label class="item"><input type="checkbox" id="cab-5"><div><b><kbd>F5</kbd> ile 3. şahsa geç, fare tekerleğini çevir</b><span class="see">Kamera araca yaklaşır ve uzaklaşır; sıcak çubuk yuvası değişmez. Batiskafın lambaları açıkken shader'la da çevre aydınlık görünür.</span></div></label>
+    <label class="item"><input type="checkbox" id="cab-6"><div><b>İşçi denizaltıyla <kbd>R</kbd>'yi basılı tutarak taş kaz; sonra matkap yuvasına demir, ardından elmas matkap ucu tak</b><span class="see">Blok çatlayarak kırılır: matkapsız taş yaklaşık 4 sn, demir uçla 1,6 sn, elmasla 0,8 sn. Tuşu bırakınca çatlak kaybolur. Bloklar ambara gider; parça yuvalarına hiçbir şey girmez; uç her blokta biraz aşınır.</span></div></label>
+    <label class="item"><input type="checkbox" id="cab-7"><div><b>Denizaltıdayken eğilme tuşuna bir kez bas; sonra bırakıp iki saniye içinde tekrar bas</b><span class="see">İlk basışta inmez, "inmek için tekrar bas" uyarısı çıkar. İkinci basışta iner. Uyarıdan sonra iki saniye beklersen tekrar uyarı çıkar.</span></div></label>
+    <label class="item"><input type="checkbox" id="cab-4"><div><b>Aynısını bir shader paketiyle dene</b><span class="see">Kabin ve camlar düzgün çizilir; camın arkasında suyun rengi, sisi ve yüzeyi görünür.</span></div></label>
+  </div>
+</section>
+
+<section>
+  <h2>Deniz feneri <span class="count" data-group="lh"></span></h2>
+  <div class="shots">
+    <figure><img src="qa/lighthouse.jpg" alt="Açık denizde kayalık üzerinde beyaz-kırmızı bantlı deniz feneri"><figcaption>Gündüz</figcaption></figure>
+    <figure><img src="qa/lighthouse-night.jpg" alt="Gece deniz feneri, tepedeki cam lamba odası"><figcaption>Gece</figcaption></figure>
+  </div>
+  <p>Kıyıdan uzak, 6–28 blok derinliğindeki açık sığlıklarda çıkar. En yakınını bulmak için:</p>
+  <p><code>/locate structure fts_deepwaters:lighthouse</code></p>
+  <p class="lede">Elle koymak için altında en az iki blok su olan herhangi bir yerde <code>/place feature fts_deepwaters:lighthouse</code>. Kayalık sudan yükselir; çevresinde su yığılmamalı.</p>
+  <div class="items" data-group="lh">
+    <label class="item"><input type="checkbox" id="lh-1"><div><b>Feneri ve kayalığı dışarıdan incele</b><span class="see">Kayalık doğal görünür, su altında genişler. Kapının önünde bir basamak, gövdede yer yer pencere var.</span></div></label>
+    <label class="item"><input type="checkbox" id="lh-2"><div><b>İçeri gir, merdivenden tırman, lamba odasından galeriye çık</b><span class="see">Merdiven doğrudan lamba odasının tabanına çıkar. Kapı tarafındaki cam boşluğundan galeriye çıkılır; korkuluk kesintisiz dolanır.</span></div></label>
+    <label class="item"><input type="checkbox" id="lh-3"><div><b>Zemin kattaki sandığı ve (varsa) lamba odasındaki sandığı aç</b><span class="see">Zeminde harita, pusula, saat, halat, demir, balık, kuru yosun gibi şeyler. Lamba odasındaki sandık yaklaşık %40 ihtimalle var.</span></div></label>
+    <label class="item"><input type="checkbox" id="lh-4"><div><b>Gece uzaktan, tekneden bak</b><span class="see">Tepedeki cam oda içindeki lambayla parlar, denizden seçilir.</span></div></label>
+  </div>
+</section>
+
+<section>
+  <h2>Muhafızlı mağara <span class="count" data-group="gc"></span></h2>
+  <div class="shots"><figure><img src="qa/guarded-cave.jpg" alt="Prizmarin ve deniz fenerleriyle çevrili sualtı mağara girişi, üstünde kilit taşı"><figcaption>Prizmarin girişli mağara, Complementary</figcaption></figure></div>
+  <p>Sualtı yamaçlarının dibinde, yaklaşık 180–610 m'de (Y 8–45) çıkar: sığdakilere tüple, derindekilere derin plakalı sert dalış giysisiyle ya da denizaltıyla ulaşılır. Bekçiyle dövüşmek için dalgıçken <b>zıpkın tüfeği</b>, denizaltıdayken <kbd>T</kbd> ile <b>torpido</b> kullan. En yakınını bulmak için:</p>
+  <p><code>/locate structure fts_deepwaters:guarded_cave</code></p>
+  <p class="lede">Elle koymak için su altında herhangi bir zeminde <code>/place feature fts_deepwaters:guarded_cave</code>. Yakında yamaç yoksa mağara ağzının üstüne kendi kaya tümseğini örer.</p>
+  <div class="note"><b>Önemli:</b> Bekçi yalnızca <b>hayatta kalma</b> modunda uyanır. Yaratıcı moddaysan önce <code>/gamemode survival</code>.</div>
+  <div class="items" data-group="gc">
+    <label class="item"><input type="checkbox" id="gc-1"><div><b>Girişe uzaktan bak</b><span class="see">Mağara düz zeminde de havada asılı değil, tabana oturan bir kaya tepesi. Ağız iki blok derinliğinde renkli taşla kaplı: siren prizmarin, kraken ametist, megalodon kemik, deniz yılanı yeşil bakır. Aralarda ışık blokları var, karanlık suda uzaktan görünür. Ağzın üstünde parlayan kilit taşı.</span></div></label>
+    <label class="item"><input type="checkbox" id="gc-2"><div><b>Hayatta kalma modunda 22 blok yaklaş</b><span class="see">Eylem çubuğunda "Kilit taşı parlıyor..." mesajı ve girişin önünde bekçi belirir, sana saldırır. İkinci kez yaklaşınca yenisi gelmez.</span></div></label>
+    <label class="item"><input type="checkbox" id="gc-3"><div><b>Bekçiyi yen, tüneli izle, hava cebine çık</b><span class="see">Mağara kendi kaya tepesinin içindedir, ağzı açıktır. Tünel tabanında deniz hıyarları yolu gösterir. Sondaki kubbede hava var; su çizgisinde üç sandık: bol zümrüt, altın, elmas; her sandıkta ayrıca altın elma, deniz kalbi, hazine büyülü kitap, büyülü trident ya da elmas blok gibi bir hazine.</span></div></label>
+    <label class="item"><input type="checkbox" id="gc-4"><div><b>Kilit taşını kırmayı dene</b><span class="see">Elmas kazmayla bile çok yavaş kırılır, patlamalara dayanır ve hiçbir şey düşürmez.</span></div></label>
+  </div>
+</section>
+
+<section>
+  <h2>Eski raporda açık kalanlar <span class="count" data-group="old"></span></h2>
+  <div class="items" data-group="old">
+    <label class="item"><input type="checkbox" id="old-1"><div><b>Flowing Fluids yüklüyken yeni dünyada okyanusa git, 5 dakika TPS'i izle</b><span class="see">Deniz yüzeyinde sürekli akan ya da basamaklanan su yok, TPS 20'ye yakın.</span></div></label>
+    <label class="item"><input type="checkbox" id="old-2"><div><b>Shader ile 100 m, 1000 m, 4000 m</b><span class="see">Derinlik arttıkça kararır; biyolüminesans ve lambalar parlar; maske takılıyken kenar çerçevesi görünür.</span></div></label>
+    <label class="item"><input type="checkbox" id="old-3"><div><b>Small Ships gemisine dalış çanı koy, gemiyle sür, çanı indir</b><span class="see">Çan gemiyle hareket eder, indirince içinde hava cebi olur.</span></div></label>
+    <label class="item"><input type="checkbox" id="old-4"><div><b>İki oyunculu sunucu: biri denizaltı sürsün, diğeri yolcu; birlikte bir bekçiye saldırın</b><span class="see">İki ekranda da HUD, kabin ve boss barı aynı. Dalış bilgisayarı herkes için ayrı hesaplanır.</span></div></label>
+    <label class="item"><input type="checkbox" id="old-5"><div><b>Görüş mesafesi 12 ve 24 ile 10'ar dakika okyanusta gez, Distant Horizons açıkken</b><span class="see">Belleğin taşmaz; <code>logs/latest.log</code>'da OutOfMemory yok.</span></div></label>
+    <label class="item"><input type="checkbox" id="old-6"><div><b>Rıhtıma Create dinamosundan ya da FE kablosundan enerji ver</b><span class="see">Rıhtım enerjiyi alır ve yanındaki denizaltıyı şarj eder.</span></div></label>
+  </div>
+</section>
+
+<section>
+  <h2>Sorun bulursan</h2>
+  <p>Ne yaptığını, ne beklediğini ve ne gördüğünü yaz; mümkünse ekran görüntüsünü ve <code>logs/latest.log</code> dosyasını ekle. Çökme olduysa <code>crash-reports</code> klasöründeki en yeni dosya da işe yarar.</p>
+</section>
+</main>
+<script>
+(function(){
+  var KEY="dw-test-guide-v1", saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){saved={};}
+  var boxes=[].slice.call(document.querySelectorAll('label.item input'));
+  function update(){
+    var done=boxes.filter(function(b){return b.checked}).length;
+    document.getElementById('count').textContent=done+" / "+boxes.length;
+    document.getElementById('fill').style.width=(boxes.length?done/boxes.length*100:0)+"%";
+    document.querySelectorAll('h2 .count').forEach(function(c){
+      var g=[].slice.call(document.querySelectorAll('.items[data-group="'+c.dataset.group+'"] input'));
+      c.textContent=g.filter(function(b){return b.checked}).length+"/"+g.length;
+    });
+  }
+  boxes.forEach(function(b){
+    b.checked=!!saved[b.id];
+    b.addEventListener('change',function(){saved[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}update();});
+  });
+  document.getElementById('reset').addEventListener('click',function(){
+    boxes.forEach(function(b){b.checked=false;});saved={};try{localStorage.removeItem(KEY);}catch(e){}update();
+  });
+  update();
+})();
+</script>

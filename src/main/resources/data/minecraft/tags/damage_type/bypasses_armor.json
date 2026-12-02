@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "fts_deepwaters:decompression",
+    "fts_deepwaters:oxygen_toxicity",
+    "fts_deepwaters:hypoxia",
+    "fts_deepwaters:implosion"
+  ]
+}

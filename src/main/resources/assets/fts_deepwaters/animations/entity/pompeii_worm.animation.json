@@ -1,0 +1,223 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.pompeii_worm.idle": {
+   "loop": true,
+   "animation_length": 4.4,
+   "bones": {
+    "plume0": {
+     "rotation": [
+      "math.sin((query.anim_time / 4.4 * 1 + 0) * 360) * 8",
+      0,
+      "math.sin((query.anim_time / 4.4 * 1 + 0.25) * 360) * 8"
+     ]
+    },
+    "plume1": {
+     "rotation": [
+      "math.sin((query.anim_time / 4.4 * 1 + 0.17) * 360) * 8",
+      0,
+      "math.sin((query.anim_time / 4.4 * 1 + 0.42) * 360) * 8"
+     ]
+    },
+    "plume2": {
+     "rotation": [
+      "math.sin((query.anim_time / 4.4 * 1 + 0.34) * 360) * 8",
+      0,
+      "math.sin((query.anim_time / 4.4 * 1 + 0.59) * 360) * 8"
+     ]
+    },
+    "plume3": {
+     "rotation": [
+      "math.sin((query.anim_time / 4.4 * 1 + 0.51) * 360) * 8",
+      0,
+      "math.sin((query.anim_time / 4.4 * 1 + 0.76) * 360) * 8"
+     ]
+    },
+    "plume4": {
+     "rotation": [
+      "math.sin((query.anim_time / 4.4 * 1 + 0.68) * 360) * 8",
+      0,
+      "math.sin((query.anim_time / 4.4 * 1 + 0.93) * 360) * 8"
+     ]
+    }
+   }
+  },
+  "animation.pompeii_worm.swim": {
+   "loop": true,
+   "animation_length": 2.0,
+   "bones": {
+    "plume0": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.0 * 1 + 0) * 360) * 8",
+      0,
+      "math.sin((query.anim_time / 2.0 * 1 + 0.25) * 360) * 8"
+     ]
+    },
+    "plume1": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.0 * 1 + 0.17) * 360) * 8",
+      0,
+      "math.sin((query.anim_time / 2.0 * 1 + 0.42) * 360) * 8"
+     ]
+    },
+    "plume2": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.0 * 1 + 0.34) * 360) * 8",
+      0,
+      "math.sin((query.anim_time / 2.0 * 1 + 0.59) * 360) * 8"
+     ]
+    },
+    "plume3": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.0 * 1 + 0.51) * 360) * 8",
+      0,
+      "math.sin((query.anim_time / 2.0 * 1 + 0.76) * 360) * 8"
+     ]
+    },
+    "plume4": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.0 * 1 + 0.68) * 360) * 8",
+      0,
+      "math.sin((query.anim_time / 2.0 * 1 + 0.93) * 360) * 8"
+     ]
+    }
+   }
+  },
+  "animation.pompeii_worm.retract": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 0.4,
+   "bones": {
+    "plume0": {
+     "scale": {
+      "0.0": [
+       1,
+       1,
+       1
+      ],
+      "0.4": [
+       0.2,
+       0.2,
+       0.2
+      ]
+     },
+     "position": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       0,
+       -3,
+       0
+      ]
+     }
+    },
+    "plume1": {
+     "scale": {
+      "0.0": [
+       1,
+       1,
+       1
+      ],
+      "0.4": [
+       0.2,
+       0.2,
+       0.2
+      ]
+     },
+     "position": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       0,
+       -3,
+       0
+      ]
+     }
+    },
+    "plume2": {
+     "scale": {
+      "0.0": [
+       1,
+       1,
+       1
+      ],
+      "0.4": [
+       0.2,
+       0.2,
+       0.2
+      ]
+     },
+     "position": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       0,
+       -3,
+       0
+      ]
+     }
+    },
+    "plume3": {
+     "scale": {
+      "0.0": [
+       1,
+       1,
+       1
+      ],
+      "0.4": [
+       0.2,
+       0.2,
+       0.2
+      ]
+     },
+     "position": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       0,
+       -3,
+       0
+      ]
+     }
+    },
+    "plume4": {
+     "scale": {
+      "0.0": [
+       1,
+       1,
+       1
+      ],
+      "0.4": [
+       0.2,
+       0.2,
+       0.2
+      ]
+     },
+     "position": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       0,
+       -3,
+       0
+      ]
+     }
+    }
+   }
+  }
+ }
+}

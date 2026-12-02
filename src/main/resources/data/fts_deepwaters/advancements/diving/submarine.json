@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "item": "fts_deepwaters:explorer_submarine"
+    },
+    "title": {
+      "translate": "advancements.fts_deepwaters.diving.submarine.title"
+    },
+    "description": {
+      "translate": "advancements.fts_deepwaters.diving.submarine.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "sub": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fts_deepwaters:explorer_submarine"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "fts_deepwaters:diving/shelf_edge"
+}

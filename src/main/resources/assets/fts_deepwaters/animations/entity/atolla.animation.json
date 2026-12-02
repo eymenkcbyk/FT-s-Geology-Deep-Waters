@@ -1,0 +1,339 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.atolla.swim": {
+   "loop": true,
+   "animation_length": 2.4,
+   "bones": {
+    "oral0": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0) * 360) * 8",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 0.25) * 360) * 8"
+     ]
+    },
+    "oral1": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0.25) * 360) * 8",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 0.5) * 360) * 8"
+     ]
+    },
+    "oral2": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0.5) * 360) * 8",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 0.75) * 360) * 8"
+     ]
+    },
+    "oral3": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0.75) * 360) * 8",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 1) * 360) * 8"
+     ]
+    },
+    "tent0": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 0.25) * 360) * 12"
+     ]
+    },
+    "tent1": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0.05) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 0.3) * 360) * 12"
+     ]
+    },
+    "tent2": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0.1) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 0.35) * 360) * 12"
+     ]
+    },
+    "tent3": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0.15) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 0.4) * 360) * 12"
+     ]
+    },
+    "tent4": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0.2) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 0.45) * 360) * 12"
+     ]
+    },
+    "tent5": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0.25) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 0.5) * 360) * 12"
+     ]
+    },
+    "tent6": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0.3) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 0.55) * 360) * 12"
+     ]
+    },
+    "tent7": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0.35) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 0.6) * 360) * 12"
+     ]
+    },
+    "tent8": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0.4) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 0.65) * 360) * 12"
+     ]
+    },
+    "tent9": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0.45) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 0.7) * 360) * 12"
+     ]
+    },
+    "tent10": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0.5) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 0.75) * 360) * 12"
+     ]
+    },
+    "tent11": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0.55) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 0.8) * 360) * 12"
+     ]
+    },
+    "tent12": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0.6) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 0.85) * 360) * 12"
+     ]
+    },
+    "tent13": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0.65) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 0.9) * 360) * 12"
+     ]
+    },
+    "tent14": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0.7) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 0.95) * 360) * 12"
+     ]
+    },
+    "tent15": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0.75) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 1) * 360) * 12"
+     ]
+    },
+    "tent16": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0.8) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 1.05) * 360) * 12"
+     ]
+    },
+    "tent17": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0.85) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 1.1) * 360) * 12"
+     ]
+    },
+    "tent18": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0.9) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 1.15) * 360) * 12"
+     ]
+    },
+    "tent19": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.4 * 1 + 0.95) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 2.4 * 1 + 1.2) * 360) * 12"
+     ]
+    },
+    "bell": {
+     "scale": [
+      "1 + math.sin((query.anim_time / 2.4 + 0) * 360) * 0.12",
+      "1 + math.sin((query.anim_time / 2.4 + 0) * 360) * -0.12",
+      "1 + math.sin((query.anim_time / 2.4 + 0) * 360) * 0.12"
+     ]
+    }
+   }
+  },
+  "animation.atolla.idle": {
+   "loop": true,
+   "animation_length": 5.28,
+   "bones": {
+    "tent0": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.28 * 1 + 0) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 5.28 * 1 + 0.25) * 360) * 6"
+     ]
+    },
+    "tent1": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.28 * 1 + 0.05) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 5.28 * 1 + 0.3) * 360) * 6"
+     ]
+    },
+    "tent2": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.28 * 1 + 0.1) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 5.28 * 1 + 0.35) * 360) * 6"
+     ]
+    },
+    "tent3": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.28 * 1 + 0.15) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 5.28 * 1 + 0.4) * 360) * 6"
+     ]
+    },
+    "tent4": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.28 * 1 + 0.2) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 5.28 * 1 + 0.45) * 360) * 6"
+     ]
+    },
+    "tent5": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.28 * 1 + 0.25) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 5.28 * 1 + 0.5) * 360) * 6"
+     ]
+    },
+    "tent6": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.28 * 1 + 0.3) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 5.28 * 1 + 0.55) * 360) * 6"
+     ]
+    },
+    "tent7": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.28 * 1 + 0.35) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 5.28 * 1 + 0.6) * 360) * 6"
+     ]
+    },
+    "tent8": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.28 * 1 + 0.4) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 5.28 * 1 + 0.65) * 360) * 6"
+     ]
+    },
+    "tent9": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.28 * 1 + 0.45) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 5.28 * 1 + 0.7) * 360) * 6"
+     ]
+    },
+    "tent10": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.28 * 1 + 0.5) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 5.28 * 1 + 0.75) * 360) * 6"
+     ]
+    },
+    "tent11": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.28 * 1 + 0.55) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 5.28 * 1 + 0.8) * 360) * 6"
+     ]
+    },
+    "tent12": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.28 * 1 + 0.6) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 5.28 * 1 + 0.85) * 360) * 6"
+     ]
+    },
+    "tent13": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.28 * 1 + 0.65) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 5.28 * 1 + 0.9) * 360) * 6"
+     ]
+    },
+    "tent14": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.28 * 1 + 0.7) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 5.28 * 1 + 0.95) * 360) * 6"
+     ]
+    },
+    "tent15": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.28 * 1 + 0.75) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 5.28 * 1 + 1) * 360) * 6"
+     ]
+    },
+    "tent16": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.28 * 1 + 0.8) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 5.28 * 1 + 1.05) * 360) * 6"
+     ]
+    },
+    "tent17": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.28 * 1 + 0.85) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 5.28 * 1 + 1.1) * 360) * 6"
+     ]
+    },
+    "tent18": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.28 * 1 + 0.9) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 5.28 * 1 + 1.15) * 360) * 6"
+     ]
+    },
+    "tent19": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.28 * 1 + 0.95) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 5.28 * 1 + 1.2) * 360) * 6"
+     ]
+    },
+    "bell": {
+     "scale": [
+      "1 + math.sin((query.anim_time / 5.28 + 0) * 360) * 0.06",
+      "1 + math.sin((query.anim_time / 5.28 + 0) * 360) * -0.06",
+      "1 + math.sin((query.anim_time / 5.28 + 0) * 360) * 0.06"
+     ]
+    }
+   }
+  }
+ }
+}

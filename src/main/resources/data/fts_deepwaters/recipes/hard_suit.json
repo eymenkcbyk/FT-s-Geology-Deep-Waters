@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    "IRI",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "item": "fts_deepwaters:pressure_plate"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "R": {
+      "item": "fts_deepwaters:co2_scrubber"
+    }
+  },
+  "result": {
+    "item": "fts_deepwaters:hard_suit",
+    "count": 1
+  }
+}

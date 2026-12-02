@@ -1,0 +1,141 @@
+{
+  "parent": "fts_deepwaters:bosses/leviathan",
+  "display": {
+    "icon": {
+      "item": "minecraft:heart_of_the_sea"
+    },
+    "title": {
+      "translate": "advancements.fts_deepwaters.bosses.all.title"
+    },
+    "description": {
+      "translate": "advancements.fts_deepwaters.bosses.all.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "kraken": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "fts_deepwaters:kraken"
+            }
+          }
+        ]
+      }
+    },
+    "megalodon": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "fts_deepwaters:megalodon"
+            }
+          }
+        ]
+      }
+    },
+    "leviathan": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "fts_deepwaters:leviathan"
+            }
+          }
+        ]
+      }
+    },
+    "charybdis": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "fts_deepwaters:charybdis"
+            }
+          }
+        ]
+      }
+    },
+    "sea_serpent": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "fts_deepwaters:sea_serpent"
+            }
+          }
+        ]
+      }
+    },
+    "siren": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "fts_deepwaters:siren"
+            }
+          }
+        ]
+      }
+    },
+    "trench_crawler": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "fts_deepwaters:trench_crawler"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "kraken"
+    ],
+    [
+      "megalodon"
+    ],
+    [
+      "leviathan"
+    ],
+    [
+      "charybdis"
+    ],
+    [
+      "sea_serpent"
+    ],
+    [
+      "siren"
+    ],
+    [
+      "trench_crawler"
+    ]
+  ],
+  "rewards": {
+    "experience": 1000
+  }
+}

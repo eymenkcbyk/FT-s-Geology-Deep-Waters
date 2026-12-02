@@ -1,0 +1,1972 @@
+{
+ "species": [
+  {
+   "id": "anchovy",
+   "name": "Hamsi",
+   "scientific": "Engraulis encrasicolus",
+   "zone": "epi",
+   "metres": [
+    0,
+    150
+   ],
+   "y": [
+    63,
+    48
+   ],
+   "archetype": "school",
+   "fictional": false,
+   "size": "S",
+   "first_batch": true,
+   "behaviour": "Binlerce bireylik sürüler; avcı yaklaşınca dönen bir \"yem topu\"na sıkışır. Her avcının besini; ağla toplu avlanır."
+  },
+  {
+   "id": "bluefish",
+   "name": "Lüfer",
+   "scientific": "Pomatomus saltatrix",
+   "zone": "epi",
+   "metres": [
+    0,
+    200
+   ],
+   "y": [
+    63,
+    43
+   ],
+   "archetype": "school",
+   "fictional": false,
+   "size": "M",
+   "first_batch": false,
+   "behaviour": "Hamsi sürülerine dalan saldırgan av sürüsü; yakalanınca çırpınır, olta misinasını keser."
+  },
+  {
+   "id": "bluefin_tuna",
+   "name": "Mavi Yüzgeçli Orkinos",
+   "scientific": "Thunnus thynnus",
+   "zone": "epi",
+   "metres": [
+    0,
+    500
+   ],
+   "y": [
+    63,
+    17
+   ],
+   "archetype": "pelagic",
+   "fictional": false,
+   "size": "L",
+   "first_batch": true,
+   "behaviour": "Çok hızlı, sıcak kanlı göçmen; mevsimle göç eder. Büyük av, çok yemek; küçük teknelere yakalanınca sürükler."
+  },
+  {
+   "id": "swordfish",
+   "name": "Kılıç Balığı",
+   "scientific": "Xiphias gladius",
+   "zone": "epi",
+   "metres": [
+    0,
+    600
+   ],
+   "y": [
+    63,
+    9
+   ],
+   "archetype": "pelagic",
+   "fictional": false,
+   "size": "L",
+   "first_batch": false,
+   "behaviour": "Gece yüzeye, gündüz 600 m'ye iner; kılıcıyla sürüyü yarar. Oltaya takılınca tekneye ve dalgıca saldırabilir."
+  },
+  {
+   "id": "sailfish",
+   "name": "Yelken Balığı",
+   "scientific": "Istiophorus platypterus",
+   "zone": "epi",
+   "metres": [
+    0,
+    200
+   ],
+   "y": [
+    63,
+    43
+   ],
+   "archetype": "pelagic",
+   "fictional": false,
+   "size": "L",
+   "first_batch": false,
+   "behaviour": "Yelken yüzgeciyle sardalya sürüsünü sıkıştırır; denizin en hızlı balığı. Sıçrayarak oltadan kurtulmaya çalışır."
+  },
+  {
+   "id": "sunfish",
+   "name": "Ay Balığı",
+   "scientific": "Mola mola",
+   "zone": "epi",
+   "metres": [
+    0,
+    600
+   ],
+   "y": [
+    63,
+    9
+   ],
+   "archetype": "drifter",
+   "fictional": false,
+   "size": "XL",
+   "first_batch": false,
+   "behaviour": "Yüzeyde yan yatıp güneşlenir, sonra soğuk suya iner. Zararsız; denizanası yer. Tekneyle çarpışabilir."
+  },
+  {
+   "id": "manta_ray",
+   "name": "Dev Manta Vatozu",
+   "scientific": "Mobula birostris",
+   "zone": "epi",
+   "metres": [
+    0,
+    1000
+   ],
+   "y": [
+    63,
+    -23
+   ],
+   "archetype": "filter",
+   "fictional": false,
+   "size": "XL",
+   "first_batch": false,
+   "behaviour": "Plankton süzerek süzülür; temizlik istasyonlarını ziyaret eder. Dalgıcın yanında yüzer, ürkütülmezse kaçmaz."
+  },
+  {
+   "id": "whale_shark",
+   "name": "Balina Köpekbalığı",
+   "scientific": "Rhincodon typus",
+   "zone": "epi",
+   "metres": [
+    0,
+    1900
+   ],
+   "y": [
+    63,
+    -95
+   ],
+   "archetype": "filter",
+   "fictional": false,
+   "size": "XL",
+   "first_batch": false,
+   "behaviour": "Dünyanın en büyük balığı; yavaş, uysal, kril ve hamsi sürülerini izler. Sonarda iz bırakır."
+  },
+  {
+   "id": "great_white",
+   "name": "Büyük Beyaz Köpekbalığı",
+   "scientific": "Carcharodon carcharias",
+   "zone": "epi",
+   "metres": [
+    0,
+    1200
+   ],
+   "y": [
+    63,
+    -39
+   ],
+   "archetype": "pelagic",
+   "fictional": false,
+   "size": "XL",
+   "first_batch": true,
+   "behaviour": "Tepe avcısı; avına alttan pusuyla vurur. Kan ve yaralı canlılar çeker; kafes ve zıpkınla karşılanır."
+  },
+  {
+   "id": "tiger_shark",
+   "name": "Kaplan Köpekbalığı",
+   "scientific": "Galeocerdo cuvier",
+   "zone": "epi",
+   "metres": [
+    0,
+    350
+   ],
+   "y": [
+    63,
+    29
+   ],
+   "archetype": "pelagic",
+   "fictional": false,
+   "size": "L",
+   "first_batch": false,
+   "behaviour": "Her şeyi yer: yüzen eşyaları da yutar (karnından eşya düşebilir). Gece kıyıya yaklaşır."
+  },
+  {
+   "id": "humpback_whale",
+   "name": "Kambur Balina",
+   "scientific": "Megaptera novaeangliae",
+   "zone": "epi",
+   "metres": [
+    0,
+    600
+   ],
+   "y": [
+    63,
+    9
+   ],
+   "archetype": "mammal",
+   "fictional": false,
+   "size": "XL",
+   "first_batch": true,
+   "behaviour": "Uzun şarkılar söyler (hidrofonla kilometrelerce duyulur). Kabarcık ağıyla hamsi avlar; nefes almak için yüzeye çıkar."
+  },
+  {
+   "id": "blue_whale",
+   "name": "Mavi Balina",
+   "scientific": "Balaenoptera musculus",
+   "zone": "epi",
+   "metres": [
+    0,
+    500
+   ],
+   "y": [
+    63,
+    17
+   ],
+   "archetype": "mammal",
+   "fictional": false,
+   "size": "XL",
+   "first_batch": false,
+   "behaviour": "Yaşamış en büyük hayvan; nadir. Kril sürülerini izler. Ölünce dibe batar ve bir balina leşi ekosistemi kurar."
+  },
+  {
+   "id": "dugong",
+   "name": "Dugong",
+   "scientific": "Dugong dugon",
+   "zone": "kiyi",
+   "metres": [
+    0,
+    20
+   ],
+   "y": [
+    63,
+    61
+   ],
+   "archetype": "mammal",
+   "fictional": false,
+   "size": "L",
+   "first_batch": false,
+   "behaviour": "Sıcak sığlarda deniz çayırı otlar; sakin, ürkek. Otladığı çayırı seyreltir."
+  },
+  {
+   "id": "loggerhead",
+   "name": "İribaş Deniz Kaplumbağası (Caretta)",
+   "scientific": "Caretta caretta",
+   "zone": "kiyi",
+   "metres": [
+    0,
+    200
+   ],
+   "y": [
+    63,
+    43
+   ],
+   "archetype": "reptile",
+   "fictional": false,
+   "size": "M",
+   "first_batch": true,
+   "behaviour": "Kumsala yumurtlar (yuvası korunur); denizanası ve yengeç yer. Ağa ve çöpe karışırsa boğulabilir."
+  },
+  {
+   "id": "leatherback",
+   "name": "Deri Sırtlı Kaplumbağa",
+   "scientific": "Dermochelys coriacea",
+   "zone": "epi",
+   "metres": [
+    0,
+    1200
+   ],
+   "y": [
+    63,
+    -39
+   ],
+   "archetype": "reptile",
+   "fictional": false,
+   "size": "L",
+   "first_batch": false,
+   "behaviour": "En büyük kaplumbağa; denizanası sürülerini izleyerek okyanusu aşar, soğuk derin suya dalar."
+  },
+  {
+   "id": "barracuda",
+   "name": "Barakuda",
+   "scientific": "Sphyraena barracuda",
+   "zone": "kiyi",
+   "metres": [
+    0,
+    100
+   ],
+   "y": [
+    63,
+    53
+   ],
+   "archetype": "ambush",
+   "fictional": false,
+   "size": "M",
+   "first_batch": false,
+   "behaviour": "Hareketsiz bekler, ani atılır. Parlak eşyalara (elde tutulan metal) saldırır."
+  },
+  {
+   "id": "dusky_grouper",
+   "name": "Orfoz",
+   "scientific": "Epinephelus marginatus",
+   "zone": "kiyi",
+   "metres": [
+    0,
+    300
+   ],
+   "y": [
+    63,
+    33
+   ],
+   "archetype": "ambush",
+   "fictional": false,
+   "size": "L",
+   "first_batch": true,
+   "behaviour": "Kaya oyuğunda yaşar; meraklıdır, dalgıcı izler. Yuvasından uzaklaşmaz; yavaş büyür, aşırı avlanırsa azalır."
+  },
+  {
+   "id": "moray",
+   "name": "Müren",
+   "scientific": "Muraena helena",
+   "zone": "kiyi",
+   "metres": [
+    0,
+    80
+   ],
+   "y": [
+    63,
+    55
+   ],
+   "archetype": "ambush",
+   "fictional": false,
+   "size": "M",
+   "first_batch": true,
+   "behaviour": "Kaya yarığından başını çıkarıp bekler; yuvasının dibine gelen eli ısırır. Gece avlanır."
+  },
+  {
+   "id": "octopus",
+   "name": "Ahtapot",
+   "scientific": "Octopus vulgaris",
+   "zone": "kiyi",
+   "metres": [
+    0,
+    200
+   ],
+   "y": [
+    63,
+    43
+   ],
+   "archetype": "cephalopod",
+   "fictional": false,
+   "size": "M",
+   "first_batch": true,
+   "behaviour": "Renk ve doku değiştirerek kaybolur; kabuklardan yuva yapar, mürekkep püskürtür. Yerdeki eşyaları alıp yuvasına taşır."
+  },
+  {
+   "id": "cuttlefish",
+   "name": "Mürekkep Balığı",
+   "scientific": "Sepia officinalis",
+   "zone": "kiyi",
+   "metres": [
+    0,
+    200
+   ],
+   "y": [
+    63,
+    43
+   ],
+   "archetype": "cephalopod",
+   "fictional": false,
+   "size": "S",
+   "first_batch": true,
+   "behaviour": "Derisinde dalga dalga renk oynatıp avını şaşırtır; mürekkep bırakır. Kemiği (sepya) düşürür."
+  },
+  {
+   "id": "parrotfish",
+   "name": "Papağan Balığı",
+   "scientific": "Sparisoma viride",
+   "zone": "kiyi",
+   "metres": [
+    0,
+    50
+   ],
+   "y": [
+    63,
+    58
+   ],
+   "archetype": "benthic",
+   "fictional": false,
+   "size": "M",
+   "first_batch": true,
+   "behaviour": "Mercanı kemirip kum olarak bırakır (resif kumu üretir). Geceleri kendi salgıladığı balçık kozasında uyur."
+  },
+  {
+   "id": "lionfish",
+   "name": "Aslan Balığı",
+   "scientific": "Pterois miles",
+   "zone": "kiyi",
+   "metres": [
+    0,
+    175
+   ],
+   "y": [
+    63,
+    46
+   ],
+   "archetype": "ambush",
+   "fictional": false,
+   "size": "S",
+   "first_batch": true,
+   "behaviour": "Zehirli dikenler: dokunanı zehirler. İstilacı: resifteki küçük balıkları azaltır; avlanması teşvik edilir."
+  },
+  {
+   "id": "stonefish",
+   "name": "Taş Balığı",
+   "scientific": "Synanceia verrucosa",
+   "zone": "kiyi",
+   "metres": [
+    0,
+    30
+   ],
+   "y": [
+    63,
+    60
+   ],
+   "archetype": "ambush",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Tabanda kaya gibi görünür; üstüne basan ağır zehirlenir. Palet ve dalış botu korur."
+  },
+  {
+   "id": "stingray",
+   "name": "Dikenli Vatoz",
+   "scientific": "Dasyatis pastinaca",
+   "zone": "kiyi",
+   "metres": [
+    0,
+    200
+   ],
+   "y": [
+    63,
+    43
+   ],
+   "archetype": "benthic",
+   "fictional": false,
+   "size": "M",
+   "first_batch": true,
+   "behaviour": "Kuma gömülü yatar, yalnız gözleri görünür; üstüne gelinirse kuyruk dikeniyle sokar. Kalkınca çökel bulutu bırakır."
+  },
+  {
+   "id": "electric_ray",
+   "name": "Torpil Balığı",
+   "scientific": "Torpedo marmorata",
+   "zone": "kiyi",
+   "metres": [
+    0,
+    370
+   ],
+   "y": [
+    63,
+    27
+   ],
+   "archetype": "benthic",
+   "fictional": false,
+   "size": "M",
+   "first_batch": false,
+   "behaviour": "Kuma gömülür; dokunana ve yakındaki metal ekipmana elektrik çarpar."
+  },
+  {
+   "id": "moon_jelly",
+   "name": "Ay Denizanası",
+   "scientific": "Aurelia aurita",
+   "zone": "epi",
+   "metres": [
+    0,
+    200
+   ],
+   "y": [
+    63,
+    43
+   ],
+   "archetype": "drifter",
+   "fictional": false,
+   "size": "S",
+   "first_batch": true,
+   "behaviour": "Akıntıyla sürüklenen yoğun kümeler; hafif yakar. Kaplumbağaların ve ay balığının besini."
+  },
+  {
+   "id": "man_o_war",
+   "name": "Portekiz Savaş Gemisi",
+   "scientific": "Physalia physalis",
+   "zone": "epi",
+   "metres": [
+    0,
+    1
+   ],
+   "y": [
+    63,
+    63
+   ],
+   "archetype": "drifter",
+   "fictional": false,
+   "size": "S",
+   "first_batch": true,
+   "behaviour": "Yüzeyde gaz kesesiyle rüzgârla sürüklenir (FT's Weather rüzgârına uyar); metrelerce uzanan dokunaçları ağır yakar."
+  },
+  {
+   "id": "box_jelly",
+   "name": "Kutu Denizanası",
+   "scientific": "Chironex fleckeri",
+   "zone": "kiyi",
+   "metres": [
+    0,
+    20
+   ],
+   "y": [
+    63,
+    61
+   ],
+   "archetype": "drifter",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Sıcak sığlarda neredeyse görünmez; yakması öldürücü olabilir. Islak elbise korur."
+  },
+  {
+   "id": "lions_mane",
+   "name": "Aslan Yelesi Denizanası",
+   "scientific": "Cyanea capillata",
+   "zone": "epi",
+   "metres": [
+    0,
+    200
+   ],
+   "y": [
+    63,
+    43
+   ],
+   "archetype": "drifter",
+   "fictional": false,
+   "size": "L",
+   "first_batch": false,
+   "behaviour": "Soğuk sularda; dokunaçları onlarca blok uzanır. Yavaş, ama alanı geniş."
+  },
+  {
+   "id": "sea_snake",
+   "name": "Sarı Karınlı Deniz Yılanı",
+   "scientific": "Hydrophis platurus",
+   "zone": "kiyi",
+   "metres": [
+    0,
+    50
+   ],
+   "y": [
+    63,
+    58
+   ],
+   "archetype": "reptile",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Sıcak yüzey sularında sürüklenen döküntü hatlarında bekler; zehirli ama saldırgan değil."
+  },
+  {
+   "id": "king_crab",
+   "name": "Kırmızı Kral Yengeç",
+   "scientific": "Paralithodes camtschaticus",
+   "zone": "epi",
+   "metres": [
+    0,
+    400
+   ],
+   "y": [
+    63,
+    25
+   ],
+   "archetype": "crustacean",
+   "fictional": false,
+   "size": "M",
+   "first_batch": false,
+   "behaviour": "Soğuk sularda binlerce bireylik göç kümeleri hâlinde tabanda yürür. Değerli av; kafesle yakalanır."
+  },
+  {
+   "id": "crown_of_thorns",
+   "name": "Taç Dikeni Denizyıldızı",
+   "scientific": "Acanthaster planci",
+   "zone": "kiyi",
+   "metres": [
+    0,
+    30
+   ],
+   "y": [
+    63,
+    60
+   ],
+   "archetype": "benthic",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Mercanı yer: üzerinde durduğu mercan blokları zamanla ağarır ve ölür. Zehirli dikenli; resifi korumak için toplanır."
+  },
+  {
+   "id": "cleaner_shrimp",
+   "name": "Temizlikçi Karides",
+   "scientific": "Lysmata amboinensis",
+   "zone": "kiyi",
+   "metres": [
+    0,
+    40
+   ],
+   "y": [
+    63,
+    59
+   ],
+   "archetype": "crustacean",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Resifte \"temizlik istasyonu\" kurar; yanında bekleyen canlılara (dalgıç dahil) yavaş iyileşme verir."
+  },
+  {
+   "id": "turbot",
+   "name": "Kalkan",
+   "scientific": "Scophthalmus maximus",
+   "zone": "kiyi",
+   "metres": [
+    0,
+    100
+   ],
+   "y": [
+    63,
+    53
+   ],
+   "archetype": "ambush",
+   "fictional": false,
+   "size": "M",
+   "first_batch": false,
+   "behaviour": "Karadeniz'in yassı balığı; iki gözü tek yanda, tabanın rengini alır. Dokunulunca çökel kaldırarak kaçar."
+  },
+  {
+   "id": "red_mullet",
+   "name": "Barbunya",
+   "scientific": "Mullus barbatus",
+   "zone": "epi",
+   "metres": [
+    15,
+    300
+   ],
+   "y": [
+    62,
+    33
+   ],
+   "archetype": "school",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Bıyıklarıyla çamuru eşeleyerek beslenen küçük sürüler; geçtikleri yerde çökel bulutu kalkar."
+  },
+  {
+   "id": "krill",
+   "name": "Antarktik Krili",
+   "scientific": "Euphausia superba",
+   "zone": "epi",
+   "metres": [
+    0,
+    200
+   ],
+   "y": [
+    63,
+    43
+   ],
+   "archetype": "school",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Kilometrelerce süren yoğun bulutlar (sonarda görünür); balinaların ve balina köpekbalığının besini."
+  },
+  {
+   "id": "lanternfish",
+   "name": "Fener Balığı (Miktofid)",
+   "scientific": "Myctophum punctatum",
+   "zone": "meso",
+   "metres": [
+    300,
+    1200
+   ],
+   "y": [
+    33,
+    -39
+   ],
+   "archetype": "school",
+   "fictional": false,
+   "size": "S",
+   "first_batch": true,
+   "behaviour": "Gündüz derinde, gece yüzeye göç eder: sonarda \"derin saçılma tabakası\" olarak görünür. Işık noktaları parlar."
+  },
+  {
+   "id": "bristlemouth",
+   "name": "Kıl Ağızlı Balık",
+   "scientific": "Cyclothone braueri",
+   "zone": "meso",
+   "metres": [
+    200,
+    1500
+   ],
+   "y": [
+    43,
+    -63
+   ],
+   "archetype": "school",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Dünyanın en kalabalık omurgalısı; küçük, sönük ışıklı. Alacakaranlık avcılarının temel besini."
+  },
+  {
+   "id": "hatchetfish",
+   "name": "Balta Balığı",
+   "scientific": "Argyropelecus aculeatus",
+   "zone": "meso",
+   "metres": [
+    200,
+    600
+   ],
+   "y": [
+    43,
+    9
+   ],
+   "archetype": "school",
+   "fictional": false,
+   "size": "S",
+   "first_batch": true,
+   "behaviour": "Karnındaki ışıkla yukarıdan gelen ışığı taklit edip gölgesini siler; ışık kaynağına göre görünmezleşir."
+  },
+  {
+   "id": "barreleye",
+   "name": "Namlu Gözlü Balık",
+   "scientific": "Macropinna microstoma",
+   "zone": "meso",
+   "metres": [
+    600,
+    800
+   ],
+   "y": [
+    9,
+    -7
+   ],
+   "archetype": "ambush",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Saydam kafasının içindeki gözlerini döndürerek yukarıya bakar; sifonoforlardan av çalar. Çok nadir görülür."
+  },
+  {
+   "id": "vampire_squid",
+   "name": "Vampir Mürekkep Balığı",
+   "scientific": "Vampyroteuthis infernalis",
+   "zone": "meso",
+   "metres": [
+    600,
+    1200
+   ],
+   "y": [
+    9,
+    -39
+   ],
+   "archetype": "cephalopod",
+   "fictional": false,
+   "size": "S",
+   "first_batch": true,
+   "behaviour": "Oksijeni az suda süzülür; tehlikede pelerinini ters çevirir ve ışıklı mukus bulutu bırakır (görüşü bir süre bozar)."
+  },
+  {
+   "id": "humboldt_squid",
+   "name": "Humboldt Kalamarı",
+   "scientific": "Dosidicus gigas",
+   "zone": "meso",
+   "metres": [
+    200,
+    700
+   ],
+   "y": [
+    43,
+    1
+   ],
+   "archetype": "cephalopod",
+   "fictional": false,
+   "size": "M",
+   "first_batch": true,
+   "behaviour": "Sürü hâlinde avlanır; gece yüzeye çıkar, kırmızı-beyaz yanıp söner. Kalabalıksa dalgıca saldırır."
+  },
+  {
+   "id": "opah",
+   "name": "Ay Balığı Opah",
+   "scientific": "Lampris guttatus",
+   "zone": "meso",
+   "metres": [
+    50,
+    500
+   ],
+   "y": [
+    58,
+    17
+   ],
+   "archetype": "pelagic",
+   "fictional": false,
+   "size": "L",
+   "first_batch": false,
+   "behaviour": "Tümüyle sıcak kanlı tek balık; soğuk alacakaranlık suyunda hızlı avlanır. Rengârenk, değerli av."
+  },
+  {
+   "id": "oarfish",
+   "name": "Kurdele Balığı",
+   "scientific": "Regalecus glesne",
+   "zone": "meso",
+   "metres": [
+    200,
+    1000
+   ],
+   "y": [
+    43,
+    -23
+   ],
+   "archetype": "drifter",
+   "fictional": false,
+   "size": "XL",
+   "first_batch": false,
+   "behaviour": "Dikey dalgalanarak süzülür; çok nadir. Halk inancındaki gibi Geology depremlerinden önce yüzeye çıkar."
+  },
+  {
+   "id": "sixgill_shark",
+   "name": "Altı Solungaçlı Köpekbalığı",
+   "scientific": "Hexanchus griseus",
+   "zone": "meso",
+   "metres": [
+    200,
+    1100
+   ],
+   "y": [
+    43,
+    -31
+   ],
+   "archetype": "pelagic",
+   "fictional": false,
+   "size": "L",
+   "first_batch": false,
+   "behaviour": "Yavaş, iri; gece sığa çıkar. Leşe ve ışığa gelir."
+  },
+  {
+   "id": "goblin_shark",
+   "name": "Goblin Köpekbalığı",
+   "scientific": "Mitsukurina owstoni",
+   "zone": "meso",
+   "metres": [
+    270,
+    1300
+   ],
+   "y": [
+    36,
+    -47
+   ],
+   "archetype": "ambush",
+   "fictional": false,
+   "size": "L",
+   "first_batch": false,
+   "behaviour": "Çenesini sapan gibi ileri fırlatır: kısa menzilli ani ısırık. Yavaş yüzer, karanlıkta pusuya yatar."
+  },
+  {
+   "id": "cookiecutter",
+   "name": "Kurabiye Kesici Köpekbalığı",
+   "scientific": "Isistius brasiliensis",
+   "zone": "meso",
+   "metres": [
+    85,
+    1000
+   ],
+   "y": [
+    54,
+    -23
+   ],
+   "archetype": "pelagic",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Büyük canlılardan yuvarlak lokmalar koparır; denizaltı gövdelerine de dişler (küçük gövde hasarı)."
+  },
+  {
+   "id": "megamouth",
+   "name": "Koca Ağızlı Köpekbalığı",
+   "scientific": "Megachasma pelagios",
+   "zone": "meso",
+   "metres": [
+    120,
+    1000
+   ],
+   "y": [
+    51,
+    -23
+   ],
+   "archetype": "filter",
+   "fictional": false,
+   "size": "XL",
+   "first_batch": false,
+   "behaviour": "Işık saçan dudaklarıyla krill çeker; nadir, uysal."
+  },
+  {
+   "id": "siphonophore",
+   "name": "Dev Sifonofor",
+   "scientific": "Praya dubia",
+   "zone": "meso",
+   "metres": [
+    700,
+    1000
+   ],
+   "y": [
+    1,
+    -23
+   ],
+   "archetype": "drifter",
+   "fictional": false,
+   "size": "XL",
+   "first_batch": true,
+   "behaviour": "Onlarca blok uzunluğunda canlı zincir; ışık saçar, temas edeni yakar. Sonarda uzun bir çizgi olarak görünür."
+  },
+  {
+   "id": "atolla",
+   "name": "Atolla Denizanası",
+   "scientific": "Atolla wyvillei",
+   "zone": "meso",
+   "metres": [
+    500,
+    1500
+   ],
+   "y": [
+    17,
+    -63
+   ],
+   "archetype": "drifter",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "\"Hırsız alarmı\": dokunulunca dairesel ışık dalgalarıyla çakar, yakındaki büyük avcıları çeker."
+  },
+  {
+   "id": "viperfish",
+   "name": "Engerek Balığı",
+   "scientific": "Chauliodus sloani",
+   "zone": "meso",
+   "metres": [
+    200,
+    1000
+   ],
+   "y": [
+    43,
+    -23
+   ],
+   "archetype": "ambush",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Ağzına sığmayan sivri dişler; sırt yüzgecindeki ışıkla av çeker. Gece yüzeye göç eder."
+  },
+  {
+   "id": "chimaera",
+   "name": "Kimera (Tavşan Balığı)",
+   "scientific": "Chimaera monstrosa",
+   "zone": "meso",
+   "metres": [
+    300,
+    1000
+   ],
+   "y": [
+    33,
+    -23
+   ],
+   "archetype": "benthic",
+   "fictional": false,
+   "size": "M",
+   "first_batch": false,
+   "behaviour": "Akdeniz'in derin yamaç balığı; sırt dikeni zehirli. Tabana yakın süzülür."
+  },
+  {
+   "id": "vomit_shrimp",
+   "name": "Işık Kusan Karides",
+   "scientific": "Acanthephyra purpurea",
+   "zone": "meso",
+   "metres": [
+    200,
+    1500
+   ],
+   "y": [
+    43,
+    -63
+   ],
+   "archetype": "crustacean",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Saldırıya uğrayınca ışıklı bir bulut kusar ve karanlıkta kaybolur."
+  },
+  {
+   "id": "anglerfish",
+   "name": "Kambur Fener Balığı",
+   "scientific": "Melanocetus johnsonii",
+   "zone": "bathy",
+   "metres": [
+    1000,
+    4500
+   ],
+   "y": [
+    -23,
+    -307
+   ],
+   "archetype": "ambush",
+   "fictional": false,
+   "size": "S",
+   "first_batch": true,
+   "behaviour": "Başındaki ışıklı yemle avını çeker. Dalgıcın feneriyle karışır: ışığa gelen her şeyi yutmaya çalışır."
+  },
+  {
+   "id": "pelican_eel",
+   "name": "Pelikan Yılan Balığı",
+   "scientific": "Eurypharynx pelecanoides",
+   "zone": "bathy",
+   "metres": [
+    500,
+    3000
+   ],
+   "y": [
+    17,
+    -183
+   ],
+   "archetype": "ambush",
+   "fictional": false,
+   "size": "M",
+   "first_batch": false,
+   "behaviour": "Dev ağzını ağ gibi açıp sürüyü yutar; kuyruk ucu kırmızı ışık saçar."
+  },
+  {
+   "id": "black_swallower",
+   "name": "Kara Yutucu",
+   "scientific": "Chiasmodon niger",
+   "zone": "bathy",
+   "metres": [
+    700,
+    2700
+   ],
+   "y": [
+    1,
+    -159
+   ],
+   "archetype": "ambush",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Kendinden büyük avı yutar; midesi şişer, bazen sindiremeyip yüzeye sürüklenir."
+  },
+  {
+   "id": "fangtooth",
+   "name": "Dişli Balık",
+   "scientific": "Anoplogaster cornuta",
+   "zone": "bathy",
+   "metres": [
+    500,
+    5000
+   ],
+   "y": [
+    17,
+    -357
+   ],
+   "archetype": "ambush",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Boyuna göre en büyük dişler; basınca ve soğuğa dayanıklı, geniş derinlik aralığı."
+  },
+  {
+   "id": "dragonfish",
+   "name": "Kara Ejder Balığı",
+   "scientific": "Idiacanthus atlanticus",
+   "zone": "bathy",
+   "metres": [
+    500,
+    2000
+   ],
+   "y": [
+    17,
+    -103
+   ],
+   "archetype": "ambush",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Kırmızı ışık saçar: başka canlıların göremediği ışıkla avlanır. Sonar ve fenerden kaçar."
+  },
+  {
+   "id": "dumbo_octopus",
+   "name": "Dumbo Ahtapotu",
+   "scientific": "Grimpoteuthis",
+   "zone": "bathy",
+   "metres": [
+    1000,
+    7000
+   ],
+   "y": [
+    -23,
+    -505
+   ],
+   "archetype": "cephalopod",
+   "fictional": false,
+   "size": "S",
+   "first_batch": true,
+   "behaviour": "Kulak gibi yüzgeçlerle tabana yakın süzülür; uysal. Dalgıcın ışığına yaklaşır."
+  },
+  {
+   "id": "colossal_squid",
+   "name": "Devasa Kalamar",
+   "scientific": "Mesonychoteuthis hamiltoni",
+   "zone": "bathy",
+   "metres": [
+    1000,
+    2200
+   ],
+   "y": [
+    -23,
+    -119
+   ],
+   "archetype": "cephalopod",
+   "fictional": false,
+   "size": "XL",
+   "first_batch": false,
+   "behaviour": "Soğuk güney sularında; döner kancalı kollar. Kaşalotların avı; denizaltı projektörüne saldırabilir."
+  },
+  {
+   "id": "greenland_shark",
+   "name": "Grönland Köpekbalığı",
+   "scientific": "Somniosus microcephalus",
+   "zone": "bathy",
+   "metres": [
+    0,
+    2200
+   ],
+   "y": [
+    63,
+    -119
+   ],
+   "archetype": "scavenger",
+   "fictional": false,
+   "size": "XL",
+   "first_batch": false,
+   "behaviour": "Yüzyıllarca yaşar; çok yavaş, soğuk sularda leşçil. Eti zehirlidir (işlenmeden yenmez)."
+  },
+  {
+   "id": "giant_isopod",
+   "name": "Dev İzopod",
+   "scientific": "Bathynomus giganteus",
+   "zone": "bathy",
+   "metres": [
+    170,
+    2140
+   ],
+   "y": [
+    46,
+    -114
+   ],
+   "archetype": "scavenger",
+   "fictional": false,
+   "size": "M",
+   "first_batch": true,
+   "behaviour": "Tabanda leşe toplanır; aylarca aç kalabilir. Tehlikede top gibi kıvrılır."
+  },
+  {
+   "id": "headless_chicken",
+   "name": "Başsız Tavuk Canavarı",
+   "scientific": "Enypniastes eximia",
+   "zone": "bathy",
+   "metres": [
+    500,
+    5000
+   ],
+   "y": [
+    17,
+    -357
+   ],
+   "archetype": "drifter",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Yüzebilen deniz hıyarı; tabandan kalkıp süzülür, dokunulunca ışıklı derisini döker."
+  },
+  {
+   "id": "glowing_octopus",
+   "name": "Işıldayan Ahtapot",
+   "scientific": "Stauroteuthis syrtensis",
+   "zone": "bathy",
+   "metres": [
+    700,
+    2500
+   ],
+   "y": [
+    1,
+    -143
+   ],
+   "archetype": "cephalopod",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Vantuzları ışık organına dönüşmüş; mavi-yeşil parıldar."
+  },
+  {
+   "id": "hagfish",
+   "name": "Sümüklü Balık",
+   "scientific": "Eptatretus deani",
+   "zone": "bathy",
+   "metres": [
+    100,
+    2700
+   ],
+   "y": [
+    53,
+    -159
+   ],
+   "archetype": "scavenger",
+   "fictional": false,
+   "size": "S",
+   "first_batch": true,
+   "behaviour": "Leşe gömülür. Saldırıya uğrayınca suyu kaplayan balçık salar: yakındakilerin hareketini ve solungacını tıkar."
+  },
+  {
+   "id": "bigfin_squid",
+   "name": "Uzun Kollu Kalamar",
+   "scientific": "Magnapinna",
+   "zone": "bathy",
+   "metres": [
+    1900,
+    6200
+   ],
+   "y": [
+    -95,
+    -477
+   ],
+   "archetype": "cephalopod",
+   "fictional": false,
+   "size": "L",
+   "first_batch": false,
+   "behaviour": "Dirsekli, ipince kollar onlarca blok sarkar; hareketsiz asılı durur. Çok nadir."
+  },
+  {
+   "id": "grenadier",
+   "name": "Abisal Grenadier",
+   "scientific": "Coryphaenoides armatus",
+   "zone": "abyss",
+   "metres": [
+    2000,
+    4800
+   ],
+   "y": [
+    -103,
+    -337
+   ],
+   "archetype": "scavenger",
+   "fictional": false,
+   "size": "M",
+   "first_batch": true,
+   "behaviour": "Derin denizin en yaygın balığı; leşi kokusundan bulup toplu gelir. Yemli tuzakla yakalanır."
+  },
+  {
+   "id": "tripod_fish",
+   "name": "Üç Ayaklı Balık",
+   "scientific": "Bathypterois grallator",
+   "zone": "abyss",
+   "metres": [
+    800,
+    4700
+   ],
+   "y": [
+    -7,
+    -327
+   ],
+   "archetype": "ambush",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Yüzgeç ışınları üstünde tabanda dikilir, akıntıya karşı bekler."
+  },
+  {
+   "id": "sea_pig",
+   "name": "Deniz Domuzu",
+   "scientific": "Scotoplanes globosa",
+   "zone": "abyss",
+   "metres": [
+    1000,
+    6000
+   ],
+   "y": [
+    -23,
+    -457
+   ],
+   "archetype": "benthic",
+   "fictional": false,
+   "size": "S",
+   "first_batch": true,
+   "behaviour": "Sürü hâlinde çamur üstünde yürür, çökeli yiyerek ilerler; arkasında iz bırakır."
+  },
+  {
+   "id": "brisingid",
+   "name": "Sepet Yıldızı",
+   "scientific": "Brisingida",
+   "zone": "abyss",
+   "metres": [
+    1000,
+    6000
+   ],
+   "y": [
+    -23,
+    -457
+   ],
+   "archetype": "sessile",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Kaya ve yumrular üstüne tutunup kollarını akıntıya açar."
+  },
+  {
+   "id": "brittle_star",
+   "name": "Kırılgan Yıldız Kümesi",
+   "scientific": "Ophiuroidea",
+   "zone": "abyss",
+   "metres": [
+    500,
+    6000
+   ],
+   "y": [
+    17,
+    -457
+   ],
+   "archetype": "benthic",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Tabanı kaplayan sayısız kol; dokunulunca kopar ve kaçar."
+  },
+  {
+   "id": "lizardfish",
+   "name": "Abisal Kertenkele Balığı",
+   "scientific": "Bathysaurus ferox",
+   "zone": "abyss",
+   "metres": [
+    600,
+    3500
+   ],
+   "y": [
+    9,
+    -223
+   ],
+   "archetype": "ambush",
+   "fictional": false,
+   "size": "M",
+   "first_batch": false,
+   "behaviour": "Derinin en yırtıcı pusu balığı; tabanda yatar, yanından geçeni kapar."
+  },
+  {
+   "id": "supergiant_amphipod",
+   "name": "Dev Amfipod",
+   "scientific": "Alicella gigantea",
+   "zone": "abyss",
+   "metres": [
+    4800,
+    7000
+   ],
+   "y": [
+    -337,
+    -505
+   ],
+   "archetype": "scavenger",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Bir karış boyunda karides benzeri leşçil; tuzağa sürüyle gelir."
+  },
+  {
+   "id": "snailfish",
+   "name": "Mariana Salyangoz Balığı",
+   "scientific": "Pseudoliparis swirei",
+   "zone": "hadal",
+   "metres": [
+    6000,
+    8200
+   ],
+   "y": [
+    -457,
+    -506
+   ],
+   "archetype": "benthic",
+   "fictional": false,
+   "size": "S",
+   "first_batch": true,
+   "behaviour": "Hendeklerin pembe, yarı saydam balığı; yüzeye çıkarılınca dayanamaz (canlı taşınamaz)."
+  },
+  {
+   "id": "cusk_eel",
+   "name": "Hadal Kılçıksız Yılan Balığı",
+   "scientific": "Abyssobrotula galatheae",
+   "zone": "hadal",
+   "metres": [
+    3000,
+    8370
+   ],
+   "y": [
+    -183,
+    -506
+   ],
+   "archetype": "benthic",
+   "fictional": false,
+   "size": "M",
+   "first_batch": false,
+   "behaviour": "Bilinen en derin balık; hendek tabanında yavaşça avlanır."
+  },
+  {
+   "id": "hadal_amphipod",
+   "name": "Hadal Amfipod",
+   "scientific": "Hirondellea gigas",
+   "zone": "hadal",
+   "metres": [
+    6000,
+    11000
+   ],
+   "y": [
+    -457,
+    -506
+   ],
+   "archetype": "scavenger",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Hendek tabanında sürüler; leşi dakikalar içinde temizler."
+  },
+  {
+   "id": "tube_worm",
+   "name": "Dev Tüp Solucanı",
+   "scientific": "Riftia pachyptila",
+   "zone": "vent",
+   "metres": [
+    1500,
+    3000
+   ],
+   "y": [
+    -63,
+    -183
+   ],
+   "archetype": "sessile",
+   "fictional": false,
+   "size": "M",
+   "first_batch": true,
+   "behaviour": "Sıcak bacaların çevresinde kümeler; dokunulunca kırmızı solungacını tüpüne çeker. Bakteri ortağıyla kimyadan beslenir."
+  },
+  {
+   "id": "scaly_foot_snail",
+   "name": "Pullu Ayaklı Salyangoz",
+   "scientific": "Chrysomallon squamiferum",
+   "zone": "vent",
+   "metres": [
+    2400,
+    2900
+   ],
+   "y": [
+    -135,
+    -175
+   ],
+   "archetype": "benthic",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Kabuğu ve ayağı demir sülfürle kaplı; toplanınca demir sülfür pulu düşürür."
+  },
+  {
+   "id": "vent_shrimp",
+   "name": "Baca Karidesi",
+   "scientific": "Rimicaris exoculata",
+   "zone": "vent",
+   "metres": [
+    1700,
+    4000
+   ],
+   "y": [
+    -79,
+    -263
+   ],
+   "archetype": "crustacean",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Kara bacaların sıcak akıntısında yoğun sürüler; gözsüz, sırtındaki ışığa duyarlı organla bacayı bulur."
+  },
+  {
+   "id": "pompeii_worm",
+   "name": "Pompeii Solucanı",
+   "scientific": "Alvinella pompejana",
+   "zone": "vent",
+   "metres": [
+    2000,
+    3000
+   ],
+   "y": [
+    -103,
+    -183
+   ],
+   "archetype": "sessile",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Baca duvarındaki tüplerde, en sıcak suya dayanan hayvan."
+  },
+  {
+   "id": "yeti_crab",
+   "name": "Yeti Yengeci",
+   "scientific": "Kiwa hirsuta",
+   "zone": "vent",
+   "metres": [
+    2200,
+    2400
+   ],
+   "y": [
+    -119,
+    -135
+   ],
+   "archetype": "crustacean",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Tüylü kollarında bakteri yetiştirir, kollarını sallayarak \"tarla\" sular."
+  },
+  {
+   "id": "ice_worm",
+   "name": "Metan Buzu Solucanı",
+   "scientific": "Hesiocaeca methanicola",
+   "zone": "vent",
+   "metres": [
+    500,
+    2000
+   ],
+   "y": [
+    17,
+    -103
+   ],
+   "archetype": "benthic",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Metan sızıntılarındaki gaz hidratın içinde yaşar; Geology'nin metan gazıyla birlikte bulunur."
+  },
+  {
+   "id": "zombie_worm",
+   "name": "Kemik Yiyen Solucan",
+   "scientific": "Osedax",
+   "zone": "vent",
+   "metres": [
+    30,
+    4000
+   ],
+   "y": [
+    60,
+    -263
+   ],
+   "archetype": "sessile",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Balina leşi iskeletlerine kök salar, kemiği eritir; iskelet yıllar içinde kaybolur."
+  },
+  {
+   "id": "coelacanth",
+   "name": "Selakant",
+   "scientific": "Latimeria chalumnae",
+   "zone": "cave",
+   "metres": [
+    150,
+    700
+   ],
+   "y": [
+    48,
+    1
+   ],
+   "archetype": "benthic",
+   "fictional": false,
+   "size": "L",
+   "first_batch": false,
+   "behaviour": "Yaşayan fosil; gündüz sualtı mağaralarında saklanır, gece çıkar. Çok nadir; sonar kaydı değerli."
+  },
+  {
+   "id": "remipede",
+   "name": "Remiped",
+   "scientific": "Xibalbanus tulumensis",
+   "zone": "cave",
+   "metres": [
+    0,
+    40
+   ],
+   "y": [
+    63,
+    59
+   ],
+   "archetype": "crustacean",
+   "fictional": false,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Su dolu karst mağaralarının kör, zehirli yüzücüsü."
+  },
+  {
+   "id": "lumivore",
+   "name": "Işık Yutan",
+   "scientific": "Lumivorax",
+   "zone": "bathy",
+   "metres": [
+    800,
+    3500
+   ],
+   "y": [
+    -7,
+    -223
+   ],
+   "archetype": "ambush",
+   "fictional": true,
+   "size": "L",
+   "first_batch": false,
+   "behaviour": "Işığa gelir ve onu söndürür: fener, ışık bloğu ve ışıklı canlıları yer. Karanlıkta beklemek en iyi savunma."
+  },
+  {
+   "id": "barojelly",
+   "name": "Basınç Medüzü",
+   "scientific": "Barothrix",
+   "zone": "bathy",
+   "metres": [
+    1000,
+    5000
+   ],
+   "y": [
+    -23,
+    -357
+   ],
+   "archetype": "drifter",
+   "fictional": true,
+   "size": "M",
+   "first_batch": false,
+   "behaviour": "Basınçla şişip söner; yüzeye çıkarılırsa patlar. Kesesinden basınç gövdesi geliştirmesinde kullanılan \"baro-jel\" çıkar."
+  },
+  {
+   "id": "echo_shoal",
+   "name": "Yankı Sürüsü",
+   "scientific": "Echopiscis",
+   "zone": "meso",
+   "metres": [
+    200,
+    900
+   ],
+   "y": [
+    43,
+    -15
+   ],
+   "archetype": "school",
+   "fictional": true,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Sonar sinyalini taklit eder: iskandilde sahte hedefler oluşturur. Sürü dağılınca kaybolur."
+  },
+  {
+   "id": "ferric_eel",
+   "name": "Demir Pullu Yılan Balığı",
+   "scientific": "Ferroanguilla",
+   "zone": "abyss",
+   "metres": [
+    2000,
+    5000
+   ],
+   "y": [
+    -103,
+    -357
+   ],
+   "archetype": "pelagic",
+   "fictional": true,
+   "size": "M",
+   "first_batch": false,
+   "behaviour": "Mıknatıslı pulları pusulayı ve sonarı yakınında şaşırtır; manganez yumrulu tabanlarda dolaşır."
+  },
+  {
+   "id": "crystal_crab",
+   "name": "Kristal Kabuklu Yengeç",
+   "scientific": "Crystallocancer",
+   "zone": "vent",
+   "metres": [
+    1500,
+    3500
+   ],
+   "y": [
+    -63,
+    -223
+   ],
+   "archetype": "crustacean",
+   "fictional": true,
+   "size": "M",
+   "first_batch": false,
+   "behaviour": "Kabuğunda baca minerallerinden kristal büyütür; dökülen kabuk Geology cevheri (kalkopirit, galen) verir."
+  },
+  {
+   "id": "umbra_ray",
+   "name": "Gölge Vatozu",
+   "scientific": "Umbraraja",
+   "zone": "abyss",
+   "metres": [
+    3000,
+    6000
+   ],
+   "y": [
+    -183,
+    -457
+   ],
+   "archetype": "ambush",
+   "fictional": true,
+   "size": "XL",
+   "first_batch": false,
+   "behaviour": "Tabanı battaniye gibi örter, kıpırdayana dek görünmez; kalkarken karartan çökel bulutu bırakır."
+  },
+  {
+   "id": "watcher",
+   "name": "Fener Gözcü",
+   "scientific": "Vigilophthalmus",
+   "zone": "bathy",
+   "metres": [
+    1500,
+    5000
+   ],
+   "y": [
+    -63,
+    -357
+   ],
+   "archetype": "benthic",
+   "fictional": true,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Uzun saplı ışıklı gözüyle dalgıcı izler; zararsız ama ışığı yakındaki avcıları çeker."
+  },
+  {
+   "id": "boneweaver",
+   "name": "Kemik Dokumacı",
+   "scientific": "Ossitextor",
+   "zone": "vent",
+   "metres": [
+    1000,
+    5000
+   ],
+   "y": [
+    -23,
+    -357
+   ],
+   "archetype": "crustacean",
+   "fictional": true,
+   "size": "M",
+   "first_batch": false,
+   "behaviour": "Balina leşlerinde kemiklerden yuva örer; yuvadan kemik ve kemik tozu toplanır."
+  },
+  {
+   "id": "trench_crawler",
+   "name": "Hendek Sürüngeni",
+   "scientific": "Fossorepens",
+   "zone": "hadal",
+   "metres": [
+    5500,
+    11000
+   ],
+   "y": [
+    -407,
+    -506
+   ],
+   "archetype": "ambush",
+   "fictional": true,
+   "size": "XL",
+   "first_batch": false,
+   "behaviour": "Hendek duvarlarındaki yarıklarda yaşayan uzun, halkalı avcı (ara patron): sesle ve titreşimle uyanır."
+  },
+  {
+   "id": "thermocline_wraith",
+   "name": "Termoklin Hayaleti",
+   "scientific": "Thermophasma",
+   "zone": "meso",
+   "metres": [
+    150,
+    400
+   ],
+   "y": [
+    48,
+    25
+   ],
+   "archetype": "drifter",
+   "fictional": true,
+   "size": "XL",
+   "first_batch": false,
+   "behaviour": "Yalnız sıcak ve soğuk suyun ayrıldığı katmanda, yarı saydam dev; barışçıl. Onu izlemek sıcaklık katmanını gösterir."
+  },
+  {
+   "id": "methane_beetle",
+   "name": "Metan Böceği",
+   "scientific": "Methanoporcellio",
+   "zone": "vent",
+   "metres": [
+    500,
+    3000
+   ],
+   "y": [
+    17,
+    -183
+   ],
+   "archetype": "crustacean",
+   "fictional": true,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Sızıntılarda metan yiyen izopod; ürkünce metan kabarcıkları bırakır (Geology gazı: ateşe yakın patlar)."
+  },
+  {
+   "id": "amberlight_cuttle",
+   "name": "Kehribar Mürekkep Balığı",
+   "scientific": "Sepiolux",
+   "zone": "meso",
+   "metres": [
+    200,
+    800
+   ],
+   "y": [
+    43,
+    -7
+   ],
+   "archetype": "cephalopod",
+   "fictional": true,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Mürekkebi ışıldar. Beslenirse evcilleşir ve dalgıcın yanında ışık kaynağı olarak yüzer."
+  },
+  {
+   "id": "reef_warden",
+   "name": "Resif Bekçisi",
+   "scientific": "Custodiperca",
+   "zone": "kiyi",
+   "metres": [
+    0,
+    60
+   ],
+   "y": [
+    63,
+    57
+   ],
+   "archetype": "pelagic",
+   "fictional": true,
+   "size": "L",
+   "first_batch": false,
+   "behaviour": "Resifleri korur: mercan kıran oyuncuya saldırır, resifi koruyanlara karşı sakindir."
+  },
+  {
+   "id": "wreckling",
+   "name": "Batık Keşişi",
+   "scientific": "Naufragopagurus",
+   "zone": "epi",
+   "metres": [
+    0,
+    4000
+   ],
+   "y": [
+    63,
+    -263
+   ],
+   "archetype": "crustacean",
+   "fictional": true,
+   "size": "S",
+   "first_batch": false,
+   "behaviour": "Batıklardaki kask, fıçı, top namlusunu kabuk olarak taşıyan keşiş yengeci; kabuğundan eşya düşer."
+  },
+  {
+   "id": "storm_eel",
+   "name": "Fırtına Yılan Balığı",
+   "scientific": "Fulguranguilla",
+   "zone": "epi",
+   "metres": [
+    0,
+    50
+   ],
+   "y": [
+    63,
+    58
+   ],
+   "archetype": "pelagic",
+   "fictional": true,
+   "size": "M",
+   "first_batch": false,
+   "behaviour": "Yalnız fırtınada yüzeye çıkar (FT's Weather); şimşekten yüklenip elektrik çarpar."
+  }
+ ],
+ "bosses": [
+  {
+   "id": "kraken",
+   "name": "Kraken",
+   "origin": "Kuzey efsanesi",
+   "zone": "epi",
+   "metres": [
+    0,
+    2500
+   ],
+   "behaviour": "Açık okyanusta, altında derin su olan yerlerde. Gemileri kollarıyla sarar ve batırmaya çalışır (Small Ships); kollar tek tek kesilir."
+  },
+  {
+   "id": "megalodon",
+   "name": "Megalodon",
+   "origin": "Soyu tükenmiş dev köpekbalığı",
+   "zone": "meso",
+   "metres": [
+    0,
+    1500
+   ],
+   "behaviour": "Nadir; kan ve büyük gürültüyle çağrılır. Dalgıçları ve küçük denizaltıları avlar; kafesi parçalar."
+  },
+  {
+   "id": "leviathan",
+   "name": "Hendek Leviathanı",
+   "origin": "Tevrat ve İbrani efsanesi",
+   "zone": "hadal",
+   "metres": [
+    6000,
+    11000
+   ],
+   "behaviour": "Hendek dibinde, yalnız denizaltıyla ulaşılan yerde. Uzun bir yılan; ışığa ve sonara gelir, gövdeyi sıkar."
+  },
+  {
+   "id": "charybdis",
+   "name": "Karybdis",
+   "origin": "Yunan efsanesi",
+   "zone": "epi",
+   "metres": [
+    0,
+    300
+   ],
+   "behaviour": "Boğazlarda girdap açan canavar: teknedekileri ve yüzücüleri merkeze çeker. Girdap üç kez nefes alır, arada saldırılır."
+  },
+  {
+   "id": "sea_serpent",
+   "name": "Deniz Ejderi",
+   "origin": "Denizci efsaneleri",
+   "zone": "epi",
+   "metres": [
+    0,
+    200
+   ],
+   "behaviour": "Fırtınalı gecelerde yüzeye çıkan dev deniz yılanı (FT's Weather); şimşekle güçlenir."
+  },
+  {
+   "id": "siren",
+   "name": "Derin Sireni",
+   "origin": "Yunan efsanesi",
+   "zone": "cave",
+   "metres": [
+    50,
+    800
+   ],
+   "behaviour": "Sualtı mağaralarında; şarkısı dalgıcı derine ve mağaranın içine çeker (yön tuşları kayar). Kulak tıkacı ve hidrofon korur."
+  }
+ ]
+}

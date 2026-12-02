@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:prismarine_crystals"
+    },
+    "title": {
+      "translate": "advancements.fts_deepwaters.diving.shelf_edge.title"
+    },
+    "description": {
+      "translate": "advancements.fts_deepwaters.diving.shelf_edge.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "fts_deepwaters:diving/narcosis"
+}

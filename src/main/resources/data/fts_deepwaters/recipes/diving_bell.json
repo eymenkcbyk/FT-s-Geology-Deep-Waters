@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " L ",
+    "CGC",
+    "C C"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:chain"
+    },
+    "C": {
+      "item": "minecraft:copper_block"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "item": "fts_deepwaters:diving_bell",
+    "count": 1
+  }
+}

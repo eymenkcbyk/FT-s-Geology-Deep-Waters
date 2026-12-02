@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:sculk"
+    },
+    "title": {
+      "translate": "advancements.fts_deepwaters.diving.abyss.title"
+    },
+    "description": {
+      "translate": "advancements.fts_deepwaters.diving.abyss.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "fts_deepwaters:diving/midnight"
+}

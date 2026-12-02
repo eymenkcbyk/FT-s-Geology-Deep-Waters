@@ -1,0 +1,45 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.explorer_submarine.run": {
+      "loop": true,
+      "animation_length": 4.0,
+      "bones": {
+        "propeller": {
+          "rotation": [
+            0,
+            0,
+            "query.anim_time * 900"
+          ]
+        },
+        "body": {
+          "rotation": [
+            "math.sin(query.anim_time * 90) * 1.5",
+            0,
+            "math.sin(query.anim_time * 60) * 1.0"
+          ]
+        }
+      }
+    },
+    "animation.explorer_submarine.idle": {
+      "loop": true,
+      "animation_length": 4.0,
+      "bones": {
+        "propeller": {
+          "rotation": [
+            0,
+            0,
+            "query.anim_time * 40"
+          ]
+        },
+        "body": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 40) * 1.2"
+          ]
+        }
+      }
+    }
+  }
+}

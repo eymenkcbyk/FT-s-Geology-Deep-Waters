@@ -1,0 +1,102 @@
+<title>Deep Waters Yayın Kontrolü</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: tek sütun yayın dosyası; engelleyen maddeler kırmızı şeritle önde, tamamlananlar ve adımlar ardından */
+:root{
+  --bg:#f2f5f7; --panel:#ffffff; --fg:#13222c; --muted:#56707f; --line:#d3dde3;
+  --accent:#0b6e8e; --block:#b3261e; --note:#9a6a00; --done:#2f7d4a;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a151c; --panel:#10202a; --fg:#dae7ed; --muted:#8ba6b4; --line:#20343f; --accent:#4bb7d6; --block:#f2766d; --note:#e0b44f; --done:#79c48c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a151c; --panel:#10202a; --fg:#dae7ed; --muted:#8ba6b4; --line:#20343f; --accent:#4bb7d6; --block:#f2766d; --note:#e0b44f; --done:#79c48c; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+main{max-width:880px;margin:0 auto;display:grid;gap:36px}
+h1,h2,h3{font-family:var(--display);line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:1.9rem} h2{font-size:1.3rem;padding-bottom:8px;border-bottom:1px solid var(--line)} h3{font-size:1rem}
+p{margin:0;max-width:68ch} .lede{color:var(--muted)}
+section{display:grid;gap:14px}
+code{font:13px var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:5px 1fr;gap:0 14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 16px 12px 0}
+.row::before{content:"";grid-row:1/-1;background:currentColor;border-radius:0 3px 3px 0}
+.row>*{grid-column:2;min-width:0;color:var(--fg)}
+.row h3{margin-bottom:4px}
+.b{color:var(--block)} .n{color:var(--note)} .d{color:var(--done)}
+.tag{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:inherit !important}
+.b .tag{color:var(--block) !important} .n .tag{color:var(--note) !important} .d .tag{color:var(--done) !important}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.files div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:grid;gap:2px;min-width:0}
+.files b{font-family:var(--display)} .files span{font:12px var(--mono);color:var(--muted);overflow-wrap:anywhere}
+</style>
+<main>
+<header style="display:grid;gap:10px">
+  <h1>FT's Geology: Deep Waters, yayın öncesi kontrol</h1>
+  <p class="lede">0.1.0 sürümünün CurseForge ve GitHub'a çıkmaya ne kadar hazır olduğu: biten işler, yayından önce senin tamamlaman gerekenler ve yükleme adımları. 2 Aralık 2026.</p>
+</header>
+
+<section>
+  <h2>Yayından önce yapılması gerekenler</h2>
+  <p>Bunların hepsi hesap ya da bağlantı gerektiriyor, bu yüzden senin elinde. Bağlantılar gelince hepsini tek seferde ben doldurabilirim.</p>
+  <div class="row b"><span class="tag">Engelliyor</span><h3>GitHub deposunu aç, adresini ver</h3><p><code>gradle.properties</code> içindeki <code>repo_url</code> şu an <code>CHANGE-ME</code>. Bu adres oyundaki mod listesine (kaynak ve hata bildirimi bağlantısı) gömülüyor. <code>gradlew checkRelease</code> yer tutucu kaldıkça hata veriyor; adres girilince jar yeniden derlenmeli.</p></div>
+  <div class="row b"><span class="tag">Engelliyor</span><h3>Bağış bağlantısı</h3><p>Ko-fi, GitHub Sponsors, Patreon ya da PayPal'dan birini aç. Bağlantı üç yere girecek: <code>.github/FUNDING.yml</code>, CurseForge açıklamasındaki <code>DONATE_URL</code>, CurseForge proje ayarlarındaki bağış alanı.</p></div>
+  <div class="row b"><span class="tag">Engelliyor</span><h3>Wiki'yi herkese açık bir yere koy</h3><p>Wiki şu an yalnızca sana açık bir Claude sayfası. En kolayı GitHub Pages: depo ayarlarında Pages'i <code>docs/</code> klasöründen yayınla, wiki <code>…github.io/fts-deepwaters/wiki.html</code> adresinde açılır. Bu adres <code>WIKI_URL</code> yerine yazılacak.</p></div>
+  <div class="row b"><span class="tag">Engelliyor</span><h3>İlk commit ve push</h3><p>Depo hazır, 1193 dosya sahnede ve commit'ini senin onayına bıraktım. Üçüncü taraf jar'lar, test dünyaları, fragman ve geliştirme çıktıları <code>.gitignore</code> ile dışarıda.</p></div>
+  <div class="row b"><span class="tag">Engelliyor</span><h3>Fragmanı izle, sonra yükle</h3><p>Ben müziği ve sesi dinleyemiyorum; yalnızca dalga biçimine ve ses yüksekliğine (−15,5 LUFS) bakabildim. Yüklemeden önce bir kez baştan sona izle. Yükledikten sonra YouTube bağlantısı açıklamadaki <code>TRAILER_URL</code> yerine yazılacak.</p></div>
+  <div class="row n"><span class="tag">Öneri</span><h3>Geliştirme raporları depoda kalsın mı?</h3><p><code>PLAN.md</code>, <code>docs/qa-report.html</code>, <code>docs/review.html</code> ve <code>docs/test-guide.html</code> Türkçe iç çalışma belgeleri. Kişisel bilgi içermiyorlar ve depoda kalabilirler, ama ziyaretçi için <code>docs/dev/</code> altına almak daha düzenli olur.</p></div>
+  <div class="row n"><span class="tag">Öneri</span><h3>Kaynaktan derleme</h3><p>Geology ve GeckoLib jar'ları herkese açık bir Maven deposunda olmadığından, derlemek isteyenin bunları <code>libs/</code> klasörüne elle koyması gerekiyor (README'de anlatıldı). İleride bunları CurseMaven üzerinden çekecek şekilde ayarlayabilirim.</p></div>
+  <div class="row n"><span class="tag">Not</span><h3>Gerçek ortamda denenmemiş olanlar</h3><p>Özel (dedicated) sunucuda yayın jar'ı, çok oyuncu, Flowing Fluids ve Small Ships yalnızca geliştirme ortamında ya da hiç denenmedi. Bunlar test kılavuzunda madde olarak var. İlk sürümü CurseForge'da <b>Beta</b> olarak işaretlemeni öneririm.</p></div>
+</section>
+
+<section>
+  <h2>Tamamlananlar</h2>
+  <div class="row d"><span class="tag">Lisans</span><h3>Her şey GPL-3.0</h3><p>Proje kökünde <code>LICENSE</code>, jar içinde <code>LICENSE_fts_deepwaters</code>, <code>mods.toml</code>'da <code>GPL-3.0-only</code>. Bütün dokular, modeller ve sesler <code>tools/</code> betikleriyle bu proje için üretildi; üçüncü taraf malzeme yok. Geology de GPL-3.0, uyumlu.</p></div>
+  <div class="row d"><span class="tag">Depo</span><h3>README, değişiklik günlüğü, Gradle wrapper</h3><p>Proje kökündeki artık klasörler silindi. Bilgisayarına özel Java yolu kullanıcı Gradle ayarına taşındı, depoda kişisel bilgi kalmadı. Jar adı <code>fts-deepwaters-1.20.1-0.1.0.jar</code>.</p></div>
+  <div class="row d"><span class="tag">Marka</span><h3>Deep Waters logosu</h3><p>F/T'nin geometrisi, su çizgisinde batmış harfler. Kare logo, CurseForge ikonu, banner, başlık kartı ve oyundaki mod listesi logosu (<code>tools/logo.py</code>, Noto fontları, OFL).</p></div>
+  <div class="row d"><span class="tag">Sayfa</span><h3>CurseForge açıklaması ve galeri</h3><p>İngilizce açıklama, 14 galeri görseli (1920×1080, Complementary ile), başlık ve altyazılar.</p></div>
+  <div class="row d"><span class="tag">Fragman</span><h3>99 saniye, 1920×1080, özgün müzik</h3><p>Yüzeyden hendeğe bir iniş: 12 sinematik çekim, derinlik sayacı, F/T başlık kartları. Müzik ve ses efektleri sıfırdan sentezlendi (<code>tools/trailer_music.py</code>); Minecraft sesi, telifli müzik ya da Mojang logosu yok. YouTube açıklaması ve küçük resmi hazır.</p></div>
+  <div class="row d"><span class="tag">Hata</span><h3>Yolda bulunan bir hata düzeltildi</h3><p>Shader açıkken F1 ile arayüz gizlenince derinlik karanlığı da kayboluyordu (oyun arayüz katmanlarını hiç çizmiyor). Artık karanlık arayüzden bağımsız çiziliyor.</p></div>
+  <div class="row d"><span class="tag">Test</span><h3>Son sondalar temiz</h3><p>Yeni dünya varsayılan olarak Deep Waters; yapılar, <code>/locate</code>, bekçiler, işçi kolu ve matkap uçları, araçlar, bosslar, dalış modeli ve hendekler. Dokuz sondada sıfır hata.</p></div>
+</section>
+
+<section>
+  <h2>Dosyalar</h2>
+  <div class="files">
+    <div><b>Mod jar'ı</b><span>release/fts-deepwaters-1.20.1-0.1.0.jar</span></div>
+    <div><b>Fragman</b><span>release/fts-deepwaters-trailer.mp4</span></div>
+    <div><b>Değişiklik günlüğü</b><span>release/CHANGELOG.md</span></div>
+    <div><b>CurseForge açıklaması</b><span>docs/curseforge/description.md</span></div>
+    <div><b>Galeri ve altyazılar</b><span>docs/curseforge/gallery/, gallery.md</span></div>
+    <div><b>YouTube metni ve küçük resim</b><span>docs/curseforge/youtube.md, thumbnail.png</span></div>
+    <div><b>Logo ve ikon</b><span>docs/brand/</span></div>
+    <div><b>Fragmanı yeniden üretmek</b><span>run/qa/cinema.sh, tools/trailer_edit.py</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>CurseForge'a yükleme</h2>
+  <div class="tw"><table>
+    <tr><th>Alan</th><th>Değer</th></tr>
+    <tr><td>Proje türü</td><td>Mod (Minecraft)</td></tr>
+    <tr><td>Kategoriler</td><td>World Generation (ana), Mobs, Adventure and RPG, Player Transport</td></tr>
+    <tr><td>Özet</td><td>Takes FT's Geology's ocean down to its real depth, with realistic diving, submarines, 99 sea creatures and seven mythic bosses.</td></tr>
+    <tr><td>Lisans</td><td>GNU General Public License v3.0</td></tr>
+    <tr><td>Logo</td><td><code>docs/brand/icon-400.png</code></td></tr>
+    <tr><td>Bağlantılar</td><td>Source: repo adresi · Issues: repo/issues · Wiki: GitHub Pages adresi</td></tr>
+    <tr><td>Dosya</td><td>Jar, sürüm türü <b>Beta</b>, Minecraft 1.20.1, Forge, Java 17, Client + Server; değişiklik günlüğü <code>CHANGELOG.md</code></td></tr>
+    <tr><td>Bağımlılıklar</td><td>Required: FT's Geology, GeckoLib · Optional: Oculus, Flowing Fluids, Immersive Aircraft, Small Ships</td></tr>
+  </table></div>
+  <ol>
+    <li>Proje oluştur, alanları yukarıdaki gibi doldur, açıklamaya <code>description.md</code>'yi yapıştır (CurseForge Markdown kabul ediyor).</li>
+    <li>Jar'ı yükle, bağımlılıkları ekle. Onaydan sonra galeri görsellerini <code>gallery.md</code>'deki sırayla ve başlıklarla yükle; ilk görseli öne çıkarılmış görsel yap.</li>
+    <li>Ayarlarda bağış bağlantısını gir. Gelir için yazar panelinden Authors Rewards Program'a katıl; açık kaynak modlar programa katılabiliyor.</li>
+    <li>Fragmanı YouTube'a <code>youtube.md</code>'deki başlık, açıklama ve küçük resimle yükle; bağlantısını açıklamaya ekle.</li>
+  </ol>
+</section>
+</main>

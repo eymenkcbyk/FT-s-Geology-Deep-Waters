@@ -1,0 +1,80 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.blue_whale.swim": {
+   "loop": true,
+   "animation_length": 5.0,
+   "bones": {
+    "tail1": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.0 * 1 + 0) * 360) * 8",
+      0,
+      0
+     ]
+    },
+    "tail2": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.0 * 1 + 0.15) * 360) * 12",
+      0,
+      0
+     ]
+    },
+    "tail3": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.0 * 1 + 0.3) * 360) * 15",
+      0,
+      0
+     ]
+    },
+    "fluke": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.0 * 1 + 0.45) * 360) * 18",
+      0,
+      0
+     ]
+    },
+    "body": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.0 * 1 + 0.6) * 360) * 2",
+      0,
+      0
+     ]
+    },
+    "pectoral_l": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.0 * 1 + 0.2) * 360) * 10",
+      0,
+      0
+     ]
+    },
+    "pectoral_r": {
+     "rotation": [
+      "math.sin((query.anim_time / 5.0 * 1 + 0.2) * 360) * 10",
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.blue_whale.idle": {
+   "loop": true,
+   "animation_length": 11.0,
+   "bones": {
+    "tail3": {
+     "rotation": [
+      "math.sin((query.anim_time / 11.0 * 1 + 0) * 360) * 4",
+      0,
+      0
+     ]
+    },
+    "fluke": {
+     "rotation": [
+      "math.sin((query.anim_time / 11.0 * 1 + 0.2) * 360) * 6",
+      0,
+      0
+     ]
+    }
+   }
+  }
+ }
+}

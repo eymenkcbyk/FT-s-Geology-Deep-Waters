@@ -1,0 +1,47 @@
+{
+  "display": {
+    "icon": {
+      "item": "fts_deepwaters:old_coin"
+    },
+    "title": {
+      "translate": "advancements.fts_deepwaters.diving.coins.title"
+    },
+    "description": {
+      "translate": "advancements.fts_deepwaters.diving.coins.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "old": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fts_deepwaters:old_coin"
+            ]
+          }
+        ]
+      }
+    },
+    "ancient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fts_deepwaters:ancient_coin"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "old",
+      "ancient"
+    ]
+  ],
+  "parent": "fts_deepwaters:diving/sonar"
+}

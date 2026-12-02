@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PMP"
+  ],
+  "key": {
+    "P": {
+      "item": "fts_deepwaters:pressure_plate"
+    },
+    "M": {
+      "item": "fts_deepwaters:crawler_mandible"
+    }
+  },
+  "result": {
+    "item": "fts_deepwaters:deep_pressure_plate",
+    "count": 3
+  }
+}

@@ -1,0 +1,163 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.scaly_foot_snail",
+    "texture_width": 64,
+    "texture_height": 16,
+    "visible_bounds_width": 1.5,
+    "visible_bounds_height": 1.6,
+    "visible_bounds_offset": [
+     0,
+     0.8,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      1.5,
+      0
+     ],
+     "parent": "root",
+     "cubes": [
+      {
+       "origin": [
+        -1.5,
+        0.5,
+        -3.0
+       ],
+       "size": [
+        3,
+        2,
+        6
+       ],
+       "uv": [
+        20,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -1.0,
+        1.0,
+        -3.7
+       ],
+       "size": [
+        2,
+        2,
+        2
+       ],
+       "uv": [
+        50,
+        0
+       ]
+      },
+      {
+       "origin": [
+        0.22,
+        2.5,
+        -3.5
+       ],
+       "size": [
+        1,
+        2,
+        1
+       ],
+       "uv": [
+        8,
+        10
+       ]
+      },
+      {
+       "origin": [
+        -1.22,
+        2.5,
+        -3.5
+       ],
+       "size": [
+        1,
+        2,
+        1
+       ],
+       "uv": [
+        12,
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "name": "shell",
+     "pivot": [
+      0,
+      2.5,
+      0.6
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -2.5,
+        2.5,
+        -1.9
+       ],
+       "size": [
+        5,
+        5,
+        5
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -1.5,
+        6.25,
+        0.35
+       ],
+       "size": [
+        3,
+        3,
+        3
+       ],
+       "uv": [
+        38,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -1.0,
+        8.455,
+        1.625
+       ],
+       "size": [
+        2,
+        2,
+        2
+       ],
+       "uv": [
+        0,
+        10
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

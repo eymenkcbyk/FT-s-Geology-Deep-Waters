@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "item": "fts_deepwaters:dive_computer"
+    },
+    "title": {
+      "translate": "advancements.fts_deepwaters.diving.computer.title"
+    },
+    "description": {
+      "translate": "advancements.fts_deepwaters.diving.computer.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "computer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fts_deepwaters:dive_computer"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "fts_deepwaters:diving/scuba"
+}

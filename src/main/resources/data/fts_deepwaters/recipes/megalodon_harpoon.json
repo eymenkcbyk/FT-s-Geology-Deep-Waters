@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " T ",
+    " H ",
+    " H "
+  ],
+  "key": {
+    "T": {
+      "item": "fts_deepwaters:megalodon_tooth"
+    },
+    "H": {
+      "item": "fts_deepwaters:harpoon"
+    }
+  },
+  "result": {
+    "item": "fts_deepwaters:harpoon",
+    "count": 16
+  }
+}

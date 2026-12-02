@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:clock"
+    },
+    "title": {
+      "translate": "advancements.fts_deepwaters.diving.deco_stop.title"
+    },
+    "description": {
+      "translate": "advancements.fts_deepwaters.diving.deco_stop.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "fts_deepwaters:diving/computer"
+}

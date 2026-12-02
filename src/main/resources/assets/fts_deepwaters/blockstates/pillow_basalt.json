@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "fts_deepwaters:block/pillow_basalt"
+      },
+      {
+        "model": "fts_deepwaters:block/pillow_basalt",
+        "y": 90
+      },
+      {
+        "model": "fts_deepwaters:block/pillow_basalt",
+        "y": 180
+      },
+      {
+        "model": "fts_deepwaters:block/pillow_basalt",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.scaly_foot_snail.swim": {
+   "loop": true,
+   "animation_length": 3.0,
+   "bones": {
+    "body": {
+     "scale": [
+      1,
+      1,
+      "1 + math.sin((query.anim_time / 3.0 + 0) * 360) * 0.06"
+     ]
+    }
+   }
+  },
+  "animation.scaly_foot_snail.idle": {
+   "loop": true,
+   "animation_length": 6.6000000000000005,
+   "bones": {
+    "shell": {
+     "rotation": [
+      "math.sin((query.anim_time / 6.6000000000000005 * 1 + 0) * 360) * 2",
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.scaly_foot_snail.retract": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 0.4,
+   "bones": {
+    "body": {
+     "scale": {
+      "0.0": [
+       1,
+       1,
+       1
+      ],
+      "0.4": [
+       0.6,
+       0.6,
+       0.6
+      ]
+     }
+    }
+   }
+  }
+ }
+}

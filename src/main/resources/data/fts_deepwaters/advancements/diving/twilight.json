@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:sea_lantern"
+    },
+    "title": {
+      "translate": "advancements.fts_deepwaters.diving.twilight.title"
+    },
+    "description": {
+      "translate": "advancements.fts_deepwaters.diving.twilight.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "fts_deepwaters:diving/submarine"
+}

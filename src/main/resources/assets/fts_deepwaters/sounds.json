@@ -1,0 +1,63 @@
+{
+  "regulator.inhale": {
+    "subtitle": "subtitles.fts_deepwaters.regulator.inhale",
+    "sounds": [
+      "fts_deepwaters:regulator/inhale1",
+      "fts_deepwaters:regulator/inhale2",
+      "fts_deepwaters:regulator/inhale3"
+    ]
+  },
+  "regulator.exhale": {
+    "subtitle": "subtitles.fts_deepwaters.regulator.exhale",
+    "sounds": [
+      "fts_deepwaters:regulator/exhale1",
+      "fts_deepwaters:regulator/exhale2",
+      "fts_deepwaters:regulator/exhale3"
+    ]
+  },
+  "whale.song": {
+    "subtitle": "subtitles.fts_deepwaters.whale.song",
+    "sounds": [
+      {
+        "name": "fts_deepwaters:whale/song1",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "fts_deepwaters:whale/song2",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "fts_deepwaters:whale/song3",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "sonar.ping": {
+    "subtitle": "subtitles.fts_deepwaters.sonar.ping",
+    "sounds": [
+      {
+        "name": "fts_deepwaters:sonar/ping",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "sonar.beep": {
+    "sounds": [
+      "fts_deepwaters:sonar/beep"
+    ],
+    "subtitle": "subtitles.fts_deepwaters.sonar.beep"
+  },
+  "siren.song": {
+    "subtitle": "subtitles.fts_deepwaters.siren.song",
+    "sounds": [
+      {
+        "name": "fts_deepwaters:siren/song1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "fts_deepwaters:siren/song2",
+        "attenuation_distance": 40
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "minecraft:warm_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:deep_lukewarm_ocean"
+  ],
+  "spawners": {
+    "type": "fts_deepwaters:man_o_war",
+    "weight": 6,
+    "minCount": 2,
+    "maxCount": 6
+  }
+}

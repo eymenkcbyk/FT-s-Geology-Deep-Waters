@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "fts_deepwaters:block/calcareous_ooze"
+      },
+      {
+        "model": "fts_deepwaters:block/calcareous_ooze",
+        "y": 90
+      },
+      {
+        "model": "fts_deepwaters:block/calcareous_ooze",
+        "y": 180
+      },
+      {
+        "model": "fts_deepwaters:block/calcareous_ooze",
+        "y": 270
+      }
+    ]
+  }
+}

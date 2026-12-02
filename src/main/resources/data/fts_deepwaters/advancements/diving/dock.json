@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "item": "fts_deepwaters:submarine_dock"
+    },
+    "title": {
+      "translate": "advancements.fts_deepwaters.diving.dock.title"
+    },
+    "description": {
+      "translate": "advancements.fts_deepwaters.diving.dock.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "dock": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fts_deepwaters:submarine_dock"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "fts_deepwaters:diving/submarine"
+}

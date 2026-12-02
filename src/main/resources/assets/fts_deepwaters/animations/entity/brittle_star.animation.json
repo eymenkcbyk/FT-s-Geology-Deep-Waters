@@ -1,0 +1,163 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.brittle_star.swim": {
+   "loop": true,
+   "animation_length": 1.0,
+   "bones": {
+    "arm0": {
+     "rotation": [
+      0,
+      "math.sin((query.anim_time / 1.0 * 1 + 0) * 360) * 14",
+      0
+     ]
+    },
+    "arm1": {
+     "rotation": [
+      0,
+      "math.sin((query.anim_time / 1.0 * 1 + 0.2) * 360) * 14",
+      0
+     ]
+    },
+    "arm2": {
+     "rotation": [
+      0,
+      "math.sin((query.anim_time / 1.0 * 1 + 0.4) * 360) * 14",
+      0
+     ]
+    },
+    "arm3": {
+     "rotation": [
+      0,
+      "math.sin((query.anim_time / 1.0 * 1 + 0.6) * 360) * 14",
+      0
+     ]
+    },
+    "arm4": {
+     "rotation": [
+      0,
+      "math.sin((query.anim_time / 1.0 * 1 + 0.8) * 360) * 14",
+      0
+     ]
+    }
+   }
+  },
+  "animation.brittle_star.idle": {
+   "loop": true,
+   "animation_length": 2.2,
+   "bones": {
+    "arm0": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.2 * 1 + 0) * 360) * 3",
+      0,
+      0
+     ]
+    },
+    "arm1": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.2 * 1 + 0.2) * 360) * 3",
+      0,
+      0
+     ]
+    },
+    "arm2": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.2 * 1 + 0.4) * 360) * 3",
+      0,
+      0
+     ]
+    },
+    "arm3": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.2 * 1 + 0.6) * 360) * 3",
+      0,
+      0
+     ]
+    },
+    "arm4": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.2 * 1 + 0.8) * 360) * 3",
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.brittle_star.retract": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 0.4,
+   "bones": {
+    "arm0": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       10,
+       0,
+       0
+      ]
+     }
+    },
+    "arm1": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       10,
+       0,
+       0
+      ]
+     }
+    },
+    "arm2": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       10,
+       0,
+       0
+      ]
+     }
+    },
+    "arm3": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       10,
+       0,
+       0
+      ]
+     }
+    },
+    "arm4": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       10,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  }
+ }
+}

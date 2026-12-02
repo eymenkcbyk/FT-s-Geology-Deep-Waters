@@ -1,0 +1,163 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.methane_beetle.idle": {
+   "loop": true,
+   "animation_length": 2.2,
+   "bones": {
+    "antenna_l": {
+     "rotation": [
+      0,
+      "math.sin((query.anim_time / 2.2 * 1 + 0) * 360) * 15",
+      0
+     ]
+    },
+    "antenna_r": {
+     "rotation": [
+      0,
+      "math.sin((query.anim_time / 2.2 * 1 + 0) * 360) * -15",
+      0
+     ]
+    }
+   }
+  },
+  "animation.methane_beetle.swim": {
+   "loop": true,
+   "animation_length": 1.0,
+   "bones": {
+    "antenna_l": {
+     "rotation": [
+      0,
+      "math.sin((query.anim_time / 1.0 * 2 + 0) * 360) * 10",
+      0
+     ]
+    },
+    "antenna_r": {
+     "rotation": [
+      0,
+      "math.sin((query.anim_time / 1.0 * 2 + 0) * 360) * -10",
+      0
+     ]
+    },
+    "leg0l": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.0 * 1 + 0) * 360) * 25",
+      0,
+      0
+     ]
+    },
+    "leg0r": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.0 * 1 + 0.5) * 360) * 25",
+      0,
+      0
+     ]
+    },
+    "leg1l": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.0 * 1 + 0.14) * 360) * 25",
+      0,
+      0
+     ]
+    },
+    "leg1r": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.0 * 1 + 0.64) * 360) * 25",
+      0,
+      0
+     ]
+    },
+    "leg2l": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.0 * 1 + 0.28) * 360) * 25",
+      0,
+      0
+     ]
+    },
+    "leg2r": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.0 * 1 + 0.78) * 360) * 25",
+      0,
+      0
+     ]
+    },
+    "leg3l": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.0 * 1 + 0.42) * 360) * 25",
+      0,
+      0
+     ]
+    },
+    "leg3r": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.0 * 1 + 0.92) * 360) * 25",
+      0,
+      0
+     ]
+    },
+    "leg4l": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.0 * 1 + 0.56) * 360) * 25",
+      0,
+      0
+     ]
+    },
+    "leg4r": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.0 * 1 + 1.06) * 360) * 25",
+      0,
+      0
+     ]
+    },
+    "leg5l": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.0 * 1 + 0.7) * 360) * 25",
+      0,
+      0
+     ]
+    },
+    "leg5r": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.0 * 1 + 1.2) * 360) * 25",
+      0,
+      0
+     ]
+    },
+    "leg6l": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.0 * 1 + 0.84) * 360) * 25",
+      0,
+      0
+     ]
+    },
+    "leg6r": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.0 * 1 + 1.34) * 360) * 25",
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.methane_beetle.retract": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 0.4,
+   "bones": {
+    "body": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       -30,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  }
+ }
+}

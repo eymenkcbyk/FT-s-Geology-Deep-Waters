@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "fts_deepwaters:item/diamond_drill_bit"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "display": {
+    "icon": {
+      "item": "fts_deepwaters:oxygen_cartridge"
+    },
+    "title": {
+      "translate": "advancements.fts_deepwaters.diving.blends.title"
+    },
+    "description": {
+      "translate": "advancements.fts_deepwaters.diving.blends.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "oxygen": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fts_deepwaters:oxygen_cartridge"
+            ]
+          }
+        ]
+      }
+    },
+    "helium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fts_deepwaters:helium_cartridge"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "oxygen",
+      "helium"
+    ]
+  ],
+  "parent": "fts_deepwaters:diving/shelf_edge"
+}

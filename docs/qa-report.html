@@ -1,0 +1,308 @@
+<title>Deep Waters QA Raporu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: tek sütunlu teknik dosya; bulgular derinlik ölçeği gibi şiddet şeridiyle sıralanır */
+:root{
+  --bg:#f3f6f8; --panel:#ffffff; --fg:#14232d; --muted:#557080; --line:#d4dee4;
+  --accent:#0d6f8f; --crit:#b3261e; --high:#c4560c; --mid:#9a7a00; --low:#3f7d4e; --info:#5a6b8c;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b161d; --panel:#112029; --fg:#dbe8ee; --muted:#8aa5b3; --line:#21343f;
+  --accent:#4cb8d8; --crit:#f2766d; --high:#f19a55; --mid:#e0c450; --low:#7cc48d; --info:#9fb0d4; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b161d; --panel:#112029; --fg:#dbe8ee; --muted:#8aa5b3; --line:#21343f;
+  --accent:#4cb8d8; --crit:#f2766d; --high:#f19a55; --mid:#e0c450; --low:#7cc48d; --info:#9fb0d4; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+main{max-width:880px;margin:0 auto;display:grid;gap:40px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:2rem}
+h2{font-size:1.35rem;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:1.02rem}
+p{margin:0;max-width:68ch}
+section{display:grid;gap:16px}
+.lede{color:var(--muted)}
+.meta{font:13px var(--mono);color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
+code{font:13px var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.tally{display:flex;flex-wrap:wrap;gap:10px}
+.tally span{font:500 13px var(--mono);padding:4px 10px;border-radius:999px;border:1px solid currentColor}
+.c{color:var(--crit)}.h{color:var(--high)}.m{color:var(--mid)}.l{color:var(--low)}.i{color:var(--info)}
+.finding{display:grid;grid-template-columns:5px 1fr;gap:0 14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px 14px 0;overflow:hidden}
+.finding::before{content:"";grid-row:1/-1;background:currentColor;border-radius:0 3px 3px 0}
+.finding>*{grid-column:2;min-width:0}
+.finding .tag{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.finding h3{color:var(--fg);margin:2px 0 6px}
+.finding p,.finding li{color:var(--fg)}
+.finding ul{margin:6px 0 0;padding-left:20px}
+.ev{font:13px var(--mono);color:var(--muted);margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+.tw{overflow-x:auto}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.status{font:500 13px var(--mono);padding:6px 10px;border-radius:4px;margin:2px 0 6px;max-width:none}
+.status.fixed{background:color-mix(in srgb,var(--low) 14%,transparent);color:var(--fg)}
+.status.open{background:color-mix(in srgb,var(--mid) 18%,transparent);color:var(--fg)}
+.ok{color:var(--low);font-weight:600}.bad{color:var(--crit);font-weight:600}.warn{color:var(--mid);font-weight:600}
+ol.steps{margin:0;padding-left:22px;display:grid;gap:4px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 16px}
+details[open]{padding-bottom:16px}
+summary{cursor:pointer;font-weight:600;font-family:var(--display)}
+details>*+*{margin-top:10px}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.check li{display:grid;grid-template-columns:22px 1fr;gap:6px}
+.check li::before{font-family:var(--mono)}
+.check li.x::before{content:"✗";color:var(--crit)}
+.check li.v::before{content:"✓";color:var(--low)}
+.check li.q::before{content:"?";color:var(--mid)}
+a{color:var(--accent)}
+</style>
+<main>
+<header style="display:grid;gap:12px">
+  <h1>FT's Geology: Deep Waters, QA raporu</h1>
+  <p class="lede">Bu turda mod sıfırdan bir dünyada uçtan uca test edildi: sunucu tarafında otomatik sondalar, istemci tarafında üç ayrı modda 145'er sahnelik ekran görüntüsü (shader'sız, Complementary Unbound ve Bliss). Bu aşamada hiçbir hata düzeltilmedi, yalnızca kayda geçirildi.</p>
+  <div class="meta"><span>sürüm 0.1.0</span><span>Forge 47 / MC 1.20.1</span><span>FT's Geology 0.11.4</span><span>dünya: qafresh (yeni, varsayılan tip)</span><span>30 Kasım 2026</span></div>
+  <p class="lede"><b>1 Aralık güncellemesi:</b> Kritik ve yüksek bulgular ele alındı. Hepsi kapandı: beşi düzeltildi, ikisi ölçülüp mod hatası olmadığı gösterildi. Her bulgunun altında durumu yazıyor.</p>
+  <div class="tally"><span class="c">Kritik 1</span><span class="h">Yüksek 5</span><span class="m">Orta 7</span><span class="l">Düşük 5</span></div>
+</header>
+
+<section>
+  <h2>Nasıl test edildi</h2>
+  <div class="tw"><table>
+    <tr><th>Aşama</th><th>Kapsam</th><th>Sonuç</th></tr>
+    <tr><td>Yeni dünya</td><td>Seviye tipi belirtilmeden açılan sunucu</td><td class="ok">Deep Waters otomatik seçildi, minY −512</td></tr>
+    <tr><td>Yapılar</td><td>1728 chunk tarandı</td><td class="ok">7 yapı tipinin hepsi bulundu</td></tr>
+    <tr><td>Yaratıklar</td><td>99 tür + 7 boss, tankta 60 sn</td><td class="ok">Hepsi doğdu, hepsi dokulu</td></tr>
+    <tr><td>Araçlar</td><td>Explorer, Bathyscaphe, rıhtım, çan</td><td class="ok">Hepsi çalıştı</td></tr>
+    <tr><td>Bosslar</td><td>Av bulma, hasar kapısı, ganimet</td><td class="ok">Hepsi geçti</td></tr>
+    <tr><td>Dalış modeli</td><td>Hava / Nitrox / Trimix profilleri</td><td class="warn">Çalışıyor, bir değer şüpheli</td></tr>
+    <tr><td>Derinlik taraması</td><td>Deniz tabanı dağılımı</td><td class="bad">Hadal bölge yok</td></tr>
+    <tr><td>İstemci, shader'sız</td><td>145 sahne</td><td class="ok">Tamamlandı</td></tr>
+    <tr><td>İstemci, Complementary</td><td>145 sahne</td><td class="ok">Tamamlandı, çökme yok</td></tr>
+    <tr><td>İstemci, Bliss</td><td>Dünya, araç, boss, dalış sahneleri</td><td class="ok">Tamamlandı, çökme yok</td></tr>
+  </table></div>
+  <p>Sunucu sondalarının hepsi hatasız bitti. Logda modun kendisinden gelen tek bir exception yok.</p>
+</section>
+
+<section>
+  <h2>Bulgular</h2>
+
+  <div class="finding c"><span class="tag">Kritik · dünya üretimi</span>
+    <h3>Hadal bölge (6000 m altı) hiç oluşmuyor</h3>
+    <p class="status fixed">Düzeltildi · SeafloorRelief artık plaka sınırı benzeri kavisli hendekler kazıyor. Yeni taramada denizin %0,61'i 6000 m'den derin, en derin nokta 7158 m. Tabanlar Y −506 ile −490 arasında engebeli, altında kaya ve ana kaya var.</p>
+    <p>Derinlik taramasında 6000 m'den derin tek bir nokta çıkmadı; en derin taban −5995 m (Y −456.6). Sonuçları:</p>
+    <ul>
+      <li>Hadal türler (snailfish, hadal amphipod; doğma bandı Y −457…−506) doğal olarak hiç doğmuyor.</li>
+      <li>"Hadal" başarımı kazanılamıyor, el kitabındaki ilgili ilerleme de tamamlanamıyor.</li>
+      <li>Trench Crawler (>5000 m, denizin %0.45'i) ve Leviathan (>4500 m, %1.14) pratikte bulunamayacak kadar nadir.</li>
+    </ul>
+    <p class="ev">s_GENERAL.log · deepest −5995 m · >6000 m: 0 nokta</p>
+  </div>
+
+  <div class="finding h"><span class="tag">Yüksek · performans</span>
+    <h3>FT's Geology "surface catch-up" Deep Waters dünyasında hiç ilerlemiyor</h3>
+    <p class="status fixed">Mod hatası değil · Sonda, yeni üretilen bütün chunk'ların üretim anında işlendiğini gösterdi. Takılan kuyruk, test dünyasında komşuları yarım üretilmiş kenar chunk'larından oluşuyor. Geology bunları oyuncu oraya gidene kadar bilerek erteliyor. Etkisi sadece logda tekrar eden bir satır; çözümü Geology tarafında.</p>
+    <p>Yeni dünyada Geology'nin yüzey tamamlama görevi 3101 chunk ile başlıyor, ama 10 dakika boyunca <code>0 done</code> kalıyor ve ertelenen sayısı sürekli artıyor (100 → 1938). Görev hiç bitmediği için her tick boşa iş yapıyor olabilir ve sunucu konsolunu dolduruyor.</p>
+    <p class="ev">c_complementary.log 22:19–22:24 · "0 done, 3101 left, 1938 deferred, 0.00 chunks/s"</p>
+  </div>
+
+  <div class="finding h"><span class="tag">Yüksek · performans</span>
+    <h3>İlk chunk üretimi ağır, bellek kullanımı yüksek</h3>
+    <p class="status fixed">Ölçüldü ve iyileştirildi · Profilde sürenin neredeyse tamamı Geology'nin kendi arazi hesaplarında. Aynı koşulda kara chunk'ı Deep Waters'ta 35 ms, düz Geology'de 31 ms (yaklaşık %13 fark). İlk ölçümdeki 1,9 katlık fark, ölçüm sırasından kaynaklanan bir yanılgıydı. Karanın altındaki ana kaya bölümleri artık tek parça yazılıyor; bellek kullanımı %13 düştü. İstemci çökmesi test düzeneğinin binlerce chunk yüklemesinden olmuştu.</p>
+    <p>Dünya 1408 blok yüksekliğinde; bu, vanilla'ya göre chunk başına yaklaşık 3.7 kat bölüm (section) demek. Yeni dünyada sunucu "Can't keep up" uyarısı verdi, Geology bekleme uyarıları düştü. Testin ilk iki denemesi istemcide <code>Java heap space</code> ile çöktü (6 GB'ta); 12 GB ile tamamlandı. Görüş mesafesi yüksek oyuncularda ve modpack'lerde risk taşıyor.</p>
+    <p class="ev">c_plain.log ilk deneme · OutOfMemoryError (light engine)</p>
+  </div>
+
+  <div class="finding h"><span class="tag">Yüksek · yayın</span>
+    <h3>FT's Geology'nin yeni sürümü bağımlılık aralığının dışında</h3>
+    <p class="status fixed">Düzeltildi · Aralık [0.11.4,0.13) oldu. 0.12.0-beta.1 ile her mixin hedefi tek tek doğrulandı; dokuz sunucu sondası ve shader'lı/shader'sız istemci turu çökmesiz geçti; 0.11 ile oluşturulmuş bir dünya da sorunsuz açıldı. Sonuçlar 0.11.4 ile birebir aynı.</p>
+    <p>mods.toml'da Geology aralığı <code>[0.11.4,0.12)</code>. Oyun içi duyuru 0.12.0-beta.1'in çıktığını söylüyor. Oyuncu Geology'yi güncellerse Deep Waters yüklenmeyi reddeder.</p>
+    <p class="ev">mods.toml:33 · oyun içi sohbet: "FT's Geology 0.12.0-beta.1 is out"</p>
+  </div>
+
+  <div class="finding h"><span class="tag">Yüksek · yayın</span>
+    <h3>Test/hata ayıklama kodu jar'ın içinde</h3>
+    <p class="status fixed">Düzeltildi · debug paketi jar'dan çıkarıldı (0 sınıf). Test düzeneği yalnızca ortam değişkeni varken yansıma (reflection) ile yükleniyor.</p>
+    <p><code>debug</code> paketindeki 8 sınıf (Probe, ClientShots, CreatureProbe…) yayın jar'ına giriyor ve Probe dinleyicisi her açılışta kayıt oluyor. Ortam değişkeni olmadan çalışmıyorlar, ama jar'ı büyütüyor ve CurseForge incelemesinde soru işareti yaratabilir.</p>
+  </div>
+
+  <div class="finding m"><span class="tag">Orta · denge</span>
+    <h3>Trimix 18/45 dekompresyon süresi aşırı uzun olabilir</h3>
+    <p>60 m'de 20 dakikalık Trimix 18/45 dalışı için yüzeye çıkış süresi (TTS) 127 dakika hesaplandı. Gerçek tablolarda bu profil kabaca 30–45 dakika. Hava ile 30 m'de NDL 12 dakika (GF 85) ise makul.</p>
+    <p class="ev">s_ONLY_DIVE.log</p>
+  </div>
+
+  <div class="finding m"><span class="tag">Orta · ekosistem</span>
+    <h3>Avlanma çok güçlü, küçük türler hızla tükeniyor</h3>
+    <p>Tank testinde moon jelly'lerin tamamı, hatchetfish ve krill yenip bitti. Doğal ortamda yem türleri avcıların yanında kısa sürede yok olabilir. Bir hagfish tankta boğuldu.</p>
+    <p class="ev">s_CREATURES.log</p>
+  </div>
+
+  <div class="finding m"><span class="tag">Orta · dünya üretimi</span>
+    <h3>Hidrotermal baca türlerinin doğma bantları çok dar</h3>
+    <p>Baca faunası (yeti crab, scaly-foot snail, vent shrimp, tube worm) yalnızca dar bir derinlik aralığında doğuyor. Bacaların az olduğu tohumlarda bu türler hiç görülmeyebilir.</p>
+  </div>
+
+  <div class="finding m"><span class="tag">Orta · oynanış</span>
+    <h3>Sert dalış giysisinin ezilme hasarı çok hızlı öldürüyor</h3>
+    <p>Hasar saniyede bir, <code>2 + (derinlik − derece) / 25</code> olarak veriliyor ve zırhı yok sayıyor. Derecenin 450 m altına inildiğinde hasar 20'ye (tam can) ulaşıyor; 300 m'lik giysiyle 750 m'ye inen oyuncu tek vuruşta ölüyor. Uyarı mesajı ise üç saniyede bir çıkıyor, yani oyuncu çoğu zaman uyarıyı görmeden ölüyor. Kademeli bir uyarı veya daha yumuşak bir eğri düşünülebilir. (Test düzeneğindeki oyuncu bu yüzden öldü, ayrıntısı aşağıda.)</p>
+    <p class="ev">HardSuitItem.java:73 · "Dev was crushed by the deep"</p>
+  </div>
+
+  <div class="finding m"><span class="tag">Orta · görsel</span>
+    <h3>Siphonophore neredeyse görünmüyor</h3>
+    <p>Tank görüntüsünde siphonophore modeli çok ince ve şeffaf; açık su arka planında fark edilmiyor. Diğer 105 modelin hepsi net ve dokulu.</p>
+  </div>
+
+  <div class="finding h"><span class="tag">Yüksek · shader</span>
+    <h3>Shader açıkken derin suyun karanlığı kayboluyor</h3>
+    <p class="status fixed">Düzeltildi · Yeni DeepDark katmanı, shader açıkken ekranı kamera derinliğine göre koyulaştırıyor; 60 m'de başlıyor, 1 km'nin altında neredeyse siyah. Lamba ve fener çevresinde yumuşak bir ışık havuzu açılıyor, Gece Görüşü de hesaba katılıyor. Complementary ve Bliss'te doğrulandı.</p>
+    <p>Kod, Oculus aktifken kendi sis ve renk ayarlarını bilerek atlıyor (<code>Underwater.java:168</code>, <code>ClientSetup.java:85</code>). Bu durumda karanlık tamamen shader paketine kalıyor, ama paketler −512'ye inen bir dünya için ayarlanmamış:</p>
+    <ul>
+      <li><b>Bliss:</b> 1100 m, 4000 m ve uçurum sahneleri sığ resif kadar parlak turkuaz. Derinlik hissi hiç yok.</li>
+      <li><b>Complementary:</b> derinde lacivert ve loş, ama shader'sız sürümdeki zifiri karanlıktan çok daha aydınlık. Fener ve lamba etkisi zayıflıyor.</li>
+    </ul>
+    <p>Daha önce söylediğin "shader ile uyumlu değil ama pek sorun olmuyor" gözlemi bu. Modun en önemli atmosfer öğesi shader kullanan oyuncularda çalışmıyor.</p>
+  </div>
+
+  <div class="finding m"><span class="tag">Orta · shader</span>
+    <h3>Dalış maskesinin kenar görüntüsü shader ile çizilmiyor</h3>
+    <p class="status fixed">Düzeltildi · Maske artık vanilla vinyet gibi derinlik testi kapalıyken çiziliyor. Complementary ve Bliss'te görünüyor.</p>
+    <p>Shader'sız oyunda maske takılıyken ekran kenarında maske çerçevesi görünüyor. Aynı sahnelerde, aynı ekipmanla Complementary açıkken çerçeve hiç yok. Overlay <code>DiveHud.mask</code> içinde shader kontrolü olmadan çiziliyor; büyük olasılıkla z = −90 ile yapılan blit veya blend ayarı Oculus'un GUI hattında kayboluyor.</p>
+    <p class="ev">08_mid, 09_abyss_dark, 11_abyss_lit_wide · shader'sız ve Complementary karşılaştırması</p>
+  </div>
+
+  <figure style="margin:0;display:grid;gap:8px">
+    <div class="tw"><img src="qa/shader-compare.jpg" alt="Beş sahnenin shader'sız, Complementary ve Bliss karşılaştırması" style="display:block;min-width:640px;width:100%;border-radius:6px;border:1px solid var(--line)"></div>
+    <figcaption class="ev">Soldan sağa: shader'sız · Complementary Unbound r5.6.1 · Bliss v2.1.1. Satırlar: 44 m resif, batiskaf 3953 m, sert giysi 1100 m, uçurum 4000 m, Kraken.</figcaption>
+  </figure>
+
+  <div class="finding i"><span class="tag">Bilgi · shader</span>
+    <h3>Shader ile sorunsuz çalışanlar</h3>
+    <ul>
+      <li>İki pakette de 145 sahnede çökme, eksik doku veya bozuk model yok.</li>
+      <li>Biyolüminesans (anglerfish, lanternfish, vampire squid, Leviathan'ın ışık şeridi) Complementary'de parlıyor, hatta shader'sızdan daha iyi görünüyor.</li>
+      <li>Denizaltı HUD'u, çan kablo göstergesi, dalış bilgisayarı ve side-scan sonar ekranı Complementary'de okunur durumda.</li>
+      <li>Bliss'te yukarıdan bakılan sığ yapılar (galley, whale fall) su yansıması yüzünden görünmüyor. Bu paketin kendi su çizimi, modla ilgisi yok.</li>
+    </ul>
+  </div>
+
+<div class="finding l"><span class="tag">Düşük · yayın</span>
+    <h3>LICENSE dosyası yok</h3>
+    <p>mods.toml <code>GPL-3.0</code> diyor, ama proje kökünde lisans metni yok.</p>
+  </div>
+  <div class="finding l"><span class="tag">Düşük · yayın</span>
+    <h3>mods.toml'da bağlantılar eksik</h3>
+    <p><code>displayURL</code>, <code>issueTrackerURL</code> ve <code>updateJSONURL</code> tanımlı değil. Mod listesinde proje sayfasına bağlantı ve güncelleme bildirimi çıkmıyor.</p>
+  </div>
+  <div class="finding l"><span class="tag">Düşük · yayın</span>
+    <h3>Jar adında Minecraft sürümü yok</h3>
+    <p><code>fts-deepwaters-0.1.0.jar</code>. CurseForge'da ve oyuncu klasöründe <code>fts-deepwaters-1.20.1-0.1.0.jar</code> gibi bir ad daha anlaşılır olur.</p>
+  </div>
+  <div class="finding l"><span class="tag">Düşük · proje</span>
+    <h3>Kökte boş bir mixin klasörü kalmış</h3>
+    <p><code>com/jeladastudios/ftsgeology/mixin</code> proje kökünde boş duruyor; derlemeye etkisi yok.</p>
+  </div>
+  <div class="finding l"><span class="tag">Düşük · yapılar</span>
+    <h3>Mavi delik dünyada tek bir tane</h3>
+    <p>1728 chunk'ta yalnızca 1 blue hole bulundu (galleon 8, sea cave 12, whale fall 8). Oyuncunun rastlaması zor olabilir; bilinçli bir nadirlik değilse sıklığı artırılabilir.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Test sırasında çıkan ama mod hatası olmayan durumlar</h2>
+  <p>İstemci turlarındaki "You Died!" ekranları test düzeneğinden kaynaklandı: bir sahne oyuncunun bütün efektlerini temizlerken Direnç'i de siliyordu, oyuncu sonraki boss sahnesinde 4000 m'de 300 m'lik giysiyle ezildi. Ölü oyuncu dünyaya kaydedildiği için sonraki turlar da ölüm ekranıyla açıldı. Tek oyunculu dünyada oyuncu <code>level.dat</code> içinde saklandığı için düzeneğe "ölüyse yeniden doğ" adımı eklendi ve etkilenen sahneler yeniden çekildi. Yeniden çekimde düzeneğin kendi kodunda bir çökme daha çıktı (varlık listesinde dolaşırken varlık silmek); o da düzeltildi. İkisi de yalnızca <code>debug</code> paketinde, mod kodunda değişiklik yapılmadı. Tekrar eden boss barları da önceki turlarda aynı noktaya çağrılıp kaydedilen bosslardan geliyor. Ezilme hasarının kendisi tasarlandığı gibi çalışıyor; ne kadar hızlı öldürdüğü yukarıda ayrı bir bulgu olarak yazıldı.</p>
+  <p>Shader'lı turlarda görülen <code>BIOME_PALE_GARDEN</code> uyarısı Complementary paketiyle Oculus sürümü arasındaki uyumsuzluktan, Embeddium "taint" uyarıları da Oculus'tan geliyor. İkisi de modla ilgili değil.</p>
+</section>
+
+<section>
+  <h2>Benim test edemediğim noktalar</h2>
+  <p>Bunlar geliştirme ortamında çalıştırılamadı veya gerçek bir oyuncu gerektiriyor. Her biri için adımlar aşağıda.</p>
+
+  <details><summary>Flowing Fluids uyumu</summary>
+    <p>Flowing Fluids geliştirme ortamında açılamadı (Architectury refmap eksik).</p>
+    <ol class="steps">
+      <li>Gerçek instance'ta Flowing Fluids yüklüyken yeni bir Deep Waters dünyası aç.</li>
+      <li>Okyanusa ışınlan: <code>/tp @s 0 70 3000</code>. Kıyıya ve bir deniz mağarasına bak.</li>
+      <li>F3'te TPS'i ve "Can't keep up" mesajlarını 5 dakika izle.</li>
+      <li>Beklenen: deniz yüzeyinde sürekli akan su veya basamaklı su yüzeyi olmaması, TPS 20'ye yakın.</li>
+    </ol>
+  </details>
+
+  <details><summary>Small Ships ile dalış çanı</summary>
+    <ol class="steps">
+      <li>Small Ships'ten bir gemi koy, güverteye dalış çanını yerleştir.</li>
+      <li>Gemiyi sür, sonra çanı indir (kablo 180 m).</li>
+      <li>Beklenen: çan gemiyle birlikte hareket eder, indirildiğinde içinde hava cebi oluşur.</li>
+    </ol>
+  </details>
+
+  <details><summary>Immersive Aircraft tarifleri ve parçaları</summary>
+    <ol class="steps">
+      <li>JEI'de Deep Waters + Immersive Aircraft parçalarını ara.</li>
+      <li>Her tarifin JEI'de göründüğünü ve üretilebildiğini kontrol et.</li>
+    </ol>
+  </details>
+
+  <details><summary>Çok oyunculu senkronizasyon</summary>
+    <ol class="steps">
+      <li>Özel sunucu kur (sunucu jar'ına aynı mod listesi), iki istemciyle bağlan.</li>
+      <li>Biri denizaltıyı sürerken diğeri yolcu olsun; ikisi de sonar ve HUD'u görmeli.</li>
+      <li>Kompresöre biri tüp koysun, diğeri GUI'yi açsın; ilerleme iki tarafta aynı olmalı.</li>
+      <li>Bir bossa birlikte saldırın; can barı ve parçalar iki istemcide aynı olmalı.</li>
+      <li>Dalış bilgisayarı (NDL, deko durakları) her oyuncu için ayrı hesaplanmalı.</li>
+    </ol>
+  </details>
+
+  <details><summary>Gerçek modpack performansı ve Distant Horizons</summary>
+    <ol class="steps">
+      <li>Instance'ta yeni dünya aç, görüş mesafesi 12 ve 24 ile ayrı ayrı 10 dakika okyanusta gez.</li>
+      <li>F3'te bellek kullanımını ve FPS'i not et; Distant Horizons ile LOD üretiminin derin tabanda takılmadığını kontrol et.</li>
+      <li><code>logs/latest.log</code>'da "Can't keep up" ve OutOfMemory ara.</li>
+    </ol>
+  </details>
+
+  <details><summary>Diğer shader paketleri</summary>
+    <p>Test edilenler: Complementary Unbound r5.6.1 ve Bliss v2.1.1. Bliss turunda sonar sahneleri yoktu, bu yüzden side-scan ve fish finder ekranı Bliss'te denenmedi. Oyuncuların sık kullandığı BSL, Sildur's ve SEUS PTGI ile, Bliss'te de sonarla birlikte şu noktalara bak:</p>
+    <ol class="steps">
+      <li>100 m, 1000 m ve 4000 m'de ekran görüntüsü al. Derinlik arttıkça kararıyor mu?</li>
+      <li>Biyolüminesan türlerin (anglerfish, lanternfish, vampire squid) parıltısı görünüyor mu?</li>
+      <li>Denizaltı lambaları ve sonar ekranı okunuyor mu?</li>
+    </ol>
+  </details>
+
+  <details><summary>Doğal doğma yoğunluğu</summary>
+    <ol class="steps">
+      <li>Hayatta kalma modunda 0–200 m, 200–1000 m ve 1000 m+ bantlarında 10'ar dakika yüz.</li>
+      <li>Kaç farklı tür gördüğünü ve sayının sıkıcı ya da kalabalık hissettirip hissettirmediğini not et.</li>
+    </ol>
+  </details>
+
+  <details><summary>Rıhtıma Create / FE enerji girişi</summary>
+    <ol class="steps">
+      <li>Rıhtımı Create dinamosuna veya bir FE kablosuna bağla.</li>
+      <li>Beklenen: rıhtım enerjiyi kabul eder ve yanaşan denizaltıyı şarj eder.</li>
+    </ol>
+  </details>
+</section>
+
+<section>
+  <h2>CurseForge'a hazırlık listesi</h2>
+  <ul class="check">
+    <li class="x">Hadal derinliği düzelt (kritik bulgu)</li>
+    <li class="x">Shader açıkken derinlik karanlığı ve maske çerçevesi için çözüm bul</li>
+    <li class="x">Geology bağımlılık aralığını 0.12'yi kapsayacak şekilde güncelle ve 0.12.0-beta.1 ile test et</li>
+    <li class="x">debug paketini yayın jar'ından çıkar</li>
+    <li class="x">LICENSE dosyası ekle (GPL-3.0)</li>
+    <li class="x">mods.toml'a displayURL, issueTrackerURL, updateJSONURL ekle</li>
+    <li class="x">Jar adına MC sürümünü ekle</li>
+    <li class="q">Performans: chunk üretimi ve bellek kullanımını gerçek instance'ta ölç</li>
+    <li class="q">Flowing Fluids, çok oyunculu ve shader testleri (yukarıdaki adımlar)</li>
+    <li class="x">CurseForge açıklaması, ekran görüntüleri ve logo hazırla (wiki sayfası kaynak olarak kullanılabilir)</li>
+    <li class="v">Yeni dünyada Deep Waters varsayılan olarak seçiliyor</li>
+    <li class="v">Tüm türler ve bosslar dokulu ve çalışıyor</li>
+    <li class="v">Logda mod kaynaklı exception yok</li>
+  </ul>
+</section>
+</main>

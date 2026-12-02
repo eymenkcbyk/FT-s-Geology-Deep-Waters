@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "item": "fts_deepwaters:compressor"
+    },
+    "title": {
+      "translate": "advancements.fts_deepwaters.diving.compressor.title"
+    },
+    "description": {
+      "translate": "advancements.fts_deepwaters.diving.compressor.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "compressor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fts_deepwaters:compressor"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "fts_deepwaters:diving/scuba"
+}

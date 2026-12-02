@@ -1,0 +1,385 @@
+<title>Derin Sular Rehberi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a depth gauge down the left edge is the table of contents; the guide reads top to bottom like a descent. */
+:root {
+  --bg: #eef3f5;
+  --panel: #ffffff;
+  --ink: #0f2430;
+  --dim: #4f6672;
+  --edge: #c9d7de;
+  --sea: #13627e;
+  --sea-soft: #d7e8ee;
+  --warn: #a8560c;
+  --warn-soft: #f6e6d4;
+  --danger: #a52a2a;
+  --danger-soft: #f6dcdc;
+  --ok: #2f7a4a;
+  --gauge-top: #7cc3d8;
+  --gauge-bottom: #071822;
+  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #08151c; --panel: #0e212b; --ink: #dbe8ee; --dim: #8fa8b4; --edge: #1f3a47;
+    --sea: #5fbfdb; --sea-soft: #12313d; --warn: #f0a75a; --warn-soft: #3a2812; --danger: #f08a8a; --danger-soft: #3d1a1a;
+    --ok: #7fd09c; --gauge-top: #3f9fbd; --gauge-bottom: #02080c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #08151c; --panel: #0e212b; --ink: #dbe8ee; --dim: #8fa8b4; --edge: #1f3a47;
+  --sea: #5fbfdb; --sea-soft: #12313d; --warn: #f0a75a; --warn-soft: #3a2812; --danger: #f08a8a; --danger-soft: #3d1a1a;
+  --ok: #7fd09c; --gauge-top: #3f9fbd; --gauge-bottom: #02080c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); }
+.wrap { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; max-width: 1180px; margin: 0 auto;
+  padding-block: 32px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+nav.gauge { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; display: grid; grid-template-columns: 10px 1fr; gap: 0 14px; }
+nav.gauge .bar { grid-row: 1 / span 20; border-radius: 5px; background: linear-gradient(var(--gauge-top), var(--sea) 40%, var(--gauge-bottom)); }
+nav.gauge a { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; color: var(--ink); text-decoration: none; font: 600 15px/1.2 var(--display); letter-spacing: .02em; border-bottom: 1px dashed var(--edge); }
+nav.gauge a span { font: 12px var(--mono); color: var(--dim); }
+nav.gauge a:hover, nav.gauge a:focus-visible { color: var(--sea); outline: none; }
+main { min-width: 0; }
+header.hero { padding-bottom: 20px; border-bottom: 2px solid var(--ink); margin-bottom: 8px; }
+header.hero .eyebrow { font: 600 13px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--sea); }
+h1 { font: 700 clamp(40px, 7vw, 64px)/1 var(--display); margin: 8px 0 12px; letter-spacing: .01em; text-wrap: balance; }
+.lead { font-size: 18px; color: var(--dim); max-width: 64ch; margin: 0; }
+section { padding-top: 36px; scroll-margin-top: 16px; }
+h2 { font: 700 32px/1.1 var(--display); margin: 0 0 4px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; text-wrap: balance; }
+h2 .depth { font: 600 13px var(--mono); color: var(--sea); letter-spacing: .06em; }
+h3 { font: 600 21px/1.2 var(--display); margin: 22px 0 6px; letter-spacing: .02em; }
+p, li { max-width: 70ch; }
+p { margin: 8px 0; }
+ul, ol { padding-left: 22px; margin: 8px 0; }
+li { margin: 3px 0; }
+code, kbd, .num { font-family: var(--mono); font-size: 14px; }
+kbd { display: inline-block; min-width: 22px; text-align: center; padding: 0 6px; border: 1px solid var(--edge); border-bottom-width: 2px; border-radius: 4px; background: var(--panel); }
+.tbl { overflow-x: auto; margin: 12px 0; border: 1px solid var(--edge); border-radius: 6px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--edge); vertical-align: top; }
+th { font: 600 13px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--dim); background: var(--sea-soft); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.note { border-left: 4px solid var(--sea); background: var(--sea-soft); padding: 10px 14px; margin: 14px 0; border-radius: 0 6px 6px 0; max-width: 72ch; }
+.note.warn { border-color: var(--warn); background: var(--warn-soft); }
+.note.danger { border-color: var(--danger); background: var(--danger-soft); }
+.note b { display: block; font: 600 15px var(--display); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 2px; }
+.items { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; margin: 12px 0; }
+.item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; background: var(--panel); border: 1px solid var(--edge); border-radius: 6px; min-width: 0; }
+.item img { width: 40px; height: 40px; image-rendering: pixelated; flex: none; }
+.item b { display: block; font-weight: 600; }
+.item span { color: var(--dim); font-size: 14px; line-height: 1.45; }
+.zones { display: grid; gap: 0; margin: 12px 0; border-radius: 6px; overflow: hidden; border: 1px solid var(--edge); }
+.zone { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; padding: 10px 14px; color: #e6f3f8; }
+.zone .m { font: 600 13px var(--mono); }
+.zone b { font: 600 17px var(--display); letter-spacing: .03em; display: block; }
+.zone span { font-size: 14px; opacity: .9; }
+.z1 { background: #2b86a6; } .z2 { background: #1b5e7a; } .z3 { background: #12384c; } .z4 { background: #0b2533; } .z5 { background: #06141c; }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--edge); color: var(--dim); font-size: 14px; }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: 1fr; gap: 16px; }
+  nav.gauge { position: static; grid-template-columns: 1fr; }
+  nav.gauge .bar { display: none; }
+  nav.gauge { display: flex; flex-wrap: wrap; gap: 6px; }
+  nav.gauge a { border: 1px solid var(--edge); border-radius: 999px; padding: 4px 10px; font-size: 14px; }
+  nav.gauge a span { display: none; }
+  .zone { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="wrap">
+<nav class="gauge" aria-label="İçindekiler">
+  <div class="bar" aria-hidden="true"></div>
+  <a href="#baslarken">Başlarken <span>0 m</span></a>
+  <a href="#olcek">Derinlik ölçeği <span>10 m</span></a>
+  <a href="#ekipman">Dalış ekipmanı <span>20 m</span></a>
+  <a href="#fizyoloji">Basınç ve vücut <span>40 m</span></a>
+  <a href="#sinirlar">Ne kadar inebilirim? <span>56 m</span></a>
+  <a href="#sonar">Sonar ve dedektör <span>150 m</span></a>
+  <a href="#yapilar">Batıklar ve keşif <span>300 m</span></a>
+  <a href="#araclar">Çan, zırh, denizaltı <span>700 m</span></a>
+  <a href="#canlilar">Canlılar <span>1000 m</span></a>
+  <a href="#taban">Deniz tabanı <span>4000 m</span></a>
+  <a href="#canavarlar">Efsanevi canavarlar <span>6000 m</span></a>
+  <a href="#ayarlar">Ayarlar <span>—</span></a>
+  <a href="#sss">Sorunlar ve SSS <span>dip</span></a>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="eyebrow">FT's Geology eklentisi · Forge 1.20.1</div>
+  <h1>FT's Geology: Derin Sular</h1>
+  <p class="lead">Okyanuslar 6 kilometreyi aşan derinliğe iniyor. Bu rehber, sığ kayalıklardan hadal hendeklere kadar her adımda ne gerektiğini anlatır: hangi ekipman, hangi derinlik sınırı, hangi araç ve neyle karşılaşacağın.</p>
+</header>
+
+<section id="baslarken">
+  <h2>Başlarken <span class="depth">0 m</span></h2>
+  <ol>
+    <li><b>Gereken modlar:</b> FT's Geology ve GeckoLib. Immersive Aircraft ve Small Ships isteğe bağlı; kuruluysa parçaları ve gemileri kullanılır.</li>
+    <li><b>Yeni dünya aç.</b> Dünya oluştururken <i>Dünya türü</i> olarak <b>FT's Geology: Derin Sular</b>'ı seç. Var olan dünyalar derinleşmez: okyanusun derinliği dünya ilk üretilirken belirlenir. "Dünya Oluştur" ekranı zaten bu türle açılır. <b>Sunucuda:</b> yeni bir sunucu, <code>server.properties</code> dosyasında <code>level-type</code> satırı yoksa kendiliğinden Derin Sular dünyası kurar. Dosya önceden varsa satırı <code>level-type=fts_deepwaters\:deep_waters</code> yap ya da silip dünyayı yeniden oluştur.</li>
+    <li><b>İlk hedef:</b> maske ve şnorkel, palet, ıslak elbise ve bir scuba seti yap. Tüpü <b>kompresörde</b> doldur: fırın gibi yakıtla ya da kablodan Forge Energy ile çalışır.</li>
+    <li><b>Yol gösterici:</b> ilk girişte envanterine <b>Dalgıç El Kitabı</b> gelir. Başarımlar ekranındaki <b>Derin Sular</b> sekmesi her adımı ve bir sonrakini gösterir: ilk dalıştan hendeğin dibine kadar.</li>
+    <li><b>Dalış bilgisayarı</b>nı envanterinde taşı. Derinliği, kalan havayı, durak ihtiyacını ve tehlikeleri ekranın sağında o gösterir.</li>
+  </ol>
+  <div class="note"><b>Kısaca</b>Tüple, normal havayla yaklaşık <b>28 blok</b> derine rahat dalarsın: bütün kıta sahanlığı açık. Daha derin için sert dalış zırhı ya da denizaltı gerekir. Ayrıntılar <a href="#sinirlar">Ne kadar inebilirim?</a> bölümünde.</div>
+</section>
+
+<section id="olcek">
+  <h2>Derinlik ölçeği <span class="depth">10 m</span></h2>
+  <p>FT's Geology'de bir blok 10 m'dir. Derin Sular aynı ölçeği okyanusa taşır ve derin denizi sıkıştırarak dünyanın tabanını Y −512'ye indirir.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Bölge</th><th>Y aralığı</th><th class="num">Metre</th><th class="num">Blok başına</th></tr></thead>
+    <tbody>
+      <tr><td>Deniz yüzeyi</td><td class="num">Y 63</td><td class="num">0 m</td><td class="num">—</td></tr>
+      <tr><td>Kıta sahanlığı ve üst yamaç</td><td class="num">Y 63 → 33</td><td class="num">0 → 300 m</td><td class="num">10 m</td></tr>
+      <tr><td>Yamaç, yükselim, abisal düzlük</td><td class="num">Y 33 → −287</td><td class="num">300 → 4300 m</td><td class="num">12,5 m</td></tr>
+      <tr><td>Abis ve hadal hendekler</td><td class="num">Y −287 → −506</td><td class="num">4300 m → 6000+ m</td><td class="num">10 m, en dipte daha sık</td></tr>
+    </tbody>
+  </table></div>
+  <div class="zones" aria-label="Işık bölgeleri">
+    <div class="zone z1"><div class="m">0–200 m</div><div><b>Güneşli bölge</b><span>Mercanlar, sürüler, kaplumbağalar. Gün ışığı tabana ulaşır.</span></div></div>
+    <div class="zone z2"><div class="m">200–1000 m</div><div><b>Alacakaranlık bölgesi</b><span>Işık derinlikle söner. 450 m'de taban loş seçilir, 1 km'de karanlık başlar. Fener balıkları, kalamarlar.</span></div></div>
+    <div class="zone z3"><div class="m">1000–4000 m</div><div><b>Gece bölgesi</b><span>Yalnızca biyolüminesans ve senin ışığın. Kambur fener balığı, vampir kalamar.</span></div></div>
+    <div class="zone z4"><div class="m">4000–6000 m</div><div><b>Abisal düzlük</b><span>Kırmızı kil, yumrular, balina leşleri, deniz domuzları, dev izopodlar.</span></div></div>
+    <div class="zone z5"><div class="m">6000 m+</div><div><b>Hadal hendekler</b><span>Salyangoz balığı, hendek sürüngeni ve en derindeki canavar.</span></div></div>
+  </div>
+</section>
+
+<section id="ekipman">
+  <h2>Dalış ekipmanı <span class="depth">20 m</span></h2>
+  <div class="items">
+    <div class="item">{{mask_and_snorkel}}<div><b>Maske ve Şnorkel</b><span>Su altında net görüş, daha uzak görüş mesafesi. Yüzeyde şnorkelle nefes.</span></div></div>
+    <div class="item">{{fins}}<div><b>Palet</b><span>Su altında yüzme hızını artırır.</span></div></div>
+    <div class="item">{{wetsuit}}<div><b>Islak Elbise</b><span>Soğuk suda ısı kaybını yavaşlatır, denizanası iğnelerini yarıya indirir.</span></div></div>
+    <div class="item">{{scuba_set}}<div><b>Scuba Seti (12 L)</b><span>Sırta takılır. 200 bar hava. Derinde hava daha hızlı biter: 30 m'de yüzeyin dört katı.</span></div></div>
+    <div class="item">{{twin_scuba_set}}<div><b>Çift Tüplü Set (2×12 L)</b><span>İki katı gaz: uzun dalışlar ve dekompresyon durakları için.</span></div></div>
+    <div class="item">{{depth_gauge}}<div><b>Derinlik Ölçer</b><span>Yalnızca derinlik ve en derin nokta.</span></div></div>
+    <div class="item">{{dive_computer}}<div><b>Dalış Bilgisayarı</b><span>Tam dalış ekranı: derinlik, süre, hava, duraksız süre, durak, pO₂, CNS, çıkış hızı, uyarılar.</span></div></div>
+  </div>
+  <h3>Kompresör</h3>
+  <p><b>Solunum Gazı Kompresörü</b>ne sağ tıkla: fırın gibi bir ekran açılır. Ortadaki yuvaya tüpü (scuba seti ya da zırh), alttakine yakıt (kömür, odun, lav kovası...) koy. Motor yakıtı yakar, ok ve sağdaki basınç göstergesi dolar; boş bir 12 L tüp yaklaşık <b>8 saniyede</b> 200 bar olur. Kablodan Forge Energy veriyorsan yakıta gerek yok. Kompresörün üstü ya da yanı açık hava olmalı; huni ve borularla da beslenebilir.</p>
+  <p><b>Karışım:</b> soldaki düğme gazı seçer: <b>Hava</b>, <b>EAN32</b> (nitroks) ya da <b>Tx 18/45</b> (trimiks). Karışım için sol üst yuvaya kartuş koy: oksijen kartuşu (cam şişe + bakır + kızıltaş + yosun) nitroks, helyum kartuşu (cam şişe + altın + ametist + ışıktaşı tozu) trimiks yapar. Bir kartuş 100 bar'lık karışım verir. Tüpte başka bir gaz varsa önce <b>Boşalt</b> düğmesine bas. Balıkçılar oksijen, gezgin tüccarlar helyum kartuşu da satar.</p>
+  <h3>Dalış bilgisayarı ekranı</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Satır</th><th>Anlamı</th></tr></thead>
+    <tbody>
+      <tr><td><b>Derinlik / en çok</b></td><td>Şu anki ve bu dalıştaki en derin nokta, metre.</td></tr>
+      <tr><td><b>Air</b></td><td>Tüpte kalan basınç, bar. Sıfıra inmeden yüzeye çık.</td></tr>
+      <tr><td><b>Duraksız</b></td><td>Durak gerekmeden bu derinlikte kalabileceğin süre.</td></tr>
+      <tr><td><b>DURAK</b></td><td>Durak gerekiyor: gösterilen derinlikte, gösterilen süre kadar bekle. <b>Yüzeye</b> toplam çıkış süresidir.</td></tr>
+      <tr><td><b>pO₂ / CNS</b></td><td>Soluduğun oksijenin kısmi basıncı ve oksijen saati. pO₂ 1,4'ü geçerse kırmızı yanar.</td></tr>
+      <tr><td><b>Çıkış · YAVAŞ</b></td><td>Çıkış hızı dakikada 18 m'yi geçince uyarır. Hızlı çıkış vurgun yapar.</td></tr>
+      <tr><td><b>NARKOZ · VURGUN · ÜŞÜME</b></td><td>Aktif tehlikeler. Aşağıda ayrıntılı.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="fizyoloji">
+  <h2>Basınç ve vücut <span class="depth">40 m</span></h2>
+  <p>Mod, gerçek dalış tıbbını kullanır: dokulara gaz yüklenmesi için Bühlmann ZH-L16C modeli (gradyan faktörü 30/85), oksijen için NOAA sınırları. Her 10 m su, basıncı 1 bar artırır.</p>
+  <div class="note"><b>Vücut derinliği</b>Haritada bir blok 10 m olsa da vücudun hissettiği basınç varsayılan olarak <b>blok başına 2 m</b>dir. Dalış bilgisayarındaki derinlik bu vücut derinliğidir; aşağıdaki bütün sınırlar (30 m narkoz, 56 m oksijen) ona göredir. Denizaltı gövdeleri, sert dalış zırhı ve çan halatı ise haritanın gerçek metresini kullanır. Ayarlardan <code>bodyDepthScale</code> ile değiştirilebilir; 1.0 tam gerçekçidir.</div>
+  <h3>Vurgun (dekompresyon hastalığı)</h3>
+  <p>Derinde soluduğun azot dokularında birikir. Çok hızlı çıkarsan ya da durakları atlarsan kabarcık olur: yavaşlık, kazma yorgunluğu, baş dönmesi, kör anlar ve hasar. <b>Yapman gereken:</b> dakikada 9–18 m hızla çık, bilgisayar DURAK diyorsa o derinlikte bekle. Belirtiler başladıysa biraz geri inmek kabarcıkları küçültür.</p>
+  <h3>Azot narkozu</h3>
+  <p>30 m'den sonra kafa bulanır, ekran hafifçe salınır. 50 m'den sonra yavaşlık, 70 m'den sonra bulantı, 100 m'den sonra anlık kararmalar. Helyumlu karışım (trimiks) narkozu azaltır.</p>
+  <h3>Oksijen zehirlenmesi</h3>
+  <p>Oksijen basınçla zehirli olur. pO₂ 1,4 bar'ı geçince dalış bilgisayarı ve eylem çubuğu uyarır; 1,6 bar'ı geçince <b>kasılma</b> riski başlar. Kriz anında <b>regülatör ağzından çıkar</b>, görüş kararır, hareket edemezsin ve hasar alırsın. pO₂ yükseldikçe kriz neredeyse kesinleşir.</p>
+  <div class="note danger"><b>Regülatör neden ağzımdan çıkıyor?</b>Havada %21 oksijen vardır ve 56 m vücut derinliğinde (yaklaşık 28 blok) pO₂ 1,4 bar'a ulaşır. Çok daha derinde kasılma kaçınılmaz olur. Bu derinlikte tüple dalınmaz, sert dalış zırhı ya da denizaltı kullan.</div>
+  <h3>Diğerleri</h3>
+  <ul>
+    <li><b>Soğuk:</b> derin su donma noktasına yakındır. Islak elbise olmadan vücut ısısı hızla düşer. Ekranda ÜŞÜME görünür.</li>
+    <li><b>Hipoksi:</b> soluduğun gazda pO₂ 0,16 bar'ın altına inerse (tüp boşken ya da çok az oksijenli bir karışımda) görüş kararır ve bayılırsın.</li>
+    <li><b>İrtifa:</b> dalıştan hemen sonra dağa çıkmak vurgun riskini artırır; hava basıncı düşer.</li>
+  </ul>
+</section>
+
+<section id="sinirlar">
+  <h2>Ne kadar inebilirim? <span class="depth">56 m</span></h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Ne ile</th><th class="num">Güvenli sınır</th><th>Not</th></tr></thead>
+    <tbody>
+      <tr><td>Nefesini tutarak</td><td class="num">nefesin yettiğince</td><td>Vanilla nefes süresi. Basınç kuralları neredeyse işlemez.</td></tr>
+      <tr><td>Scuba, hava</td><td class="num">~28 blok (56 m)</td><td>15 bloktan sonra narkoz; 28 bloktan sonra oksijen zehirli.</td></tr>
+      <tr><td>Scuba, EAN32 (nitroks)</td><td class="num">~17 blok (33 m)</td><td>Daha az azot, daha uzun duraksız süre. Daha sığ sınır.</td></tr>
+      <tr><td>Scuba, trimiks 18/45</td><td class="num">~35 blok (70 m)</td><td>Az narkoz.</td></tr>
+      <tr><td>Dalış çanı</td><td class="num">18 blok halat</td><td>İçinde ortam basıncında hava solursun: tüple aynı kurallar.</td></tr>
+      <tr><td>Atmosferik dalış zırhı</td><td class="num">300 m (~30 blok)</td><td>İçeride 1 atmosfer, basınç kuralları yok. İki derin basınç plakasıyla 700 m (~62 blok).</td></tr>
+      <tr><td>Keşif denizaltısı</td><td class="num">300 → 1000 m</td><td>Basınç plakalarıyla.</td></tr>
+      <tr><td>İşçi denizaltı</td><td class="num">1000 → 3000 m</td><td>Basınç plakalarıyla.</td></tr>
+      <tr><td>Batiskaf</td><td class="num">3000 → 7000 m</td><td>Hendeklerin dibi için.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>Karışımlar</b>Nitroks ve trimiksi kompresör karıştırır; kartuşlar ve tarifleri <a href="#ekipman">Dalış ekipmanı</a> bölümünde.</div>
+</section>
+
+<section id="sonar">
+  <h2>Sonar ve dedektör <span class="depth">150 m</span></h2>
+  <div class="items">
+    <div class="item">{{fish_finder}}<div><b>Balık Bulucu</b><span>Elde tut: altındaki su sütununda balıkları ve tabanı gösterir. Teknede de çalışır.</span></div></div>
+    <div class="item">{{side_scan_sonar}}<div><b>Yan Taramalı Sonar</b><span>Kullan: öndeki 96×64 bloğun taban görüntüsü gelir. Batıklar, kemikler ve metal parlak görünür. 3 sn bekleme. Ping sürüleri ürkütür, meraklı canlıları çeker.</span></div></div>
+    <div class="item">{{metal_detector}}<div><b>Metal Dedektörü</b><span>8 blok içinde sandık, metal ve gömülü buluntu. Yaklaştıkça bip sıklaşır.</span></div></div>
+  </div>
+</section>
+
+<section id="yapilar">
+  <h2>Batıklar ve keşif <span class="depth">300 m</span></h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Yapı</th><th>Nerede</th><th>İçinde</th></tr></thead>
+    <tbody>
+      <tr><td>Antik kadırga</td><td>Kıta sahanlığı</td><td>Amfora yükü, çevresinde fırçalanabilir antik buluntular, antik sikkeler.</td></tr>
+      <tr><td>Kalyon</td><td>Kıta yamacı</td><td>Kaptan köşkü ve ambar sandıkları, toplar, devrik direk.</td></tr>
+      <tr><td>Buharlı gemi</td><td>2500 m'ye kadar</td><td>Paslı levhalar, lumbuzlar, köprü, kazan.</td></tr>
+      <tr><td>Balina leşi</td><td>Abisal düzlük</td><td>İskelet, kararmış çamur, leşçil canlılar.</td></tr>
+      <tr><td>Batık hazine</td><td>Değişik</td><td>Altın, zümrüt, eski sikkeler, haritalar.</td></tr>
+      <tr><td>Mavi delik</td><td>Sığ sular</td><td>Sarkıtlı dikey mağara, dibi oksijensiz çamur.</td></tr>
+      <tr><td>Su altı mağarası</td><td>Kıyı yamaçları</td><td>Hava cepli oda, bazen kayıp bir dalgıcın ekipmanı. Sirenlerin yaşadığı yer.</td></tr>
+      <tr><td>Deniz feneri</td><td>Kıyıdan uzak sığlıklar</td><td>Açık denizde küçük bir kayalığın üstünde beyaz-kırmızı kule; tepesindeki lamba geceleri uzaktan görünür. Bekçinin sandığında harita, pusula, saat, halat, demir ve balık; lamba odasında bazen bir sandık daha.</td></tr>
+      <tr><td>Muhafızlı mağara</td><td>Yamaç diplerinde, 180–610 m</td><td>Ağzı renkli ve ışıklı taşlarla çevrili bir mağara: siren için prizmarin, kraken için ametist, megalodon için kemik, deniz yılanı için yeşil bakır. Ağzın üstündeki <b>kilit taşı</b> yaklaşan ilk dalgıçta bekçiyi uyandırır. Tünelin sonundaki hava cebinde zümrüt, altın, elmas ve hazine dolu üç sandık var. Bekçiyle dalgıçken zıpkın tüfeğiyle, denizaltıdayken torpidoyla (<kbd>T</kbd>) dövüşülür.</td></tr>
+      <tr><td colspan="3">Fener ve mağaranın en yakınını bulmak için <code>/locate structure fts_deepwaters:lighthouse</code> ve <code>/locate structure fts_deepwaters:guarded_cave</code>.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Batıklar dönemlerine göre çürür, yana yatar ve kısmen gömülür. Yan taramalı sonar onları uzaktan bulmanın en iyi yolu. Batıklardan çıkan <b>eski ve antik sikkeleri</b> balıkçılar, kartograflar ve gezgin tüccarlar zümrütle satın alır.</p>
+</section>
+
+<section id="araclar">
+  <h2>Çan, zırh, denizaltı <span class="depth">700 m</span></h2>
+  <div class="items">
+    <div class="item">{{diving_bell}}<div><b>Dalış Çanı</b><span>Small Ships gemisinden ya da rıhtımdan sarkıt. Gemi giderken çan da gider. Halat 180 m. İçinde hava solursun; basınç kuralları geçerli.</span></div></div>
+    <div class="item">{{hard_suit}}<div><b>Atmosferik Dalış Zırhı</b><span>Gövde yuvası. İçeride yüzey basıncı, kendi geri soluyucusu var (kompresörde dolar). Ağır: yavaş yürür, batar; zıpla tuşu itici. Demir basınç plakalarıyla yapılır, 300 m. İki derin basınç plakasıyla birleştirince 700 m.</span></div></div>
+    <div class="item">{{explorer_submarine}}<div><b>Keşif Denizaltısı</b><span>2 kişi, çevik. Projektör ve sonar yuvası. 300 m, plakalarla 1000 m.</span></div></div>
+    <div class="item">{{work_submarine}}<div><b>İşçi Denizaltı</b><span>4 kişi, 18 yuvalı ambar, öndeki bloğu alan robot kol. 1000 m, plakalarla 3000 m.</span></div></div>
+    <div class="item">{{bathyscaphe}}<div><b>Batiskaf</b><span>Şamandıra altında çelik küre, 3 kişi. Yanlara yavaş, dibe iner. 3000 m, plakalarla 7000 m.</span></div></div>
+    <div class="item">{{dock_side}}<div><b>Denizaltı Rıhtımı</b><span>Kömür, odun gibi yakıtı elle ya da huniyle ver (ya da kablodan FE): 3 blok içindeki denizaltıyı şarj eder ve onarır. Bir kömür, keşif denizaltısının bataryasının çoğunu doldurur. Boş elle sağ tık durumu gösterir.</span></div></div>
+  </div>
+  <h3>Denizaltı tuşları</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Tuş</th><th>İş</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>Sür ve dön, tekne gibi.</td></tr>
+      <tr><td><kbd>Boşluk</kbd> / <kbd>C</kbd></td><td>Yüksel / alçal (balast). Çanda halatı sarar ve salar.</td></tr>
+      <tr><td><kbd>L</kbd></td><td>Projektörler açık/kapalı.</td></tr>
+      <tr><td><kbd>R</kbd> (basılı tut)</td><td>Robot kol (yalnız işçi denizaltı): öndeki bloğu sertliğine göre kazar, ambara koyar. Parça ekranındaki <b>matkap</b> yuvasına demir uç (2,5×) ya da elmas uç (5×) takılır.</td></tr>
+      <tr><td><kbd>Shift</kbd> iki kez</td><td>Denizaltıdan in. İlk basış uyarır; bırakıp iki saniye içinde tekrar bas.</td></tr>
+      <tr><td><kbd>V</kbd></td><td>Sonar ping (yan taramalı sonar takılıysa).</td></tr>
+      <tr><td><kbd>T</kbd></td><td>Torpido at. Pilotun çantasında ya da ambarda torpido olmalı.</td></tr>
+      <tr><td><kbd>Shift</kbd> + sağ tık</td><td>Parça ekranı: gövde plakaları, itici, aküler, sonar, projektör, CO₂ temizleyici.</td></tr>
+      <tr><td><kbd>F5</kbd></td><td>Kamera. Birinci şahısta kabinin içindesin: arka yarısı çelik, ön yarısı (ön, üst, yanlar, alt) camdır. Ortadaki lövye bastığın yön tuşlarıyla eğilir. 3. şahısta fare tekerleği kamerayı yaklaştırır ve uzaklaştırır.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Gövde, akü ve hava</h3>
+  <ul>
+    <li><b>Derinlik sınırı:</b> sınırın altında gövde yavaş yavaş zorlanır, %40 altında su sızar, %0'da gövde çöker ve içindekiler ölür. Ekrandaki ilk sayı derinlik, ikincisi sınırdır.</li>
+    <li><b>Parçalar:</b> Basınç plakası +600 m, derin basınç plakası +2200 m, Leviathan pulu +3000 m. Immersive Aircraft kuruluysa onun motorları, pervaneleri, gövde takviyesi ve kazanı da takılır.</li>
+    <li><b>Akü:</b> denizaltı yarı dolu gelir. Tam şarj, tam hızda yaklaşık 15 dakika sürüş demektir; beklerken çok az harcar. Ping, robot kol ve torpido ayrıca akü ister. Rıhtımda şarj et.</li>
+    <li><b>Dalış bilgisayarında iki derinlik:</b> üstteki "Derinlik" vücudun hissettiği (blok başına 2 m), altındaki "Harita" ise denizaltı ve zırh sınırlarının ölçüldüğü gerçek derinliktir.</li>
+    <li><b>CO₂:</b> kabinde birikir. Temizleyici yavaşlatır, yüzeye çıkmak boşaltır.</li>
+  </ul>
+</section>
+
+<section id="canlilar">
+  <h2>Canlılar <span class="depth">1000 m</span></h2>
+  <p>Denizde 99 tür yaşar (ve yedi efsanevi canavar); her biri kendi derinlik bandında. Kıyıda papağan balıkları, taç dikeni denizyıldızları ve temizlikçi karidesler; açık suda orkinoslar, kılıç ve yelken balıkları, mantalar, balina köpekbalıkları ve mavi balinalar; alacakaranlıkta fener balıkları, namlu gözlüler, goblin köpekbalıkları ve kurdele balıkları; gecede engerek balıkları, pelikan yılan balıkları, devasa kalamarlar ve Grönland köpekbalıkları; abiste üç ayaklı balıklar, kırılgan yıldızlar ve dev amfipodlar; sıcak bacalarda yeti yengeçleri, pullu ayaklı salyangozlar ve Pompeii solucanları; hendeklerde salyangoz balıkları ve hadal amfipodlar. Aralarında Derin Sular'a özgü kurgusal türler de var: ışığa gelen Işık Yutan, demir pullu yılan balığı, kristal kabuklu yengeç, batıklarda yaşayan Batık Keşişi ve fırtına yılan balığı.</p>
+  <p>Sürüler birlikte yüzer, avcılar avlanır, pusu avcıları kıpırdamadan bekler, leşçiller ölüleri bulur.</p>
+  <ul>
+    <li><b>Köpekbalıkları</b> canı %70'in altına düşmüş dalgıçları kokudan bulur. Yaralıyken suda oyalanma.</li>
+    <li><b>Denizanaları ve Portekiz savaş gemisi</b> dokununca sokar. Islak elbise iğneyi yarıya indirir. Kutu denizanası en tehlikelisidir.</li>
+    <li><b>Torpil balığı ve fırtına yılan balığı</b> yanındakini elektrikle çarpar ve yavaşlatır; sert zırh ya da denizaltı korur.</li>
+    <li><b>Ganimet:</b> demir pullu yılan balığı ve pullu ayaklı salyangoz demir parçası, kristal yengeç ametist, Kemik Dokumacı kemik bırakır.</li>
+    <li><b>Ahtapotlar</b> yerdeki eşyaları alır, ölünce düşürür. Mürekkep balıkları ve kalamarlar mürekkeple görüşü kapatır.</li>
+    <li><b>Fener balıkları</b> ışığıyla küçük balıkları çeker. Bazı derin canlılar dalgıcın ışığına meraklanır.</li>
+    <li><b>Balinalar</b> şarkı söyler ve nefes almak için yüzeye çıkar.</li>
+    <li><b>Yiyecek:</b> balık fileto, balık biftek ve kalamar; ocakta, tütsülükte ya da kamp ateşinde pişer.</li>
+  </ul>
+</section>
+
+<section id="taban">
+  <h2>Deniz tabanı <span class="depth">4000 m</span></h2>
+  <p>Taban, gerçek okyanus tabanı gibi katmanlıdır. Üstte birkaç bloklük gevşek çökel, altında taşlaşmış tortul kayaç, onun altında okyanus kabuğu:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Derinlik</th><th>Örtü çökeli</th><th>Altındaki kayaç</th></tr></thead>
+    <tbody>
+      <tr><td class="num">0–150 m</td><td>Kum, çakıl, kil</td><td>Geology'nin kara katmanları</td></tr>
+      <tr><td class="num">150–2600 m</td><td>Karasal çamur, kum dilleri (türbiditler), çakıl</td><td>Şeyl ve kumtaşı ardalanması</td></tr>
+      <tr><td class="num">2600–4450 m</td><td>Kalkerli balçık, silisli balçık bantları</td><td>Tebeşir (kalsit) ve çört bantları</td></tr>
+      <tr><td class="num">4450 m+</td><td>Abisal kırmızı kil, yumrulu kil</td><td>Şeyl (kiltaşı) ve çört</td></tr>
+      <tr><td class="num">5600 m+</td><td>Hadal çamur</td><td>İnce tortul katman</td></tr>
+      <tr><td>Hepsinin altında</td><td>—</td><td>Yastık bazalt → dayk bazaltı → gabro, derinde peridotit ve serpantinit</td></tr>
+    </tbody>
+  </table></div>
+  <p>Dik yamaçlarda, fay basamaklarında ve akıntının süpürdüğü yerlerde çökel tutunmaz; altındaki kayaç görünür. Abisal tepeler, denizaltı kanyonları, deniz dağları ve düz tepeli guyotlar tabanı şekillendirir.</p>
+</section>
+
+<section id="canavarlar">
+  <h2>Efsanevi canavarlar <span class="depth">6000 m</span></h2>
+  <p>Yedi patron nadiren, kendi yerinde ve koşulunda gelir. 64 blok içindekilere can çubuğu gösterir, canının üçte biri ve üçte ikisinde yeni evreye geçer. İki dakika kimse yaklaşmazsa çekip gider. Gelirken eylem çubuğunda bir işaret belirir.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Canavar</th><th>Nerede, ne zaman</th><th>Nasıl dövüşür</th><th>Ganimet</th></tr></thead>
+    <tbody>
+      <tr><td><b>Kraken</b></td><td>Yüzeyde tekne/gemideyken, tabanı 800 m'den derin açık okyanus</td><td>Gövdeyi parçalar, kollarla savurur, yüzeni gagasına çeker. Yaralanınca mürekkep bırakıp dalar.</td><td>Kraken Gagası</td></tr>
+      <tr><td><b>Megalodon</b></td><td>200–400 m açık su; yaralı dalgıçları kokudan bulur</td><td>Daire çizer, dümdüz hücum eder; denizaltıya bindirir.</td><td>Megalodon Dişi</td></tr>
+      <tr><td><b>Hendek Leviathanı</b></td><td>4500 m+, yalnızca denizaltıdayken; ping ve projektör çağırır</td><td>Denizaltıya sarılıp sıkar, kükremesi karartır. Pulları sıradan silahı %60 keser; zıpkın ve torpido tam işler.</td><td>Leviathan Pulu</td></tr>
+      <tr><td><b>Karybdis</b></td><td>Tabanı 15–80 m sığ sular, yüzeyde</td><td>Girdap: çeker, öğütür, püskürtür. Yalnızca püskürttükten sonra ağzı açıkken tam hasar alır.</td><td>Karybdis İncisi</td></tr>
+      <tr><td><b>Deniz Ejderi</b></td><td>Gök gürültülü fırtınada açık deniz yüzeyi</td><td>Su jeti (güverteden düşürür), dalıp altından fırlar. Yıldırım onu güçlendirir.</td><td>Fırtına Pulu</td></tr>
+      <tr><td><b>Derin Sireni</b></td><td>Deniz mağaraları, 150 m'den sığ</td><td>Şarkıyla çeker, baş döndürür. Kulak tıkacı ya da denizaltı korur.</td><td>Siren Kabuğu</td></tr>
+      <tr><td><b>Hendek Sürüngeni</b></td><td>5000 m+, tabana yakın</td><td>Işık ya da kıpırtıyla uyanır, çeneleriyle tutar ve yavaşlatır.</td><td>Sürüngen Çenesi</td></tr>
+    </tbody>
+  </table></div>
+  <div class="items">
+    <div class="item">{{harpoon_gun}}<div><b>Zıpkın Tüfeği</b><span>Su altında en sert vurur. Zıpkını çantadan ya da sol elden alır, saniyede bir atış.</span></div></div>
+    <div class="item">{{harpoon}}<div><b>Zıpkın</b><span>Geri toplanabilir. Leviathan'ın pulunu deler. Megalodon dişiyle 16 tane yapılır.</span></div></div>
+    <div class="item">{{torpedo}}<div><b>Torpido</b><span>Denizaltıdan <kbd>T</kbd> ile. 6 sn düz gider, çarpınca patlar.</span></div></div>
+    <div class="item">{{earplugs}}<div><b>Balmumu Kulak Tıkacı</b><span>Kullan: 10 dk boyunca siren şarkısı işlemez. Bal peteği + ip.</span></div></div>
+  </div>
+  <p>Ganimetler tariflere girer. Kraken gagası TNT ve demirle sekiz torpido yapar, Karybdis incisi deniz kalbine ayrılır, fırtına pulu bir üç dişliye Kanalize Etme ve Sadakat III verir, siren kabuğu bol kulak tıkacı verir, sürüngen çenesi derin plaka yapar, Leviathan pulu denizaltıya +3000 m gövde plakası olur. Canavar başarımları, can çubuğunun altında savaşan herkese verilir.</p>
+</section>
+
+<section id="ayarlar">
+  <h2>Ayarlar <span class="depth">—</span></h2>
+  <p>Sunucu ayarları dünya klasöründe, <code>serverconfig/fts_deepwaters-server.toml</code> dosyasındadır.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Ayar</th><th class="num">Varsayılan</th><th>Etkisi</th></tr></thead>
+    <tbody>
+      <tr><td><code>divingMechanics</code></td><td class="num">açık</td><td>Dalış modelinin tamamı. Kapalıyken su vanilla gibi: basınç, gaz, soğuk, vurgun ve zırh ezilmesi yok. Tüp, denizaltı ve çan yine hava verir.</td></tr>
+      <tr><td><code>gearRequirement</code></td><td class="num">1.0</td><td>Kıyafet gereksinimi: soğuğun ısını ne kadar hızlı aldığı ve sert zırhın sınırının altında ne kadar ezildiği. 0.5 yarısı, 0 hiç (kıyafetsiz de üşümezsin).</td></tr>
+      <tr><td><code>decompressionStops</code></td><td class="num">1.0</td><td>Dekompresyon duraklarının uzunluğu. 2 iki kat uzun, 0.5 yarısı. 0 durakları ve vurgunu tamamen kapatır.</td></tr>
+      <tr><td><code>bodyDepthScale</code></td><td class="num">0.2</td><td>Vücudun hissettiği derinlik, harita derinliğine oranla. 0.2: blok başına 2 m. 1.0: blok başına 10 m, tam gerçekçi.</td></tr>
+      <tr><td><code>tissueTimeScale</code></td><td class="num">3.0</td><td>Dokuların gaz alıp verme hızı. 3 ile duraklar gerçeğin üçte biri kadar sürer; 1 gerçek zamandır.</td></tr>
+      <tr><td><code>gradientFactorLow / High</code></td><td class="num">30 / 85</td><td>Dekompresyon ne kadar temkinli. Yüksek değer daha kısa durak, daha çok risk.</td></tr>
+      <tr><td><code>surfaceAirConsumption</code></td><td class="num">20 L/dk</td><td>Yüzeyde dinlenirken hava tüketimi.</td></tr>
+      <tr><td><code>nitrogenNarcosis</code>, <code>oxygenToxicity</code>, <code>decompressionSickness</code>, <code>cold</code></td><td class="num">açık</td><td>Her tehlikeyi tek tek kapatabilirsin.</td></tr>
+      <tr><td><code>depthDarkness</code> <small>(config/fts_deepwaters-client.toml)</small></td><td class="num">açık</td><td>Suyun derinlikle kararması: su rengi ve shader açıkken derinde ekrana inen karanlık. Kapalıyken su her derinlikte vanilla rengindedir.</td></tr>
+      <tr><td><code>depthDarknessStrength</code> <small>(istemci)</small></td><td class="num">1.0</td><td>Kararmanın şiddeti. 0.5 yarısı kadar karanlık, 0 hiç, 1.5'e kadar daha karanlık.</td></tr>
+      <tr><td><code>deepWorldByDefault</code> <small>(config/fts_deepwaters-common.toml)</small></td><td class="num">açık</td><td>Yeni dünyalar ve yeni sunucular varsayılan olarak Derin Sular türüyle oluşur.</td></tr>
+      <tr><td><code>flowingFluidsInfiniteOcean</code></td><td class="num">açık</td><td>Flowing Fluids yüklüyse derin dünyanın okyanusları sonsuz sayılır, yüzey boşalıp sürekli akmaz.</td></tr>
+      <tr><td><code>naturalBosses</code></td><td class="num">açık</td><td>Canavarlar kendiliğinden gelsin mi. /summon her zaman çalışır.</td></tr>
+      <tr><td><code>bossChance</code></td><td class="num">1.0</td><td>Canavarların gelme olasılığını çarpar.</td></tr>
+      <tr><td><code>bossCooldownMinutes</code></td><td class="num">45</td><td>Bir canavardan sonra o oyuncuya yenisi gelene kadar geçen süre.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="sss">
+  <h2>Sorunlar ve SSS <span class="depth">dip</span></h2>
+  <h3>Okyanus derin değil</h3>
+  <p>Dünya, "FT's Geology: Derin Sular" türüyle açılmamış. Derinlik yalnızca yeni dünyada oluşur.</p>
+  <h3>Regülatör ağzımdan çıkıyor</h3>
+  <p>Oksijen zehirlenmesi. Havayla yaklaşık 28 bloktan (56 m vücut derinliği) derine inme; uyarı çıkınca yüksel. Derin keşif için zırh ya da denizaltı kullan.</p>
+  <h3>Her yer çok karanlık</h3>
+  <p>Gün ışığı yaklaşık 1 km'de tamamen söner, gece daha erken. Denizaltı projektörü (<kbd>L</kbd>) ya da elde ışık kaynağı kullan. Gece görüşü iksiri de işe yarar.</p>
+  <h3>Okyanusta yüzlerce blok yükseklikte dik duvarlar var</h3>
+  <p>Eski sürümde Geology'nin volkanik adaları derin tabana oturmuyordu. Bu düzeltildi; ancak düzeltme yalnızca <b>yeni üretilen</b> bölgelerde geçerli. Önceden üretilmiş yerlerdeki duvarlar kalır.</p>
+  <h3>Shader paketleri</h3>
+  <p>Oculus ile çalışır. Shader açıkken su rengini paket çizer; mod derinlik karanlığını ekranın üstüne ayrıca koyar, fener ve lamba çevresinde ışık açar. Çok karanlık ya da açık bulursan istemci ayarındaki <code>depthDarknessStrength</code> ile ayarla.</p>
+  <h3>Canavarı nasıl çağırırım?</h3>
+  <p><code>/summon fts_deepwaters:kraken</code> gibi. Diğerleri: <code>megalodon</code>, <code>leviathan</code>, <code>charybdis</code>, <code>sea_serpent</code>, <code>siren</code>, <code>trench_crawler</code>.</p>
+</section>
+
+<footer>FT's Geology: Derin Sular · modId <code>fts_deepwaters</code> · GPL-3.0 · Bu sayfa modun 0.1.0 sürümünü anlatır.</footer>
+</main>
+</div>

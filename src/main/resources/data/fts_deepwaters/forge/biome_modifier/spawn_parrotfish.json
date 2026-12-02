@@ -1,0 +1,14 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "minecraft:warm_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:deep_lukewarm_ocean"
+  ],
+  "spawners": {
+    "type": "fts_deepwaters:parrotfish",
+    "weight": 14,
+    "minCount": 2,
+    "maxCount": 5
+  }
+}

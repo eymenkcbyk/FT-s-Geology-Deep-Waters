@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "fts_deepwaters:block/dock_side",
+    "end": "fts_deepwaters:block/dock_top"
+  }
+}

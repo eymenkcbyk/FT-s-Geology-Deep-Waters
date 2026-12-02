@@ -1,0 +1,78 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "immersive_aircraft"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          " C ",
+          "RER",
+          " P "
+        ],
+        "key": {
+          "C": {
+            "item": "minecraft:copper_ingot"
+          },
+          "R": {
+            "item": "minecraft:redstone"
+          },
+          "E": {
+            "item": "immersive_aircraft:engine"
+          },
+          "P": {
+            "item": "immersive_aircraft:propeller"
+          }
+        },
+        "result": {
+          "item": "fts_deepwaters:electric_thruster",
+          "count": 1
+        }
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "forge:not",
+          "value": {
+            "type": "forge:mod_loaded",
+            "modid": "immersive_aircraft"
+          }
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "ICI",
+          "RBR",
+          "ICI"
+        ],
+        "key": {
+          "I": {
+            "item": "minecraft:iron_ingot"
+          },
+          "C": {
+            "item": "minecraft:copper_ingot"
+          },
+          "R": {
+            "item": "minecraft:redstone"
+          },
+          "B": {
+            "item": "minecraft:copper_block"
+          }
+        },
+        "result": {
+          "item": "fts_deepwaters:electric_thruster",
+          "count": 1
+        }
+      }
+    }
+  ]
+}

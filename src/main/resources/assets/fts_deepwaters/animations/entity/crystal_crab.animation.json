@@ -1,0 +1,220 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.crystal_crab.swim": {
+   "loop": true,
+   "animation_length": 1.4,
+   "bones": {
+    "leg0l": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.4 * 1 + 0) * 360) * 18",
+      0,
+      0
+     ]
+    },
+    "leg1l": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.4 * 1 + 0.2) * 360) * 18",
+      0,
+      0
+     ]
+    },
+    "leg2l": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.4 * 1 + 0.4) * 360) * 18",
+      0,
+      0
+     ]
+    },
+    "leg3l": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.4 * 1 + 0.6) * 360) * 18",
+      0,
+      0
+     ]
+    },
+    "claw_l": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.4 * 1 + 0) * 360) * 6",
+      0,
+      0
+     ]
+    },
+    "leg0r": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.4 * 1 + 0.5) * 360) * 18",
+      0,
+      0
+     ]
+    },
+    "leg1r": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.4 * 1 + 0.7) * 360) * 18",
+      0,
+      0
+     ]
+    },
+    "leg2r": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.4 * 1 + 0.9) * 360) * 18",
+      0,
+      0
+     ]
+    },
+    "leg3r": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.4 * 1 + 1.1) * 360) * 18",
+      0,
+      0
+     ]
+    },
+    "claw_r": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.4 * 1 + 0) * 360) * 6",
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.crystal_crab.idle": {
+   "loop": true,
+   "animation_length": 3.08,
+   "bones": {
+    "leg0l": {
+     "rotation": [
+      0,
+      0,
+      "math.sin((query.anim_time / 3.08 * 1 + 0) * 360) * 4"
+     ]
+    },
+    "leg1l": {
+     "rotation": [
+      0,
+      0,
+      "math.sin((query.anim_time / 3.08 * 1 + 0.2) * 360) * 4"
+     ]
+    },
+    "leg2l": {
+     "rotation": [
+      0,
+      0,
+      "math.sin((query.anim_time / 3.08 * 1 + 0.4) * 360) * 4"
+     ]
+    },
+    "leg3l": {
+     "rotation": [
+      0,
+      0,
+      "math.sin((query.anim_time / 3.08 * 1 + 0.6) * 360) * 4"
+     ]
+    },
+    "pincer_l": {
+     "rotation": [
+      "10 + math.sin((query.anim_time / 3.08 + 0) * 360) * 10",
+      0,
+      0
+     ]
+    },
+    "leg0r": {
+     "rotation": [
+      0,
+      0,
+      "math.sin((query.anim_time / 3.08 * 1 + 0) * 360) * -4"
+     ]
+    },
+    "leg1r": {
+     "rotation": [
+      0,
+      0,
+      "math.sin((query.anim_time / 3.08 * 1 + 0.2) * 360) * -4"
+     ]
+    },
+    "leg2r": {
+     "rotation": [
+      0,
+      0,
+      "math.sin((query.anim_time / 3.08 * 1 + 0.4) * 360) * -4"
+     ]
+    },
+    "leg3r": {
+     "rotation": [
+      0,
+      0,
+      "math.sin((query.anim_time / 3.08 * 1 + 0.6) * 360) * -4"
+     ]
+    },
+    "pincer_r": {
+     "rotation": [
+      "10 + math.sin((query.anim_time / 3.08 + 0) * 360) * 10",
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.crystal_crab.attack": {
+   "animation_length": 0.5,
+   "bones": {
+    "claw_l": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.15": [
+       -30,
+       0,
+       0
+      ],
+      "0.5": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "claw_r": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.15": [
+       -30,
+       0,
+       0
+      ],
+      "0.5": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.crystal_crab.retract": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 0.4,
+   "bones": {
+    "body": {
+     "position": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": [
+       0,
+       -2,
+       0
+      ]
+     }
+    }
+   }
+  }
+ }
+}

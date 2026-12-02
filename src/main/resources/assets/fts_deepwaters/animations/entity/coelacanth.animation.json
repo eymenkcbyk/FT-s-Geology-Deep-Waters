@@ -1,0 +1,137 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.coelacanth.swim": {
+   "loop": true,
+   "animation_length": 1.8,
+   "bones": {
+    "body": {
+     "rotation": [
+      0,
+      "math.sin((query.anim_time / 1.8 * 1 + 0.5) * 360) * 1.5",
+      0
+     ]
+    },
+    "tail1": {
+     "rotation": [
+      0,
+      "math.sin((query.anim_time / 1.8 * 1 + 0.1) * 360) * 4.8",
+      0
+     ]
+    },
+    "tail2": {
+     "rotation": [
+      0,
+      "math.sin((query.anim_time / 1.8 * 1 + 0.25) * 360) * 6.6",
+      0
+     ]
+    },
+    "caudal": {
+     "rotation": [
+      0,
+      "math.sin((query.anim_time / 1.8 * 1 + 0.4) * 360) * 7.8",
+      0
+     ]
+    },
+    "pectoral_l": {
+     "rotation": [
+      0,
+      0,
+      "math.sin((query.anim_time / 1.8 * 2 + 0) * 360) * 12"
+     ]
+    },
+    "pectoral_r": {
+     "rotation": [
+      0,
+      0,
+      "math.sin((query.anim_time / 1.8 * 2 + 0) * 360) * -12"
+     ]
+    }
+   }
+  },
+  "animation.coelacanth.idle": {
+   "loop": true,
+   "animation_length": 3.9600000000000004,
+   "bones": {
+    "tail1": {
+     "rotation": [
+      0,
+      "math.sin((query.anim_time / 3.9600000000000004 * 1 + 0) * 360) * 1.5",
+      0
+     ]
+    },
+    "caudal": {
+     "rotation": [
+      0,
+      "math.sin((query.anim_time / 3.9600000000000004 * 1 + 0.2) * 360) * 2.4",
+      0
+     ]
+    },
+    "pectoral_l": {
+     "rotation": [
+      0,
+      0,
+      "math.sin((query.anim_time / 3.9600000000000004 * 1 + 0) * 360) * 14"
+     ]
+    },
+    "pectoral_r": {
+     "rotation": [
+      0,
+      0,
+      "math.sin((query.anim_time / 3.9600000000000004 * 1 + 0) * 360) * -14"
+     ]
+    },
+    "jaw": {
+     "rotation": [
+      "4 + math.sin((query.anim_time / 3.9600000000000004 + 0) * 360) * 4",
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.coelacanth.attack": {
+   "animation_length": 0.5,
+   "bones": {
+    "jaw": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.15": [
+       35,
+       0,
+       0
+      ],
+      "0.5": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "body": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.15": [
+       -8,
+       0,
+       0
+      ],
+      "0.5": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  }
+ }
+}

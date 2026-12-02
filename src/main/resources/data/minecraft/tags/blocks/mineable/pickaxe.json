@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "fts_deepwaters:pillow_basalt",
+    "fts_deepwaters:compressor",
+    "fts_deepwaters:submarine_dock",
+    "fts_deepwaters:cave_keystone"
+  ]
+}

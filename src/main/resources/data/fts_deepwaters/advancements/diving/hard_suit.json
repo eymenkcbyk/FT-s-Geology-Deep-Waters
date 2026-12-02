@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "item": "fts_deepwaters:hard_suit"
+    },
+    "title": {
+      "translate": "advancements.fts_deepwaters.diving.hard_suit.title"
+    },
+    "description": {
+      "translate": "advancements.fts_deepwaters.diving.hard_suit.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "suit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fts_deepwaters:hard_suit"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "fts_deepwaters:diving/shelf_edge"
+}

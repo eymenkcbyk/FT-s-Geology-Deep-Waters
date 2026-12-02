@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "fts_deepwaters:fish_fillet",
+    "fts_deepwaters:cooked_fish_fillet",
+    "fts_deepwaters:fish_steak",
+    "fts_deepwaters:cooked_fish_steak",
+    "fts_deepwaters:calamari",
+    "fts_deepwaters:cooked_calamari"
+  ]
+}

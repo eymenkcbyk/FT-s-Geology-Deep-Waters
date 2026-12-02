@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "item": "fts_deepwaters:bathyscaphe"
+    },
+    "title": {
+      "translate": "advancements.fts_deepwaters.diving.bathyscaphe.title"
+    },
+    "description": {
+      "translate": "advancements.fts_deepwaters.diving.bathyscaphe.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "bathy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fts_deepwaters:bathyscaphe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "fts_deepwaters:diving/midnight"
+}

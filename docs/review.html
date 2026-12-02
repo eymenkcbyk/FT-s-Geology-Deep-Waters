@@ -1,0 +1,158 @@
+<title>Derin Sular İnceleme Raporu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one column, findings grouped by severity; each finding is a row with a severity stripe. */
+:root {
+  --bg: #eef3f5; --panel: #ffffff; --ink: #0f2430; --dim: #4f6672; --edge: #c9d7de; --sea: #13627e; --sea-soft: #d7e8ee;
+  --crit: #a52a2a; --crit-soft: #f6dcdc; --high: #a8560c; --high-soft: #f6e6d4; --mid: #7a6a12; --mid-soft: #f3eccb; --low: #2f6a7e; --low-soft: #dcebf0;
+  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif; --body: "Source Sans 3", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #08151c; --panel: #0e212b; --ink: #dbe8ee; --dim: #8fa8b4; --edge: #1f3a47; --sea: #5fbfdb; --sea-soft: #12313d;
+  --crit: #f08a8a; --crit-soft: #3d1a1a; --high: #f0a75a; --high-soft: #3a2812; --mid: #e3cf6a; --mid-soft: #332d10; --low: #7cc6dd; --low-soft: #12303a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #08151c; --panel: #0e212b; --ink: #dbe8ee; --dim: #8fa8b4; --edge: #1f3a47; --sea: #5fbfdb; --sea-soft: #12313d;
+  --crit: #f08a8a; --crit-soft: #3d1a1a; --high: #f0a75a; --high-soft: #3a2812; --mid: #e3cf6a; --mid-soft: #332d10; --low: #7cc6dd; --low-soft: #12303a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); }
+main { max-width: 900px; margin: 0 auto; padding-block: 32px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font: 600 13px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--sea); }
+h1 { font: 700 clamp(36px, 6vw, 54px)/1.05 var(--display); margin: 8px 0 12px; text-wrap: balance; }
+.lead { color: var(--dim); font-size: 18px; max-width: 66ch; margin: 0 0 8px; }
+h2 { font: 700 28px/1.1 var(--display); margin: 40px 0 6px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+h2 .count { font: 600 13px var(--mono); color: var(--dim); }
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 20px 0 8px; }
+.tile { background: var(--panel); border: 1px solid var(--edge); border-radius: 6px; padding: 10px 14px; }
+.tile b { display: block; font: 700 30px/1 var(--display); font-variant-numeric: tabular-nums; }
+.tile span { color: var(--dim); font-size: 14px; }
+.tile.crit b { color: var(--crit); } .tile.high b { color: var(--high); } .tile.mid b { color: var(--mid); } .tile.low b { color: var(--low); }
+.f { display: grid; grid-template-columns: 5px minmax(0, 1fr); background: var(--panel); border: 1px solid var(--edge); border-radius: 6px; overflow: hidden; margin: 10px 0; }
+.f .s { background: var(--low); } .f.crit .s { background: var(--crit); } .f.high .s { background: var(--high); } .f.mid .s { background: var(--mid); }
+.f .b { padding: 12px 16px; min-width: 0; }
+.f h3 { font: 600 19px/1.25 var(--display); letter-spacing: .02em; margin: 0 0 4px; }
+.f p { margin: 4px 0; max-width: 72ch; }
+.f .fix { color: var(--dim); font-size: 15px; }
+.f .fix b { color: var(--ink); }
+.tag { display: inline-block; font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
+.crit .tag { background: var(--crit-soft); color: var(--crit); } .high .tag { background: var(--high-soft); color: var(--high); }
+.mid .tag { background: var(--mid-soft); color: var(--mid); } .low .tag { background: var(--low-soft); color: var(--low); }
+code { font: 14px var(--mono); }
+ul { padding-left: 22px; } li { margin: 4px 0; max-width: 72ch; }
+.ok { background: var(--panel); border: 1px solid var(--edge); border-radius: 6px; padding: 10px 16px; }
+footer { margin-top: 40px; border-top: 1px solid var(--edge); padding-top: 14px; color: var(--dim); font-size: 14px; }
+</style>
+<main>
+<div class="eyebrow">FT's Geology: Derin Sular · 0.1.0 · oyuncu gözüyle inceleme</div>
+<h1>Derin Sular İnceleme Raporu</h1>
+<p class="lead">Modu yeni indirmiş bir oyuncunun yolunu izledim: kurulum, ilk dalış, kompresör, ekipman zinciri, denizaltılar, keşif, canavarlar. Jar'ın içeriğini (tarifler, çeviriler, dokular, ganimetler) ve kodu da taradım. Bulgular etkisine göre sıralı.</p>
+<div class="summary">
+  <div class="tile crit"><b>2</b><span>oynanışı kıran</span></div>
+  <div class="tile high"><b>5</b><span>önemli</span></div>
+  <div class="tile mid"><b>7</b><span>orta</span></div>
+  <div class="tile low"><b>6</b><span>küçük / cila</span></div>
+</div>
+
+<h2>Durum: düzeltmelerden sonra</h2>
+<div class="ok"><ul>
+  <li><b>Düzeltildi (16):</b> denizaltı tüketimi (tam şarj ≈ 15 dk tam hız), rıhtıma yakıt jeneratörü, kompresörde nitroks/trimiks karışımı ve kartuşlar, zırhın 300 m / 700 m kademesi, Derin Sular başarım ağacı ve Dalgıç El Kitabı, dalış bilgisayarında harita derinliği, Geology sürüm aralığı, dev canavarlara gövde boyu vuruş parçaları, deko süresi varsayılanı (3), derin olmayan dünya uyarısı, kompresörün huniden karışımlı tüpü bozmaması, "Air" çevirisi, sikkelerin gerçek eşya olup köylülere satılması, bip altyazısı, mod logosu, canavar başarımlarının bütün savaşanlara verilmesi; kraken gagası ve fırtına pulu tarifleri değişti.</li>
+  <li><b>Sunucuda doğrulandı:</b> nitroks ve trimiks 200 bar'a doluyor (dolum başına iki kartuş), rıhtım bir kömürle 60 saniyede 72 bin FE şarj ediyor, ışıklı bekleyen denizaltı dakikada 1,5 bin FE harcıyor, megalodonun kuyruğuna vurulan darbe canından düşüyor, yeni tarifler ve başarımlar yükleniyor.</li>
+  <li><b>Açık kalan:</b> kalan ~73 tür (Faz 7), eski sürümle üretilmiş bölgeler, Small Ships / Immersive Aircraft / çok oyunculu / Flowing Fluids için oyunda kontrol, shader görünümü.</li>
+</ul></div>
+
+<h2>Oynanışı kıranlar <span class="count">2</span></h2>
+<div class="f crit"><div class="s"></div><div class="b">
+  <h3>Denizaltının aküsü bir dalışa yetmiyor <span class="tag">kritik</span></h3>
+  <p>Denizaltı yarı dolu çıkıyor. Tam hızda saniyede yaklaşık 1700 FE yakıyor (84 FE/tick): keşif denizaltısı tam şarjla bile ~70 saniye gider, yarım şarjla ~35 saniye. Batiskaf tam şarjla ~107 saniye; abise inip çıkmaya yetmez. Hendek dibine inmek ve Leviathan'a ulaşmak pratikte imkansız.</p>
+  <p class="fix"><b>Öneri:</b> hareket tüketimini 5–10 kat düşür (tam hızda ~10–15 dakika), boşta tüketimi neredeyse sıfıra indir. Sonra derinliğe göre bir hedef koy: keşif denizaltısıyla 1000 m'ye inip dönmek bir şarjla rahat sığmalı.</p>
+</div></div>
+<div class="f crit"><div class="s"></div><div class="b">
+  <h3>Teknoloji modu olmadan denizaltılar şarj edilemiyor <span class="tag">kritik</span></h3>
+  <p>Rıhtım yalnızca kablodan Forge Energy alıyor. Mod, FE üreten hiçbir şey eklemiyor ve FE modunu bağımlılık olarak istemiyor. Yalnızca Geology ile oynayan biri için denizaltı tek kullanımlık; ilk yarım şarj bitince parça olarak duruyor.</p>
+  <p class="fix"><b>Öneri:</b> kompresördeki gibi rıhtıma bir yakıt yuvası ve küçük bir motor ekle (kömür/odun/lav yakar, FE gelirse yakıta gerek kalmaz). Ya da denizaltı yüzeydeyken çok yavaş kendi kendine şarj olsun.</p>
+</div></div>
+
+<h2>Önemli <span class="count">5</span></h2>
+<div class="f high"><div class="s"></div><div class="b">
+  <h3>Oyuncu ne yapacağını oyunun içinde öğrenemiyor <span class="tag">önemli</span></h3>
+  <p>Bütün açıklama dış wiki'de. Oyunda rehber kitap yok, ilerleme başarımları yalnızca canavarlar için. Dalış bilgisayarının "DURAK", "CNS", "pO₂" satırları ve vücut derinliği kavramı oyunda hiçbir yerde anlatılmıyor.</p>
+  <p class="fix"><b>Öneri:</b> (1) Bir ilerleme başarım ağacı: ilk dalış, ilk dekompresyon durağı, 28 blok, alacakaranlık bölgesi, ilk batık, ilk denizaltı, 1 km, abis, hendek. Her başarımın açıklaması bir sonraki adımı söylesin. (2) İlk girişte verilen, wiki'nin özetini taşıyan bir "Dalgıç El Kitabı" (yazılı kitap; Patchouli yüklüyse ondan).</p>
+</div></div>
+<div class="f high"><div class="s"></div><div class="b">
+  <h3>Nitroks ve trimiks hayatta kalma modunda elde edilemiyor <span class="tag">önemli</span></h3>
+  <p>Kompresör yalnızca hava dolduruyor; karışımlar sadece yaratıcı sekmede. Dalış bilgisayarı ve uyarılar "oksijeni düşük karışıma geç" diyor ama bunun yolu yok. Tüple derinleşmenin tek yolu da kapalı.</p>
+  <p class="fix"><b>Öneri:</b> bir gaz karıştırma paneli ya da kompresöre bir karışım yuvası. Oksijen için Geology'nin elektrolizörü/gaz tankları, helyum için Geology'nin gaz kuyuları uygun kaynaklar.</p>
+</div></div>
+<div class="f high"><div class="s"></div><div class="b">
+  <h3>Tüp ile denizaltı arasında ekipman boşluğu var <span class="tag">önemli</span></h3>
+  <p>Tüple havayla sınır ~28 blok. Sonraki adım ya keşif denizaltısı (şarj sorunu var) ya da sert dalış zırhı. Zırh, elmas ve netherite parçası isteyen derin basınç plakalarına bağlı, yani geç oyun. Erken orta oyunda derine inmenin rahat bir yolu yok.</p>
+  <p class="fix"><b>Öneri:</b> zırhı demir basınç plakalarıyla 300 m'lik bir "erken model" olarak aç; derin plakalar onu 700 m'ye yükseltsin. Ya da yukarıdaki karışımları ekle.</p>
+</div></div>
+<div class="f high"><div class="s"></div><div class="b">
+  <h3>İki farklı derinlik okuması kafa karıştırıyor <span class="tag">önemli</span></h3>
+  <p>Dalış bilgisayarı vücut derinliğini (blok başına 2 m), denizaltı ekranı ve zırh harita derinliğini (blok başına 10–12,5 m) gösteriyor. Aynı yerde biri 56 m, diğeri 280 m diyebiliyor; oyuncu hangisinin neyi sınırladığını anlayamaz.</p>
+  <p class="fix"><b>Öneri:</b> dalış bilgisayarında ikisini birden göster ("56 m · harita 280 m") ya da etiketleri ayır ("Basınç derinliği" / "Derinlik"). Tooltip'lerde de belirt.</p>
+</div></div>
+<div class="f high"><div class="s"></div><div class="b">
+  <h3>Geology sürümüne bağlılık gevşek tanımlı <span class="tag">önemli</span></h3>
+  <p><code>mods.toml</code> Geology için her sürümü kabul ediyor (<code>*</code>). Mod ise Geology'nin iç sınıflarına (rölyef, volkan, okyanus kolonu, kayaç sistemi) on beşe yakın mixin ile bağlı. Geology güncellenince oyun açılışta mixin hatasıyla çöker ve oyuncu nedenini anlamaz.</p>
+  <p class="fix"><b>Öneri:</b> test edilen Geology sürümüne bir aralık koy (ör. <code>[0.11.4,0.12)</code>). Böylece uyumsuz sürümde Forge net bir "şu sürümü gerektirir" ekranı gösterir.</p>
+</div></div>
+
+<h2>Orta <span class="count">7</span></h2>
+<div class="f mid"><div class="s"></div><div class="b"><h3>Canlı çeşitliliği planın çeyreği <span class="tag">orta</span></h3>
+  <p>Planlanan ~100 türden 27'si oyunda. Özellikle 1–4 km arası (gece bölgesi) ve hendekler seyrek; uzun denizaltı yolculukları boş geçiyor.</p>
+  <p class="fix"><b>Öneri:</b> Faz 7. Önce derin bölgelere öncelik ver: denizaltıyla gezilen yerler canlı olmalı.</p></div></div>
+<div class="f mid"><div class="s"></div><div class="b"><h3>Dev canavarların vurulabilen alanı modelden çok küçük <span class="tag">orta</span></h3>
+  <p>Megalodon ~16 blok, Leviathan ~24 blok uzunluğunda; vurulabilen kutuları 5×3 ve 4×3. Kuyruğa ya da başa nişan alan oyuncu ıskalar, zıpkınlar içinden geçer.</p>
+  <p class="fix"><b>Öneri:</b> parçalı varlık (Ender Ejderhası gibi), ya da en azından kutuyu gövde boyuna yakın büyüt.</p></div></div>
+<div class="f mid"><div class="s"></div><div class="b"><h3>Dekompresyon durakları gerçek zamanlı <span class="tag">orta</span></h3>
+  <p><code>tissueTimeScale = 1</code>: uzun bir dalıştan sonra durak dakikalarca sürebilir. Vücut derinliği küçüldüğü için çoğu dalış duraksız kalıyor; ama 20+ blokta uzun kalan oyuncu, çıkışta 5–10 dakika suda bekleyebilir.</p>
+  <p class="fix"><b>Öneri:</b> varsayılanı 3–4 yap; gerçekçilik isteyen 1'e çeksin.</p></div></div>
+<div class="f mid"><div class="s"></div><div class="b"><h3>Derin olmayan dünyalarda modun yarısı görünmüyor, oyuncuya da söylenmiyor <span class="tag">orta</span></h3>
+  <p>Modu var olan bir Geology dünyasına ekleyen oyuncu ekipmanı ve canlıları görür. Ama abis, hendek, batiskaf ve derin canavarlar o dünyada yok, ve hiçbir yerde "bu dünya derin değil" denmiyor.</p>
+  <p class="fix"><b>Öneri:</b> derin olmayan bir dünyaya ilk girişte bir kez sohbet mesajı: "Bu dünyanın okyanusları derin değil; derin denizler için yeni bir Derin Sular dünyası aç."</p></div></div>
+<div class="f mid"><div class="s"></div><div class="b"><h3>Eski sürümlerde üretilmiş bölgeler kırık kalıyor <span class="tag">orta</span></h3>
+  <p>Volkanik ada duvarları ve yeni kayaç katmanları yalnızca yeni üretilen yerlerde düzeldi. Test dünyalarında oynayan oyuncular sınır çizgilerinde ani geçişler görecek.</p>
+  <p class="fix"><b>Öneri:</b> sürüm notunda yeni dünya önerisi, ya da "bu bölgeyi yeniden üret" yönetici komutu.</p></div></div>
+<div class="f mid"><div class="s"></div><div class="b"><h3>Doğrulanmamış uyumluluklar <span class="tag">orta</span></h3>
+  <p>Small Ships gemisinden sarkan çan, Immersive Aircraft parçalı tarifler, çok oyunculu denizaltı sürüşü ve Flowing Fluids okyanus ayarı geliştirme ortamında denenemedi. Bunlar ilk hata raporlarının kaynağı olur.</p>
+  <p class="fix"><b>Öneri:</b> senin paketinde kısa bir kontrol turu: çanı gemiden indir, IA kuruluyken tarifleri JEI'de kontrol et, ikinci bir oyuncuyla denizaltıya bin.</p></div></div>
+<div class="f mid"><div class="s"></div><div class="b"><h3>Kompresör huniden karışımlı tüp kabul ediyor <span class="tag">orta</span></h3>
+  <p>Ekrandan yalnızca hava tüpü konabiliyor, ama huni ya da boru, içinde nitroks/trimiks olan bir tüpü sokabilir. Kompresör onu havayla doldurur ve karışım sessizce kaybolur.</p>
+  <p class="fix"><b>Öneri:</b> konteynerin yerleştirme kuralı ekranınkiyle aynı olsun (küçük düzeltme).</p></div></div>
+
+<h2>Küçük / cila <span class="count">6</span></h2>
+<div class="f low"><div class="s"></div><div class="b"><h3>Dalış bilgisayarında "Air" çevrilmemiş <span class="tag">küçük</span></h3>
+  <p>Türkçe ekranda gaz satırı "Air" yazıyor; gaz adı sabit metin olarak çiziliyor.</p></div></div>
+<div class="f low"><div class="s"></div><div class="b"><h3>Sikkelerin kullanımı yok <span class="tag">küçük</span></h3>
+  <p>Eski ve antik sikkeler batıklardan çıkıyor ama hiçbir işe yaramıyor.</p>
+  <p class="fix"><b>Öneri:</b> balıkçı/kartograf köylü takası, ya da sikkelerle açılan bir hazine haritası.</p></div></div>
+<div class="f low"><div class="s"></div><div class="b"><h3>Bir sesin altyazısı yok <span class="tag">küçük</span></h3>
+  <p>Metal dedektörünün bip sesinin altyazısı tanımlı değil (<code>sonar.beep</code>).</p></div></div>
+<div class="f low"><div class="s"></div><div class="b"><h3>Mod kartı eksik <span class="tag">küçük</span></h3>
+  <p><code>mods.toml</code>'da logo, sayfa adresi ve hata bildirme adresi yok; mod listesinde çıplak görünüyor.</p></div></div>
+<div class="f low"><div class="s"></div><div class="b"><h3>Shader açıkken derinlik görünümü farklı <span class="tag">küçük</span></h3>
+  <p>Sis ve renkler shader'a bırakılıyor; alacakaranlık ışığı çalışıyor ama renkler shader paketine göre değişir. Wiki'de belirtiliyor.</p></div></div>
+<div class="f low"><div class="s"></div><div class="b"><h3>Patron başarımları yalnızca son vuruşu yapana gidiyor <span class="tag">küçük</span></h3>
+  <p>Çok oyunculuda bir canavarı birlikte yenenlerden yalnızca öldüren başarımı alıyor.</p>
+  <p class="fix"><b>Öneri:</b> can çubuğunu gören herkese, ölümde başarımı ver.</p></div></div>
+
+<h2>Çıkarılabilecekler</h2>
+<ul>
+  <li><b>Kraken gagası + kanalcık tarifi:</b> bir kanalcığı üç kanalcığa çeviriyor; kanalcık ekonomisini bozuyor. Gagayı kalıcı bir eşyaya (ör. kraken başlığı ya da su altı gece görüşü veren bir ödül) bağlamak daha anlamlı.</li>
+  <li><b>Fırtına pulundan üç dişli:</b> vanilla'nın nadir eşyasını kolayca üretiyor. Pul, üç dişliye bir büyü/yükseltme olarak eklenebilir.</li>
+  <li><b>Yaratıcı sekmesindeki karışım tüpleri</b>, karıştırma eklenene kadar oyuncuyu yanıltıyor; ya karıştırma eklenmeli ya bu tüpler sekmeden çıkarılmalı.</li>
+</ul>
+
+<h2>İyi çalışanlar</h2>
+<div class="ok"><ul>
+  <li>Bütün eşyaların adı ve dokusu var; İngilizce ve Türkçe çeviriler bire bir eşleşiyor (244 anahtar).</li>
+  <li>Bütün üretilebilir eşyaların tarifi var; bloklar kendini düşürüyor.</li>
+  <li>Yeni dünya ve yeni sunucu varsayılan olarak derin dünya açıyor.</li>
+  <li>Volkanik ada duvarları, kayaç katmanları, alacakaranlık ışığı ve vücut derinliği düzeltmeleri doğrulandı.</li>
+  <li>Kompresör ekranı ve yakıtla çalışma doğrulandı.</li>
+</ul></div>
+
+<footer>Yöntem: jar içeriğinin otomatik taranması (tarifler, çeviriler, model–doku bağları, ganimet tabloları, mods.toml), ilerleme zincirinin tariflerden ve koddan izlenmesi, denizaltı enerji süresinin koddaki tüketim değerlerinden hesaplanması. Bu turda oyun ayrıca açılmadı; daha önceki sunucu ve istemci testlerinin sonuçları kullanıldı.</footer>
+</main>

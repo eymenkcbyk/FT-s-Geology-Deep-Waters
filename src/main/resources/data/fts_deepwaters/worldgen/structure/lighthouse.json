@@ -1,0 +1,7 @@
+{
+  "type": "fts_deepwaters:lighthouse",
+  "biomes": "#fts_deepwaters:has_deep_sites",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none"
+}

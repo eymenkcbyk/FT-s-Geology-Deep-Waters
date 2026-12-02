@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "fts_deepwaters:block/hadal_mud"
+      },
+      {
+        "model": "fts_deepwaters:block/hadal_mud",
+        "y": 90
+      },
+      {
+        "model": "fts_deepwaters:block/hadal_mud",
+        "y": 180
+      },
+      {
+        "model": "fts_deepwaters:block/hadal_mud",
+        "y": 270
+      }
+    ]
+  }
+}

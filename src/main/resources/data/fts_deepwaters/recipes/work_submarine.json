@@ -1,0 +1,84 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "immersive_aircraft"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "PGP",
+          "AXA",
+          "PEP"
+        ],
+        "key": {
+          "P": {
+            "item": "fts_deepwaters:pressure_plate"
+          },
+          "G": {
+            "item": "minecraft:glass"
+          },
+          "A": {
+            "item": "minecraft:piston"
+          },
+          "X": {
+            "item": "fts_deepwaters:explorer_submarine"
+          },
+          "E": {
+            "item": "immersive_aircraft:industrial_gears"
+          }
+        },
+        "result": {
+          "item": "fts_deepwaters:work_submarine",
+          "count": 1
+        }
+      }
+    },
+    {
+      "conditions": [
+        {
+          "type": "forge:not",
+          "value": {
+            "type": "forge:mod_loaded",
+            "modid": "immersive_aircraft"
+          }
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "pattern": [
+          "PGP",
+          "AXA",
+          "PCP"
+        ],
+        "key": {
+          "P": {
+            "item": "fts_deepwaters:pressure_plate"
+          },
+          "G": {
+            "item": "minecraft:glass"
+          },
+          "A": {
+            "item": "minecraft:piston"
+          },
+          "X": {
+            "item": "fts_deepwaters:explorer_submarine"
+          },
+          "C": {
+            "item": "minecraft:chest"
+          }
+        },
+        "result": {
+          "item": "fts_deepwaters:work_submarine",
+          "count": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "display": {
+    "icon": {
+      "item": "fts_deepwaters:side_scan_sonar"
+    },
+    "title": {
+      "translate": "advancements.fts_deepwaters.diving.sonar.title"
+    },
+    "description": {
+      "translate": "advancements.fts_deepwaters.diving.sonar.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "sonar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fts_deepwaters:side_scan_sonar"
+            ]
+          }
+        ]
+      }
+    },
+    "finder": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fts_deepwaters:fish_finder"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "sonar",
+      "finder"
+    ]
+  ],
+  "parent": "fts_deepwaters:diving/root"
+}

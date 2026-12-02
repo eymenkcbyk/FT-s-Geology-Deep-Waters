@@ -1,0 +1,47 @@
+{
+  "display": {
+    "icon": {
+      "item": "fts_deepwaters:scuba_set"
+    },
+    "title": {
+      "translate": "advancements.fts_deepwaters.diving.scuba.title"
+    },
+    "description": {
+      "translate": "advancements.fts_deepwaters.diving.scuba.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "scuba": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fts_deepwaters:scuba_set"
+            ]
+          }
+        ]
+      }
+    },
+    "twin": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fts_deepwaters:twin_scuba_set"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "scuba",
+      "twin"
+    ]
+  ],
+  "parent": "fts_deepwaters:diving/root"
+}

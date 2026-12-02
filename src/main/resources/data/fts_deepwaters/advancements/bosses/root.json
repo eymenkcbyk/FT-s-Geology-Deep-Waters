@@ -1,0 +1,48 @@
+{
+  "display": {
+    "icon": {
+      "item": "fts_deepwaters:harpoon_gun"
+    },
+    "title": {
+      "translate": "advancements.fts_deepwaters.bosses.root.title"
+    },
+    "description": {
+      "translate": "advancements.fts_deepwaters.bosses.root.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "gun": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fts_deepwaters:harpoon_gun"
+            ]
+          }
+        ]
+      }
+    },
+    "torpedo": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "fts_deepwaters:torpedo"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gun",
+      "torpedo"
+    ]
+  ],
+  "parent": "fts_deepwaters:diving/shelf_edge"
+}

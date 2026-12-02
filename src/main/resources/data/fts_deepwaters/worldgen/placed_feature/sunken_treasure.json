@@ -1,0 +1,19 @@
+{
+  "feature": "fts_deepwaters:sunken_treasure",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 140
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

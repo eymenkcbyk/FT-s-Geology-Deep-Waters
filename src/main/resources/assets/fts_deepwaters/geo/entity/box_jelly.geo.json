@@ -1,0 +1,288 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.box_jelly",
+    "texture_width": 64,
+    "texture_height": 16,
+    "visible_bounds_width": 1.4,
+    "visible_bounds_height": 2.2,
+    "visible_bounds_offset": [
+     0,
+     1.1,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "bell",
+     "pivot": [
+      0,
+      20,
+      0
+     ],
+     "parent": "root",
+     "cubes": [
+      {
+       "origin": [
+        -3.0,
+        20.0,
+        -3.0
+       ],
+       "size": [
+        6,
+        3,
+        6
+       ],
+       "uv": [
+        8,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -2.0,
+        22.7,
+        -2.0
+       ],
+       "size": [
+        4,
+        3,
+        4
+       ],
+       "uv": [
+        32,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "oral0",
+     "pivot": [
+      0.707,
+      20,
+      0.707
+     ],
+     "parent": "bell",
+     "cubes": [
+      {
+       "origin": [
+        0.207,
+        16.2,
+        0.207
+       ],
+       "size": [
+        1,
+        4,
+        1
+       ],
+       "uv": [
+        48,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "oral1",
+     "pivot": [
+      -0.707,
+      20,
+      0.707
+     ],
+     "parent": "bell",
+     "cubes": [
+      {
+       "origin": [
+        -1.207,
+        16.2,
+        0.207
+       ],
+       "size": [
+        1,
+        4,
+        1
+       ],
+       "uv": [
+        52,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "oral2",
+     "pivot": [
+      -0.707,
+      20,
+      -0.707
+     ],
+     "parent": "bell",
+     "cubes": [
+      {
+       "origin": [
+        -1.207,
+        16.2,
+        -1.207
+       ],
+       "size": [
+        1,
+        4,
+        1
+       ],
+       "uv": [
+        56,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "oral3",
+     "pivot": [
+      0.707,
+      20,
+      -0.707
+     ],
+     "parent": "bell",
+     "cubes": [
+      {
+       "origin": [
+        0.207,
+        16.2,
+        -1.207
+       ],
+       "size": [
+        1,
+        4,
+        1
+       ],
+       "uv": [
+        60,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "tent0",
+     "pivot": [
+      2.88,
+      20,
+      0.0
+     ],
+     "parent": "bell",
+     "cubes": [
+      {
+       "origin": [
+        2.38,
+        6.0,
+        0.0
+       ],
+       "size": [
+        1,
+        14,
+        0
+       ],
+       "uv": [
+        4,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "tent1",
+     "pivot": [
+      0.0,
+      20,
+      2.88
+     ],
+     "parent": "bell",
+     "cubes": [
+      {
+       "origin": [
+        0.0,
+        6.0,
+        2.38
+       ],
+       "size": [
+        0,
+        14,
+        1
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "tent2",
+     "pivot": [
+      -2.88,
+      20,
+      0.0
+     ],
+     "parent": "bell",
+     "cubes": [
+      {
+       "origin": [
+        -3.38,
+        6.0,
+        0.0
+       ],
+       "size": [
+        1,
+        14,
+        0
+       ],
+       "uv": [
+        6,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "tent3",
+     "pivot": [
+      -0.0,
+      20,
+      -2.88
+     ],
+     "parent": "bell",
+     "cubes": [
+      {
+       "origin": [
+        -0.0,
+        6.0,
+        -3.38
+       ],
+       "size": [
+        0,
+        14,
+        1
+       ],
+       "uv": [
+        2,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

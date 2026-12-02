@@ -1,0 +1,14 @@
+{
+  "type": "forge:add_features",
+  "biomes": {
+    "type": "forge:or",
+    "values": [
+      "#minecraft:is_ocean",
+      [
+        "fts_geology:oceanic_ridge"
+      ]
+    ]
+  },
+  "features": "fts_deepwaters:steamship_wreck",
+  "step": "surface_structures"
+}

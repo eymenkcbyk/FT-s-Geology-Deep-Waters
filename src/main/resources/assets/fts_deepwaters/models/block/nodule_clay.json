@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "fts_deepwaters:block/nodule_clay_top",
+    "bottom": "fts_deepwaters:block/abyssal_clay",
+    "side": "fts_deepwaters:block/nodule_clay_side"
+  }
+}

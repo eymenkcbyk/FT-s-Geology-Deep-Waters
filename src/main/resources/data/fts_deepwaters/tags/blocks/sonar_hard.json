@@ -1,0 +1,31 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:planks",
+    "#minecraft:logs",
+    "#minecraft:wooden_slabs",
+    "#minecraft:wooden_stairs",
+    "#minecraft:wooden_fences",
+    "minecraft:chest",
+    "minecraft:barrel",
+    "minecraft:decorated_pot",
+    "minecraft:bone_block",
+    "minecraft:iron_block",
+    "minecraft:raw_iron_block",
+    "minecraft:copper_block",
+    "minecraft:exposed_copper",
+    "minecraft:weathered_copper",
+    "minecraft:oxidized_copper",
+    "minecraft:bricks",
+    "minecraft:glass_pane",
+    "minecraft:polished_basalt",
+    "minecraft:anvil",
+    "minecraft:gold_block",
+    "minecraft:raw_gold_block",
+    "minecraft:terracotta",
+    "minecraft:brown_terracotta",
+    "minecraft:iron_bars",
+    "minecraft:chain",
+    "minecraft:blackstone"
+  ]
+}

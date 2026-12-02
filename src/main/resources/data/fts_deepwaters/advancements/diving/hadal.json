@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "item": "minecraft:echo_shard"
+    },
+    "title": {
+      "translate": "advancements.fts_deepwaters.diving.hadal.title"
+    },
+    "description": {
+      "translate": "advancements.fts_deepwaters.diving.hadal.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "fts_deepwaters:diving/abyss"
+}

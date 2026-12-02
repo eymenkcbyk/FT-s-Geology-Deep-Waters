@@ -1,0 +1,28 @@
+# Build output and Gradle state
+build/
+.gradle/
+out/
+*.class
+
+# Development runs: worlds, logs, screenshots, test harness output
+run/
+
+# Third-party jars the build compiles against: not ours to redistribute (see README, "Building")
+libs/
+
+# Working material from development, not part of the mod
+catalog/
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+
+# Release files too large for the repository: the trailer, the built jars to upload
+release/

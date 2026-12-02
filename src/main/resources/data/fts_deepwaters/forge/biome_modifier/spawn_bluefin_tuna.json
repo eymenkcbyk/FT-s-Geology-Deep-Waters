@@ -1,0 +1,18 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": {
+    "type": "forge:or",
+    "values": [
+      "#minecraft:is_ocean",
+      [
+        "fts_geology:oceanic_ridge"
+      ]
+    ]
+  },
+  "spawners": {
+    "type": "fts_deepwaters:bluefin_tuna",
+    "weight": 6,
+    "minCount": 3,
+    "maxCount": 6
+  }
+}

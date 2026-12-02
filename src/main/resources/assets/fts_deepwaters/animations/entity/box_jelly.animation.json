@@ -1,0 +1,115 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.box_jelly.swim": {
+   "loop": true,
+   "animation_length": 1.6,
+   "bones": {
+    "oral0": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.6 * 1 + 0) * 360) * 8",
+      0,
+      "math.sin((query.anim_time / 1.6 * 1 + 0.25) * 360) * 8"
+     ]
+    },
+    "oral1": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.6 * 1 + 0.25) * 360) * 8",
+      0,
+      "math.sin((query.anim_time / 1.6 * 1 + 0.5) * 360) * 8"
+     ]
+    },
+    "oral2": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.6 * 1 + 0.5) * 360) * 8",
+      0,
+      "math.sin((query.anim_time / 1.6 * 1 + 0.75) * 360) * 8"
+     ]
+    },
+    "oral3": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.6 * 1 + 0.75) * 360) * 8",
+      0,
+      "math.sin((query.anim_time / 1.6 * 1 + 1) * 360) * 8"
+     ]
+    },
+    "tent0": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.6 * 1 + 0) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 1.6 * 1 + 0.25) * 360) * 12"
+     ]
+    },
+    "tent1": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.6 * 1 + 0.25) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 1.6 * 1 + 0.5) * 360) * 12"
+     ]
+    },
+    "tent2": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.6 * 1 + 0.5) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 1.6 * 1 + 0.75) * 360) * 12"
+     ]
+    },
+    "tent3": {
+     "rotation": [
+      "math.sin((query.anim_time / 1.6 * 1 + 0.75) * 360) * 12",
+      0,
+      "math.sin((query.anim_time / 1.6 * 1 + 1) * 360) * 12"
+     ]
+    },
+    "bell": {
+     "scale": [
+      "1 + math.sin((query.anim_time / 1.6 + 0) * 360) * 0.12",
+      "1 + math.sin((query.anim_time / 1.6 + 0) * 360) * -0.12",
+      "1 + math.sin((query.anim_time / 1.6 + 0) * 360) * 0.12"
+     ]
+    }
+   }
+  },
+  "animation.box_jelly.idle": {
+   "loop": true,
+   "animation_length": 3.5200000000000005,
+   "bones": {
+    "tent0": {
+     "rotation": [
+      "math.sin((query.anim_time / 3.5200000000000005 * 1 + 0) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 3.5200000000000005 * 1 + 0.25) * 360) * 6"
+     ]
+    },
+    "tent1": {
+     "rotation": [
+      "math.sin((query.anim_time / 3.5200000000000005 * 1 + 0.25) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 3.5200000000000005 * 1 + 0.5) * 360) * 6"
+     ]
+    },
+    "tent2": {
+     "rotation": [
+      "math.sin((query.anim_time / 3.5200000000000005 * 1 + 0.5) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 3.5200000000000005 * 1 + 0.75) * 360) * 6"
+     ]
+    },
+    "tent3": {
+     "rotation": [
+      "math.sin((query.anim_time / 3.5200000000000005 * 1 + 0.75) * 360) * 6",
+      0,
+      "math.sin((query.anim_time / 3.5200000000000005 * 1 + 1) * 360) * 6"
+     ]
+    },
+    "bell": {
+     "scale": [
+      "1 + math.sin((query.anim_time / 3.5200000000000005 + 0) * 360) * 0.06",
+      "1 + math.sin((query.anim_time / 3.5200000000000005 + 0) * 360) * -0.06",
+      "1 + math.sin((query.anim_time / 3.5200000000000005 + 0) * 360) * 0.06"
+     ]
+    }
+   }
+  }
+ }
+}

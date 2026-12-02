@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "DGD",
+    "DED"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:barrel"
+    },
+    "D": {
+      "item": "fts_deepwaters:deep_pressure_plate"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "E": {
+      "item": "fts_deepwaters:electric_thruster"
+    }
+  },
+  "result": {
+    "item": "fts_deepwaters:bathyscaphe",
+    "count": 1
+  }
+}

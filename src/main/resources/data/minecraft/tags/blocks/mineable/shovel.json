@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "fts_deepwaters:terrigenous_mud",
+    "fts_deepwaters:calcareous_ooze",
+    "fts_deepwaters:siliceous_ooze",
+    "fts_deepwaters:abyssal_clay",
+    "fts_deepwaters:hadal_mud",
+    "fts_deepwaters:nodule_clay"
+  ]
+}

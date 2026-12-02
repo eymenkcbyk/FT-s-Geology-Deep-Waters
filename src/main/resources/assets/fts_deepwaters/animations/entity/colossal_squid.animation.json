@@ -1,0 +1,221 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.colossal_squid.swim": {
+   "loop": true,
+   "animation_length": 2.0,
+   "bones": {
+    "fin_l": {
+     "rotation": [
+      0,
+      0,
+      "math.sin((query.anim_time / 2.0 * 2 + 0) * 360) * 25"
+     ]
+    },
+    "fin_r": {
+     "rotation": [
+      0,
+      0,
+      "math.sin((query.anim_time / 2.0 * 2 + 0) * 360) * -25"
+     ]
+    },
+    "arm0": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.0 * 1 + 0) * 360) * 4",
+      "math.sin((query.anim_time / 2.0 * 1 + 0.25) * 360) * 4",
+      0
+     ]
+    },
+    "arm1": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.0 * 1 + 0.125) * 360) * 4",
+      "math.sin((query.anim_time / 2.0 * 1 + 0.375) * 360) * 4",
+      0
+     ]
+    },
+    "arm2": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.0 * 1 + 0.25) * 360) * 4",
+      "math.sin((query.anim_time / 2.0 * 1 + 0.5) * 360) * 4",
+      0
+     ]
+    },
+    "arm3": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.0 * 1 + 0.375) * 360) * 4",
+      "math.sin((query.anim_time / 2.0 * 1 + 0.625) * 360) * 4",
+      0
+     ]
+    },
+    "arm4": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.0 * 1 + 0.5) * 360) * 4",
+      "math.sin((query.anim_time / 2.0 * 1 + 0.75) * 360) * 4",
+      0
+     ]
+    },
+    "arm5": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.0 * 1 + 0.625) * 360) * 4",
+      "math.sin((query.anim_time / 2.0 * 1 + 0.875) * 360) * 4",
+      0
+     ]
+    },
+    "arm6": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.0 * 1 + 0.75) * 360) * 4",
+      "math.sin((query.anim_time / 2.0 * 1 + 1) * 360) * 4",
+      0
+     ]
+    },
+    "arm7": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.0 * 1 + 0.875) * 360) * 4",
+      "math.sin((query.anim_time / 2.0 * 1 + 1.125) * 360) * 4",
+      0
+     ]
+    },
+    "tentacle0": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.0 * 1 + 0) * 360) * 6",
+      0,
+      0
+     ]
+    },
+    "tentacle1": {
+     "rotation": [
+      "math.sin((query.anim_time / 2.0 * 1 + 0.5) * 360) * 6",
+      0,
+      0
+     ]
+    },
+    "mantle": {
+     "scale": [
+      "1 + math.sin((query.anim_time / 2.0 + 0) * 360) * 0.1",
+      "1 + math.sin((query.anim_time / 2.0 + 0) * 360) * 0.1",
+      1
+     ]
+    }
+   }
+  },
+  "animation.colossal_squid.idle": {
+   "loop": true,
+   "animation_length": 4.4,
+   "bones": {
+    "fin_l": {
+     "rotation": [
+      0,
+      0,
+      "math.sin((query.anim_time / 4.4 * 1 + 0) * 360) * 12"
+     ]
+    },
+    "fin_r": {
+     "rotation": [
+      0,
+      0,
+      "math.sin((query.anim_time / 4.4 * 1 + 0) * 360) * -12"
+     ]
+    },
+    "arm0": {
+     "rotation": [
+      "math.sin((query.anim_time / 4.4 * 1 + 0) * 360) * 8",
+      "math.sin((query.anim_time / 4.4 * 1 + 0.25) * 360) * 8",
+      0
+     ]
+    },
+    "arm1": {
+     "rotation": [
+      "math.sin((query.anim_time / 4.4 * 1 + 0.125) * 360) * 8",
+      "math.sin((query.anim_time / 4.4 * 1 + 0.375) * 360) * 8",
+      0
+     ]
+    },
+    "arm2": {
+     "rotation": [
+      "math.sin((query.anim_time / 4.4 * 1 + 0.25) * 360) * 8",
+      "math.sin((query.anim_time / 4.4 * 1 + 0.5) * 360) * 8",
+      0
+     ]
+    },
+    "arm3": {
+     "rotation": [
+      "math.sin((query.anim_time / 4.4 * 1 + 0.375) * 360) * 8",
+      "math.sin((query.anim_time / 4.4 * 1 + 0.625) * 360) * 8",
+      0
+     ]
+    },
+    "arm4": {
+     "rotation": [
+      "math.sin((query.anim_time / 4.4 * 1 + 0.5) * 360) * 8",
+      "math.sin((query.anim_time / 4.4 * 1 + 0.75) * 360) * 8",
+      0
+     ]
+    },
+    "arm5": {
+     "rotation": [
+      "math.sin((query.anim_time / 4.4 * 1 + 0.625) * 360) * 8",
+      "math.sin((query.anim_time / 4.4 * 1 + 0.875) * 360) * 8",
+      0
+     ]
+    },
+    "arm6": {
+     "rotation": [
+      "math.sin((query.anim_time / 4.4 * 1 + 0.75) * 360) * 8",
+      "math.sin((query.anim_time / 4.4 * 1 + 1) * 360) * 8",
+      0
+     ]
+    },
+    "arm7": {
+     "rotation": [
+      "math.sin((query.anim_time / 4.4 * 1 + 0.875) * 360) * 8",
+      "math.sin((query.anim_time / 4.4 * 1 + 1.125) * 360) * 8",
+      0
+     ]
+    }
+   }
+  },
+  "animation.colossal_squid.attack": {
+   "animation_length": 0.5,
+   "bones": {
+    "tentacle0": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.15": [
+       -30,
+       0,
+       0
+      ],
+      "0.5": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "tentacle1": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.15": [
+       -30,
+       0,
+       0
+      ],
+      "0.5": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  }
+ }
+}

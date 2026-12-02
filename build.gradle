@@ -1,0 +1,84 @@
+plugins {
+    id 'java'
+    id 'eclipse'
+    id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+    id 'org.spongepowered.mixin' version '0.7-SNAPSHOT'
+}
+
+version = project.mod_version
+group = 'com.jeladastudios'
+base { archivesName = "fts-deepwaters-${project.minecraft_version}" }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.console.level', 'info'
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+            mods { fts_deepwaters { source sourceSets.main } }
+        }
+        client { if (System.getenv('DEEPWATERS_SHOTS')) args '--quickPlaySingleplayer', System.getenv('DEEPWATERS_SHOTS_WORLD') ?: 'shots', '--width', System.getenv('DEEPWATERS_SHOTS_W') ?: '1280', '--height', System.getenv('DEEPWATERS_SHOTS_H') ?: '720' }
+        server { args '--nogui' }
+    }
+}
+
+mixin {
+    add sourceSets.main, 'fts_deepwaters.refmap.json'
+    config 'fts_deepwaters.mixins.json'
+}
+
+repositories {
+    mavenCentral()
+    // The pack's own jars, only to compile against (never shipped)
+    flatDir { dirs 'libs', 'libs/test' }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.23'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+
+    implementation fg.deobf('blank:ftsgeology:B0121')
+    implementation fg.deobf('blank:geckolib:4.8.4')
+    // Shader testing in the dev client only (gradle -PwithShaders): never part of the built jar.
+    // A check against Thin Air in the dev client only (gradle -PwithThinAir): never part of the built jar.
+    if (project.hasProperty('withThinAir')) {
+        runtimeOnly fg.deobf('blank:thinair:8.1.7')
+        runtimeOnly fg.deobf('blank:puzzleslib:8.1.33')
+        runtimeOnly fg.deobf('blank:puzzlesaccessapi:20.1.1')
+    }
+    if (project.hasProperty('withShaders')) {
+        runtimeOnly fg.deobf('blank:embeddium:0.3.31')
+        runtimeOnly fg.deobf('blank:oculus:1.8.0')
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'repo_url', project.repo_url
+    filesMatching('META-INF/mods.toml') { expand 'version': project.version, 'repo_url': project.repo_url }
+}
+
+// A release must not go out pointing at the placeholder repository.
+tasks.register('checkRelease') {
+    doLast {
+        if (project.repo_url.contains('CHANGE-ME')) throw new GradleException('Set repo_url in gradle.properties to the real repository before a release.')
+    }
+}
+
+tasks.named('jar') {
+    manifest {
+        attributes 'Specification-Title': "FT's Geology: Deep Waters", 'Implementation-Title': "FT's Geology: Deep Waters",
+                'Implementation-Version': project.version, 'MixinConfigs': 'fts_deepwaters.mixins.json'
+    }
+    // The GPL travels with every copy.
+    from('LICENSE') { rename { 'LICENSE_fts_deepwaters' } }
+    // The probes and screenshot harness are for development runs only.
+    exclude 'com/jeladastudios/ftsdeepwaters/debug/**'
+    finalizedBy 'reobfJar'
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

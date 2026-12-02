@@ -1,0 +1,7 @@
+{
+  "type": "fts_deepwaters:guarded_cave",
+  "biomes": "#fts_deepwaters:has_deep_sites",
+  "spawn_overrides": {},
+  "step": "local_modifications",
+  "terrain_adaptation": "none"
+}

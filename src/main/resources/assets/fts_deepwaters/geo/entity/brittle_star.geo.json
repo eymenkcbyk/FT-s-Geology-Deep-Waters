@@ -1,0 +1,266 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.brittle_star",
+    "texture_width": 64,
+    "texture_height": 32,
+    "visible_bounds_width": 1.7,
+    "visible_bounds_height": 1.1,
+    "visible_bounds_offset": [
+     0,
+     0.55,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      1.5,
+      0
+     ],
+     "parent": "root",
+     "cubes": [
+      {
+       "origin": [
+        -1.5,
+        0.5,
+        -1.5
+       ],
+       "size": [
+        3,
+        2,
+        3
+       ],
+       "uv": [
+        40,
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "name": "arm0",
+     "pivot": [
+      0,
+      1.5,
+      0
+     ],
+     "parent": "body",
+     "rotation": [
+      0,
+      0.0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.5,
+        1.0,
+        -10
+       ],
+       "size": [
+        1,
+        1,
+        9
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "pivot": [
+        0,
+        1.5,
+        -1.5
+       ]
+      }
+     ]
+    },
+    {
+     "name": "arm1",
+     "pivot": [
+      0,
+      1.5,
+      0
+     ],
+     "parent": "body",
+     "rotation": [
+      0,
+      72.0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.5,
+        1.0,
+        -10
+       ],
+       "size": [
+        1,
+        1,
+        9
+       ],
+       "uv": [
+        20,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "pivot": [
+        0,
+        1.5,
+        -1.5
+       ]
+      }
+     ]
+    },
+    {
+     "name": "arm2",
+     "pivot": [
+      0,
+      1.5,
+      0
+     ],
+     "parent": "body",
+     "rotation": [
+      0,
+      144.0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.5,
+        1.0,
+        -10
+       ],
+       "size": [
+        1,
+        1,
+        9
+       ],
+       "uv": [
+        40,
+        0
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "pivot": [
+        0,
+        1.5,
+        -1.5
+       ]
+      }
+     ]
+    },
+    {
+     "name": "arm3",
+     "pivot": [
+      0,
+      1.5,
+      0
+     ],
+     "parent": "body",
+     "rotation": [
+      0,
+      216.0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.5,
+        1.0,
+        -10
+       ],
+       "size": [
+        1,
+        1,
+        9
+       ],
+       "uv": [
+        0,
+        10
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "pivot": [
+        0,
+        1.5,
+        -1.5
+       ]
+      }
+     ]
+    },
+    {
+     "name": "arm4",
+     "pivot": [
+      0,
+      1.5,
+      0
+     ],
+     "parent": "body",
+     "rotation": [
+      0,
+      288.0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.5,
+        1.0,
+        -10
+       ],
+       "size": [
+        1,
+        1,
+        9
+       ],
+       "uv": [
+        20,
+        10
+       ],
+       "rotation": [
+        0,
+        0,
+        0
+       ],
+       "pivot": [
+        0,
+        1.5,
+        -1.5
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
