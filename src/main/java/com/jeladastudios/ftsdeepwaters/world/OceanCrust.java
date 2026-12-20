@@ -21,7 +21,7 @@ import net.minecraftforge.registries.ForgeRegistries;
  *   <li>Layer 3, gabbro, with pods of peridotite and serpentinite low down.</li>
  * </ol>
  */
-final class OceanCrust {
+public final class OceanCrust {
     private static final long SALT = 0x0CEA_C2B5L;
     private static volatile BlockState[] blocks;
 
@@ -80,6 +80,11 @@ final class OceanCrust {
 
     private static double unit(long seed, int x, int z, int which) {
         return SeafloorRelief.unit(seed ^ (long) x * 0x9E3779B97F4A7C15L ^ (long) z * 0xC2B2AE3D27D4EB4FL, which);
+    }
+
+    /** The deepest layer's rock, gabbro: what an underground structure is set in where the bedrock would be. */
+    public static BlockState gabbro() {
+        return blocks()[GABBRO];
     }
 
     private static BlockState[] blocks() {

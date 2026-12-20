@@ -19,7 +19,9 @@
     "DarkFloorPlantsMixin",
     "ReliefContinentsMixin",
     "OceanColumnMixin",
-    "DeepByDefaultMixin"
+    "DeepByDefaultMixin",
+    "UndergroundStructureMixin",
+    "UndergroundPlacementMixin"
   ],
   "client": [
     "LightTextureMixin",

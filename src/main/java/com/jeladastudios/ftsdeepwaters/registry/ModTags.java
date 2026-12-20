@@ -15,6 +15,13 @@ public final class ModTags {
     /** What a metal detector answers to. */
     public static final TagKey<Block> METAL = BlockTags.create(new ResourceLocation(FtsDeepWaters.ID, "metal"));
 
+    /**
+     * Structures that belong underground (strongholds, mineshafts, ancient cities): in a deep world they are kept in the
+     * rock between the floor and the bedrock, never left hanging in the open sea. Other mods can add theirs.
+     */
+    public static final TagKey<net.minecraft.world.level.levelgen.structure.Structure> KEPT_UNDERGROUND = TagKey.create(
+            net.minecraft.core.registries.Registries.STRUCTURE, new ResourceLocation(FtsDeepWaters.ID, "kept_underground"));
+
     private ModTags() {
     }
 }

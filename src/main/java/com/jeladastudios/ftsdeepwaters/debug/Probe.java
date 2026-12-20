@@ -92,6 +92,10 @@ public final class Probe {
             DiveProbe.run(level);
             return;
         }
+        if (System.getenv("DEEPWATERS_PROBE_UNDERGROUND") != null) {
+            UndergroundProbe.run(level);
+            return;
+        }
         String spot = System.getenv("DEEPWATERS_PROBE_SPOT");
         if (spot != null) {
             String[] xz = spot.split(",");

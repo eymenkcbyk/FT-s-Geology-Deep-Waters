@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Underground structures stay underground: strongholds (with their end portal), mineshafts and ancient cities no
+  longer hang in the open water over the deep sea. They are set in the rock under the sea floor, with rock around them
+  where the bedrock would be, and their halls stay dry. Other mods' structures can be added to the
+  `fts_deepwaters:kept_underground` structure tag.
+- A sea cave's chest is no longer placed outside the area the cave's chunk may write to (a rare world generation
+  warning).
+
 ## 0.1.0 (first public beta)
 
 The first release of FT's Geology: Deep Waters for Minecraft 1.20.1 (Forge), for FT's Geology 0.11.4 and 0.12.
