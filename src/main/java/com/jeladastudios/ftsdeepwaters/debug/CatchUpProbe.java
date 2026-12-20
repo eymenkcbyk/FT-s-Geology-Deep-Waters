@@ -9,8 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.TickEvent;
+import net.neoforged.neoforge.common.NeoForge;
 
 /** Why Geology's surface catch-up waits on chunks of a deep world: each of the checks it waits on, chunk by chunk. */
 final class CatchUpProbe {
@@ -30,8 +29,7 @@ final class CatchUpProbe {
             if (s == null) continue;
             for (int i = -6; i <= 6; i++) for (int j = -6; j <= 6; j++) level.setChunkForced((s[0] >> 4) + i, (s[1] >> 4) + j, true);
         }
-        MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent e) -> {
-            if (e.phase != TickEvent.Phase.END) return;
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post e) -> {
             ticks++;
             if (ticks % 300 == 0) {
                 for (int k = 0; k < spots.length; k++) if (spots[k] != null) report(level, names[k], spots[k]);

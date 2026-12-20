@@ -1,0 +1,50 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "GPL-3.0-only"
+issueTrackerURL = "${repo_url}/issues"
+
+[[mixins]]
+config = "fts_deepwaters.mixins.json"
+
+[[accessTransformers]]
+file = "META-INF/accesstransformer.cfg"
+
+[[mods]]
+modId = "fts_deepwaters"
+version = "${version}"
+displayName = "FT's Geology: Deep Waters"
+displayURL = "${repo_url}"
+logoFile = "fts_deepwaters_logo.png"
+enumExtensions = "META-INF/enumextensions.json"
+credits = "Built on FT's Geology by Jelada Studios"
+authors = "Jelada Studios"
+description = '''
+The sea of FT's Geology's country, taken down to its real depth: abyssal plains, mid-ocean ridges and trenches
+that reach Y=-512, and the diving it takes to get there.
+'''
+
+[[dependencies.fts_deepwaters]]
+    modId = "neoforge"
+    type = "required"
+    versionRange = "[21.1.0,21.2)"
+    ordering = "NONE"
+    side = "BOTH"
+[[dependencies.fts_deepwaters]]
+    modId = "minecraft"
+    type = "required"
+    versionRange = "[1.21.1]"
+    ordering = "NONE"
+    side = "BOTH"
+[[dependencies.fts_deepwaters]]
+    modId = "fts_geology"
+    type = "required"
+    # Reaches into Geology's terrain and rock code: only the version it was built and tested against.
+    versionRange = "[0.12.0-beta.2,0.13)"
+    ordering = "AFTER"
+    side = "BOTH"
+[[dependencies.fts_deepwaters]]
+    modId = "geckolib"
+    type = "required"
+    versionRange = "[4.9,)"
+    ordering = "AFTER"
+    side = "BOTH"

@@ -22,10 +22,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
@@ -48,10 +48,10 @@ public class DivingBell extends Entity implements GeoEntity {
     }
 
     @Override
-    protected void defineSynchedData() {
-        entityData.define(CABLE, 1.0F);
-        entityData.define(ANCHOR_ENTITY, -1);
-        entityData.define(ANCHOR_POS, BlockPos.ZERO);
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        builder.define(CABLE, 1.0F);
+        builder.define(ANCHOR_ENTITY, -1);
+        builder.define(ANCHOR_POS, BlockPos.ZERO);
     }
 
     public void hang(@Nullable Entity ship, BlockPos pier) {
@@ -108,7 +108,7 @@ public class DivingBell extends Entity implements GeoEntity {
     @Override
     protected void positionRider(Entity passenger, MoveFunction move) {
         int i = getPassengers().indexOf(passenger);
-        move.accept(passenger, getX() + (i == 0 ? 0.35 : -0.35), getY() + 0.25 + passenger.getMyRidingOffset(), getZ());
+        move.accept(passenger, getX() + (i == 0 ? 0.35 : -0.35), getY() + 0.25 + (passenger instanceof net.minecraft.world.entity.player.Player ? -0.35 : 0.0), getZ());
     }
 
     @Override

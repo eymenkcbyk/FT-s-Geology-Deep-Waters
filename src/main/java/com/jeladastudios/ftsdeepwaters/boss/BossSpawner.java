@@ -16,7 +16,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.event.TickEvent;
 
 /**
  * Where and when the mythic creatures come. Every ten seconds each player in the sea is weighed against each one's
@@ -33,8 +32,8 @@ public final class BossSpawner {
         p.getPersistentData().putLong(NOISE, p.level().getGameTime());
     }
 
-    public static void tick(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer p) || p.tickCount % 200 != 0) return;
+    public static void tick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % 200 != 0) return;
         if (!Config.BOSSES.get() || p.isCreative() || p.isSpectator()) return;
         ServerLevel level = p.serverLevel();
         long now = level.getGameTime();
@@ -95,7 +94,7 @@ public final class BossSpawner {
             SeaCreature c = type.create(level);
             if (c == null) return false;
             c.moveTo(x + 0.5, y, z + 0.5, r.nextFloat() * 360, 0);
-            c.finalizeSpawn(level, level.getCurrentDifficultyAt(c.blockPosition()), MobSpawnType.EVENT, null, null);
+            c.finalizeSpawn(level, level.getCurrentDifficultyAt(c.blockPosition()), MobSpawnType.EVENT, null);
             level.addFreshEntity(c);
             return true;
         }
@@ -121,7 +120,7 @@ public final class BossSpawner {
             if (c == null) return false;
             float yaw = (float) (Mth.atan2(waker.getZ() - z, waker.getX() - x) * (180 / Math.PI)) - 90.0F;
             c.moveTo(x + 0.5, y, z + 0.5, yaw, 0);
-            c.finalizeSpawn(level, level.getCurrentDifficultyAt(c.blockPosition()), MobSpawnType.STRUCTURE, null, null);
+            c.finalizeSpawn(level, level.getCurrentDifficultyAt(c.blockPosition()), MobSpawnType.STRUCTURE, null);
             c.setTarget(waker);
             level.addFreshEntity(c);
             return true;

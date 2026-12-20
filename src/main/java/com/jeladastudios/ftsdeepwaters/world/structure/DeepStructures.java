@@ -21,8 +21,8 @@ import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 /**
  * The lighthouse and the guarded cave as structures, so that /locate finds them. Where one may stand is judged from
@@ -33,17 +33,17 @@ public final class DeepStructures {
     public static final DeferredRegister<StructureType<?>> TYPES = DeferredRegister.create(Registries.STRUCTURE_TYPE, FtsDeepWaters.ID);
     public static final DeferredRegister<StructurePieceType> PIECES = DeferredRegister.create(Registries.STRUCTURE_PIECE, FtsDeepWaters.ID);
 
-    public static final RegistryObject<StructureType<Site>> LIGHTHOUSE = TYPES.register("lighthouse", () -> () -> Site.LIGHTHOUSE_CODEC);
-    public static final RegistryObject<StructureType<Site>> GUARDED_CAVE = TYPES.register("guarded_cave", () -> () -> Site.CAVE_CODEC);
-    public static final RegistryObject<StructurePieceType> PIECE = PIECES.register("site", () -> (StructurePieceType.ContextlessType) SitePiece::new);
+    public static final DeferredHolder<StructureType<?>, StructureType<Site>> LIGHTHOUSE = TYPES.register("lighthouse", () -> () -> Site.LIGHTHOUSE_CODEC);
+    public static final DeferredHolder<StructureType<?>, StructureType<Site>> GUARDED_CAVE = TYPES.register("guarded_cave", () -> () -> Site.CAVE_CODEC);
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> PIECE = PIECES.register("site", () -> (StructurePieceType.ContextlessType) SitePiece::new);
 
     private DeepStructures() {
     }
 
     /** One kind of site: which build it is and how a column is judged for it. */
     public static final class Site extends Structure {
-        static final Codec<Site> LIGHTHOUSE_CODEC = simpleCodec(s -> new Site(s, "lighthouse"));
-        static final Codec<Site> CAVE_CODEC = simpleCodec(s -> new Site(s, "guarded_cave"));
+        static final com.mojang.serialization.MapCodec<Site> LIGHTHOUSE_CODEC = simpleCodec(s -> new Site(s, "lighthouse"));
+        static final com.mojang.serialization.MapCodec<Site> CAVE_CODEC = simpleCodec(s -> new Site(s, "guarded_cave"));
         private final String kind;
 
         Site(StructureSettings settings, String kind) {

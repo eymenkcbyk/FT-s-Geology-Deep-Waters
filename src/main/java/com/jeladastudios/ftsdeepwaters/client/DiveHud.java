@@ -16,18 +16,17 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraftforge.client.gui.overlay.ForgeGui;
 
 /** The diver's instruments on the screen, and the frame of the mask round the view. */
 public final class DiveHud {
-    private static final ResourceLocation MASK = new ResourceLocation(FtsDeepWaters.ID, "textures/misc/mask_overlay.png");
+    private static final ResourceLocation MASK = ResourceLocation.fromNamespaceAndPath(FtsDeepWaters.ID, "textures/misc/mask_overlay.png");
     private static final int PANEL = 0xB0101820, EDGE = 0xFF2E4A5C, TEXT = 0xFFD8E6EE, DIM = 0xFF7E97A6;
     private static final int GOOD = 0xFF6BD18A, WARN = 0xFFF0C24B, BAD = 0xFFF0605A, CYAN = 0xFF63C7F2;
 
     private DiveHud() {
     }
 
-    public static void mask(ForgeGui gui, GuiGraphics g, float partialTick, int width, int height) {
+    public static void mask(Object gui, GuiGraphics g, float partialTick, int width, int height) {
         LocalPlayer p = Minecraft.getInstance().player;
         if (p == null || !Minecraft.getInstance().options.getCameraType().isFirstPerson()) return;
         if (!(p.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof MaskItem) || !p.isEyeInFluid(FluidTags.WATER)) return;
@@ -44,7 +43,7 @@ public final class DiveHud {
         com.mojang.blaze3d.systems.RenderSystem.enableDepthTest();
     }
 
-    public static void instruments(ForgeGui gui, GuiGraphics g, float partialTick, int width, int height) {
+    public static void instruments(Object gui, GuiGraphics g, float partialTick, int width, int height) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer p = mc.player;
         if (p == null || mc.options.hideGui) return;

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "fts_deepwaters:fish_steak"
+  },
+  "result": {
+    "id": "fts_deepwaters:cooked_fish_steak"
+  },
+  "experience": 0.35,
+  "cookingtime": 600
+}

@@ -3,8 +3,8 @@ package com.jeladastudios.ftsdeepwaters.compat;
 import com.jeladastudios.ftsdeepwaters.Config;
 import com.jeladastudios.ftsdeepwaters.FtsDeepWaters;
 import com.jeladastudios.ftsdeepwaters.world.DeepWorld;
-import net.minecraftforge.event.server.ServerStartedEvent;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.fml.ModList;
 
 /**
  * Flowing Fluids makes water finite. Its oceans are meant to stay full: water that leaves an ocean is mostly put back,

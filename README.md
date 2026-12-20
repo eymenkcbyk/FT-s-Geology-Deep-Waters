@@ -6,7 +6,7 @@ An addon for **FT's Geology** that takes its sea down to its real depth.
 The ocean floor falls from the continental shelf to abyssal plains near 4,000 m and into trenches past 6,000 m, and
 getting there takes the gear and the care that real diving does.
 
-Minecraft 1.20.1, Forge 47.x.
+Minecraft 1.21.1, NeoForge 21.1.x. (The Forge 1.20.1 version is on the `main` branch.)
 
 ## What it adds
 
@@ -34,10 +34,10 @@ Find the new places with `/locate structure fts_deepwaters:lighthouse` and `/loc
 
 | Mod | Version | |
 |---|---|---|
-| Minecraft Forge | 47.x for 1.20.1 | required |
-| FT's Geology | 0.11.4 to 0.12.x | required |
-| GeckoLib | 4.8 or newer | required |
-| Oculus with any shader pack | | optional, supported |
+| NeoForge | 21.1.x for 1.21.1 | required |
+| FT's Geology | 0.12.0-beta.2 or newer 0.12.x, for NeoForge 1.21.1 | required |
+| GeckoLib | 4.9 or newer, for NeoForge 1.21.1 | required |
+| Iris with any shader pack | | optional, not yet tested on 1.21.1 |
 | Flowing Fluids | | optional, supported |
 | Immersive Aircraft, Small Ships | | optional, parts and the diving bell work with them |
 
@@ -52,12 +52,11 @@ turned off, and the gear it asks for and the length of decompression stops can b
 
 ## Building
 
-You need Java 17. FT's Geology and GeckoLib are not on a public Maven repository the build can reach, so put their jars
-in `libs/` before building:
+You need Java 21. GeckoLib comes from its own Maven repository; FT's Geology is not on one the build can reach, so put
+its jar in `libs/` before building:
 
 ```
-libs/ftsgeology-B0121.jar     FT's Geology 0.12.0-beta.1
-libs/geckolib-4.8.4.jar       GeckoLib for Forge 1.20.1
+libs/fts-geology-1.21.1-neoforge-0.12.0-beta.2.jar
 ```
 
 Then:
@@ -66,7 +65,7 @@ Then:
 ./gradlew build
 ```
 
-The mod is written to `build/libs/fts-deepwaters-1.20.1-<version>.jar`. `./gradlew runClient` starts a development
+The mod is written to `build/libs/fts-deepwaters-neoforge-1.21.1-<version>.jar`. `./gradlew runClient` starts a development
 client.
 
 ## License

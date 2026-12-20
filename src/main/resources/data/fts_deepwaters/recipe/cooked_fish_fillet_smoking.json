@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "fts_deepwaters:fish_fillet"
+  },
+  "result": {
+    "id": "fts_deepwaters:cooked_fish_fillet"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}

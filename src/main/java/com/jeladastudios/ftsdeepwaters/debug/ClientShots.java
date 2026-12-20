@@ -23,7 +23,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraftforge.event.TickEvent;
 
 /**
  * A run of scenes for checking the look of the mod by eye, when the environment has DEEPWATERS_SHOTS set to a folder:
@@ -45,14 +44,14 @@ public final class ClientShots {
     }
 
     public static void register() {
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(ClientShots::onClientTick);
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(Cinema::onRenderTick);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ClientShots::onClientTick);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Cinema::onRenderTick);
     }
 
-    public static void onClientTick(TickEvent.ClientTickEvent event) {
+    public static void onClientTick(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
         String dir = System.getenv("DEEPWATERS_SHOTS");
         Minecraft mc = Minecraft.getInstance();
-        if (dir == null || event.phase != TickEvent.Phase.END) return;
+        if (dir == null) return;
         // A world from a data pack's preset asks before it loads; the run answers "load without a backup".
         if (mc.screen != null) {
             for (var child : mc.screen.children()) {
@@ -532,7 +531,7 @@ public final class ClientShots {
                 var b = ModEntities.BY_ID.get(id).get().create(p.serverLevel());
                 int bossFloor = p.serverLevel().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, at.getX(), (int) (at.getZ() + ahead));
                 b.moveTo(at.getX() + 0.5, Math.max(y + bossDy, bossFloor + 0.1), at.getZ() + 0.5 + ahead, 180, 0);
-                b.finalizeSpawn(p.serverLevel(), p.serverLevel().getCurrentDifficultyAt(b.blockPosition()), net.minecraft.world.entity.MobSpawnType.COMMAND, null, null);
+                b.finalizeSpawn(p.serverLevel(), p.serverLevel().getCurrentDifficultyAt(b.blockPosition()), net.minecraft.world.entity.MobSpawnType.COMMAND, null);
                 p.serverLevel().addFreshEntity(b);
             });
             target = new net.minecraft.world.phys.Vec3(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
@@ -605,6 +604,8 @@ public final class ClientShots {
         if (onlyShots != null && onlyShots.contains("g_")) {
             SCENES.add(new Scene("g_compressor", 70, () -> {
                 Minecraft.getInstance().options.hideGui = false;
+                // Stand by it first: a menu opened from afar is closed on the next tick, as a player walking away closes it.
+                at(stage, 0, 0, 30);
                 server(p -> {
                     BlockPos at = stage.below().south(2);
                     if (p.serverLevel().getBlockEntity(at) instanceof com.jeladastudios.ftsdeepwaters.block.CompressorBlockEntity be) {
@@ -612,12 +613,13 @@ public final class ClientShots {
                         ScubaSetItem.fill(set, Gas.AIR, 0);
                         be.items.setItem(0, set);
                         be.items.setItem(1, new ItemStack(net.minecraft.world.item.Items.COAL, 5));
-                        net.minecraftforge.network.NetworkHooks.openScreen(p, be, at);
-                    }
+                        var opened = p.openMenu(be, at);
+                        com.jeladastudios.ftsdeepwaters.FtsDeepWaters.LOG.info("SHOT compressor menu opened {} -> {}", opened, p.containerMenu);
+                    } else com.jeladastudios.ftsdeepwaters.FtsDeepWaters.LOG.info("SHOT no compressor at {}: {}", at, p.serverLevel().getBlockState(at));
                 });
-                at(stage, 0, 0, 30);
                 camera(CameraType.FIRST_PERSON);
-            }, null));
+            }, () -> com.jeladastudios.ftsdeepwaters.FtsDeepWaters.LOG.info("SHOT screen {} menu {}", Minecraft.getInstance().screen,
+                    Minecraft.getInstance().player.containerMenu)));
         }
         SCENES.add(new Scene("01_gear_front", 120, () -> {
             at(stage, 0, 180, 5);

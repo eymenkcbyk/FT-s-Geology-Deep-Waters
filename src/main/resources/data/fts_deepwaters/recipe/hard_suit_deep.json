@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "fts_deepwaters:hard_suit"
+    },
+    {
+      "item": "fts_deepwaters:deep_pressure_plate"
+    },
+    {
+      "item": "fts_deepwaters:deep_pressure_plate"
+    }
+  ],
+  "result": {
+    "id": "fts_deepwaters:hard_suit",
+    "components": {
+      "minecraft:custom_data": {
+        "Deep": true
+      }
+    }
+  }
+}

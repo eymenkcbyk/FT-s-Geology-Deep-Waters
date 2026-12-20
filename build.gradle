@@ -1,67 +1,59 @@
 plugins {
-    id 'java'
-    id 'eclipse'
-    id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
-    id 'org.spongepowered.mixin' version '0.7-SNAPSHOT'
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
 }
 
 version = project.mod_version
 group = 'com.jeladastudios'
-base { archivesName = "fts-deepwaters-${project.minecraft_version}" }
+base { archivesName = "fts-deepwaters-neoforge-${project.minecraft_version}" }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
-
-minecraft {
-    mappings channel: 'official', version: '1.20.1'
-    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
-    runs {
-        configureEach {
-            workingDirectory project.file('run')
-            property 'forge.logging.console.level', 'info'
-            property 'mixin.env.remapRefMap', 'true'
-            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
-            mods { fts_deepwaters { source sourceSets.main } }
-        }
-        client { if (System.getenv('DEEPWATERS_SHOTS')) args '--quickPlaySingleplayer', System.getenv('DEEPWATERS_SHOTS_WORLD') ?: 'shots', '--width', System.getenv('DEEPWATERS_SHOTS_W') ?: '1280', '--height', System.getenv('DEEPWATERS_SHOTS_H') ?: '720' }
-        server { args '--nogui' }
-    }
-}
-
-mixin {
-    add sourceSets.main, 'fts_deepwaters.refmap.json'
-    config 'fts_deepwaters.mixins.json'
-}
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 repositories {
     mavenCentral()
+    maven { name = 'GeckoLib'; url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
     // The pack's own jars, only to compile against (never shipped)
     flatDir { dirs 'libs', 'libs/test' }
 }
 
+neoForge {
+    version = project.neo_version
+    accessTransformers = files('src/main/resources/META-INF/accesstransformer.cfg')
+    runs {
+        configureEach {
+            gameDirectory = project.file('run-neo')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'fts_deepwaters'
+            logLevel = org.slf4j.event.Level.INFO
+        }
+        client {
+            client()
+            if (System.getenv('DEEPWATERS_SHOTS')) programArguments.addAll('--quickPlaySingleplayer', System.getenv('DEEPWATERS_SHOTS_WORLD') ?: 'shots',
+                    '--width', System.getenv('DEEPWATERS_SHOTS_W') ?: '1280', '--height', System.getenv('DEEPWATERS_SHOTS_H') ?: '720')
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+    mods {
+        fts_deepwaters { sourceSet sourceSets.main }
+    }
+}
+
 dependencies {
-    minecraft 'net.minecraftforge:forge:1.20.1-47.4.23'
-    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
-
-    implementation fg.deobf('blank:ftsgeology:B0121')
-    implementation fg.deobf('blank:geckolib:4.8.4')
-    // Shader testing in the dev client only (gradle -PwithShaders): never part of the built jar.
-    // A check against Thin Air in the dev client only (gradle -PwithThinAir): never part of the built jar.
-    if (project.hasProperty('withThinAir')) {
-        runtimeOnly fg.deobf('blank:thinair:8.1.7')
-        runtimeOnly fg.deobf('blank:puzzleslib:8.1.33')
-        runtimeOnly fg.deobf('blank:puzzlesaccessapi:20.1.1')
-    }
-    if (project.hasProperty('withShaders')) {
-        runtimeOnly fg.deobf('blank:embeddium:0.3.31')
-        runtimeOnly fg.deobf('blank:oculus:1.8.0')
-    }
+    implementation 'blank:fts-geology-1.21.1-neoforge:0.12.0-beta.2'
+    implementation "software.bernie.geckolib:geckolib-neoforge-${project.minecraft_version}:${project.geckolib_version}"
 }
 
-processResources {
-    inputs.property 'version', project.version
-    inputs.property 'repo_url', project.repo_url
-    filesMatching('META-INF/mods.toml') { expand 'version': project.version, 'repo_url': project.repo_url }
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var props = [version: project.version, repo_url: project.repo_url]
+    inputs.properties props
+    expand props
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
 }
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
 
 // A release must not go out pointing at the placeholder repository.
 tasks.register('checkRelease') {
@@ -73,12 +65,11 @@ tasks.register('checkRelease') {
 tasks.named('jar') {
     manifest {
         attributes 'Specification-Title': "FT's Geology: Deep Waters", 'Implementation-Title': "FT's Geology: Deep Waters",
-                'Implementation-Version': project.version, 'MixinConfigs': 'fts_deepwaters.mixins.json'
+                'Implementation-Version': project.version
     }
     // The GPL travels with every copy.
     from('LICENSE') { rename { 'LICENSE_fts_deepwaters' } }
     // The probes and screenshot harness are for development runs only.
     exclude 'com/jeladastudios/ftsdeepwaters/debug/**'
-    finalizedBy 'reobfJar'
 }
-tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.compilerArgs += ['-Xmaxerrs', '3000'] }

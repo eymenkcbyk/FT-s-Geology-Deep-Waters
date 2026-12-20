@@ -14,8 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 /**
  * Teaching the player the way down: the handbook on first joining, the warning in a world whose sea is not deep, and
@@ -52,22 +51,17 @@ public final class Progress {
     /** A written book whose pages are translated on the reader's own client. */
     public static ItemStack handbook() {
         ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
-        CompoundTag tag = book.getOrCreateTag();
-        tag.putString("title", "Dalgıç El Kitabı");
-        tag.putString("author", "FT's Deep Waters");
-        tag.putBoolean("resolved", true);
-        ListTag pages = new ListTag();
-        for (int i = 1; i <= PAGES; i++) pages.add(StringTag.valueOf("{\"translate\":\"guide.fts_deepwaters.p" + i + "\"}"));
-        tag.put("pages", pages);
-        CompoundTag display = new CompoundTag();
-        display.putString("Name", "{\"translate\":\"guide.fts_deepwaters.title\",\"italic\":false}");
-        tag.put("display", display);
+        java.util.List<net.minecraft.server.network.Filterable<Component>> pages = new java.util.ArrayList<>();
+        for (int i = 1; i <= PAGES; i++) pages.add(net.minecraft.server.network.Filterable.passThrough(Component.translatable("guide.fts_deepwaters.p" + i)));
+        book.set(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT, new net.minecraft.world.item.component.WrittenBookContent(
+                net.minecraft.server.network.Filterable.passThrough("Dalgıç El Kitabı"), "FT's Deep Waters", 0, pages, true));
+        book.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, Component.translatable("guide.fts_deepwaters.title").withStyle(s -> s.withItalic(false)));
         return book;
     }
 
     /** Depth advancements: body depth for the diver's own milestones, the map's metres for the zones of the sea. */
-    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer p) || p.tickCount % 40 != 0 || p.isSpectator()) return;
+    public static void onPlayerTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % 40 != 0 || p.isSpectator()) return;
         if (!p.isInWater() && !(p.getVehicle() != null && p.getVehicle().isInWater())) return;
         if (!Pressure.deep(p.level())) return;
         double map = Pressure.depthAt(p.level(), p.getEyePosition());
@@ -89,7 +83,7 @@ public final class Progress {
     }
 
     public static void award(ServerPlayer p, String path) {
-        Advancement a = p.server.getAdvancements().getAdvancement(new ResourceLocation(FtsDeepWaters.ID, path));
+        net.minecraft.advancements.AdvancementHolder a = p.server.getAdvancements().get(ResourceLocation.fromNamespaceAndPath(FtsDeepWaters.ID, path));
         if (a == null) return;
         var progress = p.getAdvancements().getOrStartProgress(a);
         if (progress.isDone()) return;

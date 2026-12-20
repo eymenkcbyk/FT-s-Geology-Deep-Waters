@@ -141,7 +141,7 @@ public abstract class Wreck extends Feature<NoneFeatureConfiguration> {
                     Direction facing = Direction.from2DDataValue(r.nextInt(4));
                     level.setBlock(p, Blocks.CHEST.defaultBlockState().setValue(net.minecraft.world.level.block.ChestBlock.FACING, facing)
                             .setValue(net.minecraft.world.level.block.ChestBlock.WATERLOGGED, true), 2);
-                    RandomizableContainerBlockEntity.setLootTable(level, r, p, loot);
+                    net.minecraft.world.RandomizableContainer.setBlockEntityLootTable(level, r, p, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, loot));
                 });
             }
         };
@@ -181,7 +181,7 @@ public abstract class Wreck extends Feature<NoneFeatureConfiguration> {
             BlockState put = was.is(Blocks.GRAVEL) ? Blocks.SUSPICIOUS_GRAVEL.defaultBlockState() : Blocks.SUSPICIOUS_SAND.defaultBlockState();
             level.setBlock(p, put, 2);
             BlockEntity be = level.getBlockEntity(p);
-            if (be instanceof BrushableBlockEntity b) b.setLootTable(loot, r.nextLong());
+            if (be instanceof BrushableBlockEntity b) b.setLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, loot), r.nextLong());
         }
     }
 

@@ -22,7 +22,7 @@ public final class CreatureRenderer extends GeoEntityRenderer<SeaCreature> {
     private final CreatureData data;
 
     public CreatureRenderer(EntityRendererProvider.Context context, CreatureData data) {
-        super(context, new DefaultedEntityGeoModel<>(new ResourceLocation(FtsDeepWaters.ID, data.id)));
+        super(context, new DefaultedEntityGeoModel<>(ResourceLocation.fromNamespaceAndPath(FtsDeepWaters.ID, data.id)));
         this.data = data;
         this.shadowRadius = data.walker() || data.sessile() ? data.width * 0.45F : data.width * 0.3F;
         if (data.glow) addRenderLayer(new AutoGlowingGeoLayer<>(this));

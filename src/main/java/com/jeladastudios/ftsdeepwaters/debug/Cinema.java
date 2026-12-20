@@ -27,7 +27,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraftforge.event.TickEvent;
 import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL30;
@@ -103,8 +102,8 @@ final class Cinema {
 
     // ------------------------------------------------------------------ recording
 
-    static void onRenderTick(TickEvent.RenderTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || ffmpeg == null) return;
+    static void onRenderTick(net.neoforged.neoforge.client.event.RenderFrameEvent.Post event) {
+        if (ffmpeg == null) return;
         int due = (int) Math.floor((System.nanoTime() - began) / 1e9 * FPS) + 1;
         if (due <= written) return;
         var target = Minecraft.getInstance().getMainRenderTarget();

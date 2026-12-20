@@ -1,12 +1,19 @@
 package com.jeladastudios.ftsdeepwaters.sonar;
 
-import java.util.function.Supplier;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-public record SideScanPacket(byte[] image) {
+public record SideScanPacket(byte[] image) implements CustomPacketPayload {
+    public static final Type<SideScanPacket> TYPE = com.jeladastudios.ftsdeepwaters.net.Net.type("side_scan_packet");
+    public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, SideScanPacket> CODEC =
+            com.jeladastudios.ftsdeepwaters.net.Net.codec(SideScanPacket::encode, SideScanPacket::decode);
+
+    @Override
+    public Type<SideScanPacket> type() {
+        return TYPE;
+    }
+
     public void encode(FriendlyByteBuf b) {
         b.writeByteArray(image);
     }
@@ -15,7 +22,7 @@ public record SideScanPacket(byte[] image) {
         return new SideScanPacket(b.readByteArray(SideScan.ACROSS * SideScan.ALONG));
     }
 
-    public void handle(Supplier<NetworkEvent.Context> context) {
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.jeladastudios.ftsdeepwaters.client.SonarHud.sideScan(image));
+    public void handle(IPayloadContext context) {
+        com.jeladastudios.ftsdeepwaters.client.SonarHud.sideScan(image);
     }
 }

@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    "AXA",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "item": "fts_deepwaters:pressure_plate"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "A": {
+      "item": "minecraft:piston"
+    },
+    "X": {
+      "item": "fts_deepwaters:explorer_submarine"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "fts_deepwaters:work_submarine"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "immersive_aircraft"
+      }
+    }
+  ]
+}

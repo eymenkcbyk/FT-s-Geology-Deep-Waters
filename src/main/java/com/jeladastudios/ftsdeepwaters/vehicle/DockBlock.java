@@ -13,6 +13,13 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** A submarine pen's charging post: Forge Energy from cables or its own fuel generator, passed to any submarine beside it, which it also repairs. */
 public final class DockBlock extends BaseEntityBlock {
+    public static final com.mojang.serialization.MapCodec<DockBlock> CODEC = simpleCodec(DockBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
+        return CODEC;
+    }
+
     public DockBlock(Properties properties) {
         super(properties);
     }
@@ -23,8 +30,8 @@ public final class DockBlock extends BaseEntityBlock {
     }
 
     @Override
-    public net.minecraft.world.InteractionResult use(BlockState state, Level level, BlockPos pos, net.minecraft.world.entity.player.Player player,
-                                                     net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
+    protected net.minecraft.world.InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, net.minecraft.world.entity.player.Player player, net.minecraft.world.phys.BlockHitResult hit) {
+        net.minecraft.world.InteractionHand hand = net.minecraft.world.InteractionHand.MAIN_HAND;
         if (!(level.getBlockEntity(pos) instanceof DockBlockEntity be)) return net.minecraft.world.InteractionResult.PASS;
         if (!level.isClientSide) be.interact(player, hand);
         return net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide);

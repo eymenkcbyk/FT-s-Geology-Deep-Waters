@@ -4,7 +4,7 @@ import com.jeladastudios.ftsdeepwaters.registry.ModParticles;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 
 /** The sprite sheets of the particles, kept so the spawner can make particles that carry more than a type can. */
 public final class Sprites {

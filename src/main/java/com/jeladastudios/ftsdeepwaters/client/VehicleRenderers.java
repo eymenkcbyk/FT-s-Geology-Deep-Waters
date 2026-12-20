@@ -24,7 +24,7 @@ public final class VehicleRenderers {
     /** A submarine: its brass and glass, its lamps glowing when lit. */
     public static final class SubmarineRenderer extends GeoEntityRenderer<Submarine> {
         public SubmarineRenderer(EntityRendererProvider.Context ctx, String id) {
-            super(ctx, new DefaultedEntityGeoModel<>(new ResourceLocation(FtsDeepWaters.ID, id)));
+            super(ctx, new DefaultedEntityGeoModel<>(ResourceLocation.fromNamespaceAndPath(FtsDeepWaters.ID, id)));
             addRenderLayer(new AutoGlowingGeoLayer<>(this));
             this.shadowRadius = 1.0F;
         }
@@ -54,7 +54,7 @@ public final class VehicleRenderers {
     /** A diving bell, and its cable up to the ship or the quay. */
     public static final class BellRenderer extends GeoEntityRenderer<DivingBell> {
         public BellRenderer(EntityRendererProvider.Context ctx) {
-            super(ctx, new DefaultedEntityGeoModel<>(new ResourceLocation(FtsDeepWaters.ID, "diving_bell")));
+            super(ctx, new DefaultedEntityGeoModel<>(ResourceLocation.fromNamespaceAndPath(FtsDeepWaters.ID, "diving_bell")));
             this.shadowRadius = 0.8F;
         }
 
@@ -67,8 +67,8 @@ public final class VehicleRenderers {
             Matrix4f m = pose.last().pose();
             float y0 = bell.getBbHeight();
             var normal = top.subtract(0, y0, 0).normalize();
-            lines.vertex(m, 0, y0, 0).color(40, 34, 28, 255).normal(pose.last().normal(), (float) normal.x, (float) normal.y, (float) normal.z).endVertex();
-            lines.vertex(m, (float) top.x, (float) top.y, (float) top.z).color(40, 34, 28, 255).normal(pose.last().normal(), (float) normal.x, (float) normal.y, (float) normal.z).endVertex();
+            lines.addVertex(m, 0, y0, 0).setColor(40, 34, 28, 255).setNormal(pose.last(), (float) normal.x, (float) normal.y, (float) normal.z);
+            lines.addVertex(m, (float) top.x, (float) top.y, (float) top.z).setColor(40, 34, 28, 255).setNormal(pose.last(), (float) normal.x, (float) normal.y, (float) normal.z);
         }
 
         @Override

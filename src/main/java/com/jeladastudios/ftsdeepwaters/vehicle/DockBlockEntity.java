@@ -16,12 +16,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.common.ForgeHooks;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.energy.EnergyStorage;
-import net.minecraftforge.items.wrapper.InvWrapper;
+import net.neoforged.neoforge.common.CommonHooks;
+import net.neoforged.neoforge.energy.EnergyStorage;
+import net.neoforged.neoforge.items.wrapper.InvWrapper;
 
 /**
  * A submarine pen's charging post. Charges and repairs any submarine within three blocks. Takes Forge Energy from
@@ -31,11 +28,10 @@ public final class DockBlockEntity extends BlockEntity {
     /** Forge Energy a tick the generator makes while it burns. */
     private static final int GENERATOR = 60;
     private final Storage energy = new Storage();
-    private final LazyOptional<EnergyStorage> cap = LazyOptional.of(() -> energy);
     public final SimpleContainer fuel = new SimpleContainer(1) {
         @Override
         public boolean canPlaceItem(int slot, ItemStack stack) {
-            return ForgeHooks.getBurnTime(stack, null) > 0;
+            return stack.getBurnTime(null) > 0;
         }
 
         @Override
@@ -44,7 +40,7 @@ public final class DockBlockEntity extends BlockEntity {
             DockBlockEntity.this.setChanged();
         }
     };
-    private final LazyOptional<InvWrapper> items = LazyOptional.of(() -> new InvWrapper(fuel));
+    private final InvWrapper itemHandler = new InvWrapper(fuel);
     private int burn;
 
     private static final class Storage extends EnergyStorage {
@@ -68,7 +64,7 @@ public final class DockBlockEntity extends BlockEntity {
             if (level.getGameTime() % 40 == 0) level.playSound(null, pos, SoundEvents.FURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 0.5F, 0.8F);
         } else if (be.energy.getEnergyStored() < be.energy.getMaxEnergyStored() - GENERATOR * 200) {
             ItemStack f = be.fuel.getItem(0);
-            int t = ForgeHooks.getBurnTime(f, null);
+            int t = f.getBurnTime(null);
             if (t > 0) {
                 be.burn = t;
                 ItemStack rest = f.getCraftingRemainingItem();
@@ -94,11 +90,11 @@ public final class DockBlockEntity extends BlockEntity {
     /** Fuel goes in by hand; an empty hand reads the post's charge and fuel. */
     public void interact(Player player, net.minecraft.world.InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
-        if (ForgeHooks.getBurnTime(held, null) > 0) {
+        if (held.getBurnTime(null) > 0) {
             ItemStack slot = fuel.getItem(0);
             if (slot.isEmpty()) {
                 fuel.setItem(0, held.split(held.getCount()));
-            } else if (ItemStack.isSameItemSameTags(slot, held)) {
+            } else if (ItemStack.isSameItemSameComponents(slot, held)) {
                 int move = Math.min(held.getCount(), slot.getMaxStackSize() - slot.getCount());
                 slot.grow(move);
                 held.shrink(move);
@@ -116,32 +112,28 @@ public final class DockBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
-        tag.put("Energy", energy.serializeNBT());
+    protected void saveAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put("Energy", energy.serializeNBT(registries));
         tag.putInt("Burn", burn);
-        if (!fuel.getItem(0).isEmpty()) tag.put("Fuel", fuel.getItem(0).save(new CompoundTag()));
+        if (!fuel.getItem(0).isEmpty()) tag.put("Fuel", fuel.getItem(0).save(registries));
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
-        if (tag.contains("Energy")) energy.deserializeNBT(tag.get("Energy"));
+    protected void loadAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        if (tag.contains("Energy")) energy.deserializeNBT(registries, tag.get("Energy"));
         burn = tag.getInt("Burn");
-        fuel.setItem(0, tag.contains("Fuel") ? ItemStack.of(tag.getCompound("Fuel")) : ItemStack.EMPTY);
+        fuel.setItem(0, tag.contains("Fuel") ? ItemStack.parseOptional(registries, tag.getCompound("Fuel")) : ItemStack.EMPTY);
     }
 
-    @Override
-    public <T> LazyOptional<T> getCapability(Capability<T> c, @Nullable Direction side) {
-        if (c == ForgeCapabilities.ENERGY) return cap.cast();
-        if (c == ForgeCapabilities.ITEM_HANDLER) return items.cast();
-        return super.getCapability(c, side);
+    /** The energy other mods' cables and generators see; registered in ModBlockEntities. */
+    public EnergyStorage energyStorage() {
+        return energy;
     }
 
-    @Override
-    public void invalidateCaps() {
-        super.invalidateCaps();
-        cap.invalidate();
-        items.invalidate();
+    /** The slots hoppers and pipes see. */
+    public InvWrapper itemHandler() {
+        return itemHandler;
     }
 }

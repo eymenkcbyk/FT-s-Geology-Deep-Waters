@@ -1,11 +1,20 @@
 package com.jeladastudios.ftsdeepwaters.vehicle;
 
-import java.util.function.Supplier;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.network.NetworkEvent;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** A pilot's command that the server carries out: floodlights, the arm, a sonar ping. */
-public record SubKeyPacket(int action) {
+public record SubKeyPacket(int action) implements CustomPacketPayload {
+    public static final Type<SubKeyPacket> TYPE = com.jeladastudios.ftsdeepwaters.net.Net.type("sub_key_packet");
+    public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, SubKeyPacket> CODEC =
+            com.jeladastudios.ftsdeepwaters.net.Net.codec(SubKeyPacket::encode, SubKeyPacket::decode);
+
+    @Override
+    public Type<SubKeyPacket> type() {
+        return TYPE;
+    }
+
     public static final int LIGHTS = 0, ARM = 1, PING = 2, WINCH_UP = 3, WINCH_DOWN = 4, TORPEDO = 5;
 
     public void encode(FriendlyByteBuf b) {
@@ -16,8 +25,8 @@ public record SubKeyPacket(int action) {
         return new SubKeyPacket(b.readVarInt());
     }
 
-    public void handle(Supplier<NetworkEvent.Context> context) {
-        var player = context.get().getSender();
+    public void handle(IPayloadContext context) {
+        var player = (net.minecraft.server.level.ServerPlayer) context.player();
         if (player != null && player.getVehicle() instanceof DivingBell bell) {
             if (action == WINCH_UP) bell.winch(-1);
             if (action == WINCH_DOWN) bell.winch(1);

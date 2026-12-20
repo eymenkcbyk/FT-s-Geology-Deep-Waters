@@ -70,7 +70,7 @@ final class Charybdis implements BossBrain {
             }
         } else if (t < EXPEL) {
             if (t == HOLD) {
-                b.playSound(SoundEvents.GENERIC_EXPLODE, 4.0F, 0.6F);
+                b.playSound(SoundEvents.GENERIC_EXPLODE.value(), 4.0F, 0.6F);
                 BossBrain.burst(b, ParticleTypes.CLOUD, maw, 120, 3, 0.4);
                 b.triggerAnim("action", "attack");
                 for (Entity e : b.level().getEntities(b, new AABB(maw, maw).inflate(12))) {

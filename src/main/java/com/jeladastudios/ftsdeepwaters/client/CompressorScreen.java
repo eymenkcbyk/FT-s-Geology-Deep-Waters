@@ -16,7 +16,7 @@ import net.minecraft.world.entity.player.Inventory;
  * does, and on the right the cylinder's pressure gauge and the engine's charge.
  */
 public final class CompressorScreen extends AbstractContainerScreen<CompressorMenu> {
-    private static final ResourceLocation BG = new ResourceLocation(FtsDeepWaters.ID, "textures/gui/compressor.png");
+    private static final ResourceLocation BG = ResourceLocation.fromNamespaceAndPath(FtsDeepWaters.ID, "textures/gui/compressor.png");
     /** Where the moving parts sit on the background, and their filled sprites at the texture's right. */
     private static final int FLAME_X = 57, FLAME_Y = 37, ARROW_X = 79, ARROW_Y = 34, GAUGE_X = 112, GAUGE_Y = 16, GAUGE_W = 12, GAUGE_H = 54,
             CHARGE_X = 152, CHARGE_Y = 16, CHARGE_W = 8;
@@ -87,7 +87,6 @@ public final class CompressorScreen extends AbstractContainerScreen<CompressorMe
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        renderBackground(g);
         super.render(g, mouseX, mouseY, partialTick);
         int rx = mouseX - leftPos, ry = mouseY - topPos;
         if (rx >= GAUGE_X && rx < GAUGE_X + GAUGE_W && ry >= GAUGE_Y && ry < GAUGE_Y + GAUGE_H) {

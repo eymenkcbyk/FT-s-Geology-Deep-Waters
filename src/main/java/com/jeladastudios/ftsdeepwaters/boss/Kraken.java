@@ -87,7 +87,7 @@ final class Kraken implements BossBrain {
             b.strike(p, (float) b.data().damage * 0.7F);
             BossBrain.pull(p, new Vec3(c.x, p.getY(), c.z), -0.9);
         }
-        b.playSound(SoundEvents.GENERIC_EXPLODE, 2.0F, 0.5F);
+        b.playSound(SoundEvents.GENERIC_EXPLODE.value(), 2.0F, 0.5F);
     }
 
     /** Held at the beak: bitten every second until it lets go or is hurt enough to drop its prey. */

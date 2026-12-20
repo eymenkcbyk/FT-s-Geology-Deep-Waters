@@ -12,7 +12,7 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.common.ForgeHooks;
+import net.neoforged.neoforge.common.CommonHooks;
 
 /** The compressor's screen: the cylinder on the whip, the engine's fuel, and the player's inventory, laid out like a furnace. */
 public final class CompressorMenu extends AbstractContainerMenu {
@@ -40,7 +40,7 @@ public final class CompressorMenu extends AbstractContainerMenu {
         addSlot(new Slot(container, CompressorBlockEntity.FUEL, FUEL_X, FUEL_Y) {
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return ForgeHooks.getBurnTime(stack, null) > 0;
+                return stack.getBurnTime(null) > 0;
             }
         });
         addSlot(new Slot(container, CompressorBlockEntity.CARTRIDGE, CARTRIDGE_X, CARTRIDGE_Y) {
@@ -101,7 +101,7 @@ public final class CompressorMenu extends AbstractContainerMenu {
             if (!moveItemStackTo(stack, 0, 1, false)) return ItemStack.EMPTY;
         } else if (CompressorBlockEntity.isCartridge(stack)) {
             if (!moveItemStackTo(stack, 2, 3, false)) return ItemStack.EMPTY;
-        } else if (ForgeHooks.getBurnTime(stack, null) > 0) {
+        } else if (stack.getBurnTime(null) > 0) {
             if (!moveItemStackTo(stack, 1, 2, false)) return ItemStack.EMPTY;
         } else {
             return ItemStack.EMPTY;

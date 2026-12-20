@@ -6,7 +6,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * The rock under the deep sea, where Geology's lithology has nothing to say: a section through ocean crust, top down.
@@ -21,7 +20,7 @@ import net.minecraftforge.registries.ForgeRegistries;
  *   <li>Layer 3, gabbro, with pods of peridotite and serpentinite low down.</li>
  * </ol>
  */
-final class OceanCrust {
+public final class OceanCrust {
     private static final long SALT = 0x0CEA_C2B5L;
     private static volatile BlockState[] blocks;
 
@@ -82,6 +81,11 @@ final class OceanCrust {
         return SeafloorRelief.unit(seed ^ (long) x * 0x9E3779B97F4A7C15L ^ (long) z * 0xC2B2AE3D27D4EB4FL, which);
     }
 
+    /** The deepest layer's rock, gabbro: what an underground structure is set in where the bedrock would be. */
+    public static BlockState gabbro() {
+        return blocks()[GABBRO];
+    }
+
     private static BlockState[] blocks() {
         BlockState[] b = blocks;
         if (b != null) return b;
@@ -101,7 +105,7 @@ final class OceanCrust {
     }
 
     private static BlockState geology(String name, Block fallback) {
-        Block b = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("fts_geology", name));
+        Block b = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("fts_geology", name));
         return (b == null || b == Blocks.AIR ? fallback : b).defaultBlockState();
     }
 }

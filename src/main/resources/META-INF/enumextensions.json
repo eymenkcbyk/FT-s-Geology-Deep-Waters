@@ -1,0 +1,28 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/world/entity/MobCategory",
+      "name": "FTS_DEEPWATERS_SEA",
+      "constructor": "(Ljava/lang/String;IZZI)V",
+      "parameters": [
+        "fts_deepwaters:sea",
+        12,
+        true,
+        false,
+        128
+      ]
+    },
+    {
+      "enum": "net/minecraft/world/entity/MobCategory",
+      "name": "FTS_DEEPWATERS_SHOAL",
+      "constructor": "(Ljava/lang/String;IZZI)V",
+      "parameters": [
+        "fts_deepwaters:shoal",
+        28,
+        true,
+        false,
+        64
+      ]
+    }
+  ]
+}

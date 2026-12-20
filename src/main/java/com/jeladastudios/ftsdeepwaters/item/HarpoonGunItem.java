@@ -35,7 +35,7 @@ public class HarpoonGunItem extends Item {
             if (player.getAbilities().instabuild) h.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
             level.addFreshEntity(h);
             if (!player.getAbilities().instabuild) ammo.shrink(1);
-            gun.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
+            gun.hurtAndBreak(1, player, net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));
         }
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.CROSSBOW_SHOOT, SoundSource.PLAYERS, 1.0F, 0.6F);
         player.getCooldowns().addCooldown(this, 20);
@@ -49,7 +49,7 @@ public class HarpoonGunItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack s, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
+    public void appendHoverText(ItemStack s, net.minecraft.world.item.Item.TooltipContext context, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatable(getDescriptionId() + ".desc").withStyle(ChatFormatting.GRAY));
     }
 }

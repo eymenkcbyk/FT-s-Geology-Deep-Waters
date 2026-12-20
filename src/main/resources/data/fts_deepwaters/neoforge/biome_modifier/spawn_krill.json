@@ -1,0 +1,18 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": {
+    "type": "neoforge:or",
+    "values": [
+      "#minecraft:is_ocean",
+      [
+        "fts_geology:oceanic_ridge"
+      ]
+    ]
+  },
+  "spawners": {
+    "type": "fts_deepwaters:krill",
+    "weight": 30,
+    "minCount": 20,
+    "maxCount": 40
+  }
+}

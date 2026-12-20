@@ -16,6 +16,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * the cave, once. It is hard to break, and gives nothing when it is.
  */
 public final class KeystoneBlock extends BaseEntityBlock {
+    public static final com.mojang.serialization.MapCodec<KeystoneBlock> CODEC = simpleCodec(KeystoneBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
+        return CODEC;
+    }
+
     public KeystoneBlock(Properties properties) {
         super(properties);
     }

@@ -16,7 +16,7 @@ public class Harpoon extends AbstractArrow {
     }
 
     public Harpoon(Level level, LivingEntity shooter) {
-        super(ModEntities.HARPOON.get(), shooter, level);
+        super(ModEntities.HARPOON.get(), shooter, level, new ItemStack(ModItems.HARPOON.get()), null);
         setBaseDamage(4.5);
     }
 
@@ -32,7 +32,7 @@ public class Harpoon extends AbstractArrow {
     }
 
     @Override
-    protected ItemStack getPickupItem() {
+    protected ItemStack getDefaultPickupItem() {
         return new ItemStack(ModItems.HARPOON.get());
     }
 }

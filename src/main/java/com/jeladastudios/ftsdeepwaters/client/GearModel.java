@@ -19,12 +19,12 @@ import net.minecraft.world.entity.LivingEntity;
  */
 public final class GearModel extends HumanoidModel<LivingEntity> {
     /** Close to the skin: the suit and the fins. */
-    public static final ModelLayerLocation INNER = new ModelLayerLocation(new ResourceLocation(FtsDeepWaters.ID, "gear"), "inner");
+    public static final ModelLayerLocation INNER = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FtsDeepWaters.ID, "gear"), "inner");
     /** Over the suit: the mask and the harness. */
-    public static final ModelLayerLocation OUTER = new ModelLayerLocation(new ResourceLocation(FtsDeepWaters.ID, "gear"), "outer");
+    public static final ModelLayerLocation OUTER = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FtsDeepWaters.ID, "gear"), "outer");
 
     /** The atmospheric diving suit: a whole humanoid of thick cubes with a domed helmet and thrusters. */
-    public static final ModelLayerLocation HARD_SUIT = new ModelLayerLocation(new ResourceLocation(FtsDeepWaters.ID, "gear"), "hard_suit");
+    public static final ModelLayerLocation HARD_SUIT = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(FtsDeepWaters.ID, "gear"), "hard_suit");
 
     final ModelPart mask, snorkel, tank, twin, leftFin, rightFin;
 

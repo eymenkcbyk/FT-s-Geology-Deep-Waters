@@ -22,11 +22,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.util.FakePlayer;
-import net.minecraftforge.common.util.FakePlayerFactory;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /**
  * Each mythic creature against a stand-in player, in a boat, a submarine or the water as its fight wants, far enough
@@ -74,10 +73,10 @@ final class BossProbe {
                 FIGHTS.add(fight(level, id, x, floor + 3, z, "sub"));
             }
         }
-        MinecraftForge.EVENT_BUS.addListener((LivingAttackEvent e) -> {
+        NeoForge.EVENT_BUS.addListener((LivingIncomingDamageEvent e) -> {
             if (e.getSource().getEntity() instanceof BossCreature b) HITS.merge(b.data().id + (e.getEntity() instanceof FakePlayer ? " on player" : " on " + e.getEntity().getType().toShortString()), 1, Integer::sum);
         });
-        MinecraftForge.EVENT_BUS.addListener(BossProbe::tick);
+        NeoForge.EVENT_BUS.addListener(BossProbe::tick);
     }
 
     private static void force(ServerLevel level, int x, int z) {
@@ -93,7 +92,7 @@ final class BossProbe {
         if (how.equals("boat")) {
             Boat b = new Boat(level, x + 0.5, 62.5, z + 0.5);
             level.addFreshEntity(b);
-            p.startRiding(b, true);
+            Mount.ride(p, b);
             shell = b;
         } else if (how.equals("sub")) {
             Submarine sub = ModEntities.SUBMARINE_TYPES.get(SubmarineType.BATHYSCAPHE).get().create(level);
@@ -101,7 +100,7 @@ final class BossProbe {
             sub.inventory.setItem(Submarine.HULL0, new ItemStack(ModItems.DEEP_PRESSURE_PLATE.get()));
             sub.inventory.setItem(Submarine.HULL1, new ItemStack(ModItems.LEVIATHAN_SCALE.get()));
             level.addFreshEntity(sub);
-            p.startRiding(sub, true);
+            Mount.ride(p, sub);
             if (id.equals("trench_crawler")) sub.toggleLamps();
             shell = sub;
         }
@@ -109,14 +108,13 @@ final class BossProbe {
         BossCreature b = (BossCreature) type.create(level);
         double by = id.equals("sea_serpent") ? 60 : id.equals("charybdis") ? 40 : id.equals("kraken") ? 48 : y;
         b.moveTo(x + (id.equals("trench_crawler") ? 8.5 : 14.5), by, z + 0.5, 0, 0);
-        b.finalizeSpawn(level, level.getCurrentDifficultyAt(b.blockPosition()), MobSpawnType.COMMAND, null, null);
+        b.finalizeSpawn(level, level.getCurrentDifficultyAt(b.blockPosition()), MobSpawnType.COMMAND, null);
         level.addFreshEntity(b);
         log("{}: boss at Y {}, prey {} at Y {}", id, f(by), how, f(y));
         return new Fight(id, b, p, shell);
     }
 
-    private static void tick(TickEvent.ServerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
+    private static void tick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
         ticks++;
         for (Fight f : FIGHTS) if (f.player.getVehicle() == null) f.player.baseTick();
         if (ticks % 150 == 0) {
@@ -141,8 +139,8 @@ final class BossProbe {
             log("{}: a plain 10-point blow took {}", f.id, f(plain));
             f.boss.hurt(level.damageSources().playerAttack(f.player), 1e6F);
         }
-        MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent e) -> {
-            if (e.phase != TickEvent.Phase.END || ++ticks < TICKS + 5) return;
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post e) -> {
+            if (++ticks < TICKS + 5) return;
             for (Fight f : FIGHTS) {
                 List<ItemEntity> drops = level.getEntitiesOfClass(ItemEntity.class, new AABB(f.boss.blockPosition()).inflate(12));
                 StringBuilder sb = new StringBuilder();

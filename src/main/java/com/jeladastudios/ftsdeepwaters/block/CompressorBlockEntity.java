@@ -23,12 +23,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.ForgeHooks;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.energy.EnergyStorage;
-import net.minecraftforge.items.wrapper.InvWrapper;
+import net.neoforged.neoforge.common.CommonHooks;
+import net.neoforged.neoforge.energy.EnergyStorage;
+import net.neoforged.neoforge.items.wrapper.InvWrapper;
 
 /**
  * A breathing-gas compressor: a cylinder on the filling whip, a small engine that burns furnace fuel or takes Forge
@@ -47,13 +44,12 @@ public final class CompressorBlockEntity extends BlockEntity implements MenuProv
     private static final double BURN_RATE = 0.5;
 
     private final Battery energy = new Battery();
-    private final LazyOptional<EnergyStorage> energyCap = LazyOptional.of(() -> energy);
     public final SimpleContainer items = new SimpleContainer(3) {
         @Override
         public boolean canPlaceItem(int slot, ItemStack stack) {
             return switch (slot) {
                 case CYLINDER -> accepts(stack, blend());
-                case FUEL -> ForgeHooks.getBurnTime(stack, null) > 0;
+                case FUEL -> stack.getBurnTime(null) > 0;
                 default -> isCartridge(stack);
             };
         }
@@ -69,7 +65,7 @@ public final class CompressorBlockEntity extends BlockEntity implements MenuProv
             CompressorBlockEntity.this.setChanged();
         }
     };
-    private final LazyOptional<InvWrapper> itemCap = LazyOptional.of(() -> new InvWrapper(items));
+    private final InvWrapper itemHandler = new InvWrapper(items);
     private int burn, burnTotal;
     /** Which of {@link Gas#BLENDS} the compressor makes, and bar blended since the last cartridge went in. */
     private int mix;
@@ -173,7 +169,7 @@ public final class CompressorBlockEntity extends BlockEntity implements MenuProv
             be.energy.add(DRAW);
         } else if (wants && be.energy.getEnergyStored() < DRAW) {
             ItemStack fuel = be.items.getItem(FUEL);
-            int t = (int) (ForgeHooks.getBurnTime(fuel, null) * BURN_RATE);
+            int t = (int) (fuel.getBurnTime(null) * BURN_RATE);
             if (t > 0) {
                 be.burn = be.burnTotal = t;
                 ItemStack rest = fuel.getCraftingRemainingItem();
@@ -234,44 +230,40 @@ public final class CompressorBlockEntity extends BlockEntity implements MenuProv
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
-        tag.put("energy", energy.serializeNBT());
+    protected void saveAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put("energy", energy.serializeNBT(registries));
         tag.putInt("burn", burn);
         tag.putInt("burnTotal", burnTotal);
         tag.putInt("mix", mix);
         tag.putDouble("credit", credit);
         net.minecraft.core.NonNullList<ItemStack> list = net.minecraft.core.NonNullList.withSize(3, ItemStack.EMPTY);
         for (int i = 0; i < 3; i++) list.set(i, items.getItem(i));
-        ContainerHelper.saveAllItems(tag, list);
+        ContainerHelper.saveAllItems(tag, list, registries);
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
-        if (tag.contains("energy")) energy.deserializeNBT(tag.get("energy"));
+    protected void loadAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        if (tag.contains("energy")) energy.deserializeNBT(registries, tag.get("energy"));
         burn = tag.getInt("burn");
         burnTotal = tag.getInt("burnTotal");
         mix = tag.getInt("mix");
         credit = tag.getDouble("credit");
         net.minecraft.core.NonNullList<ItemStack> list = net.minecraft.core.NonNullList.withSize(3, ItemStack.EMPTY);
-        ContainerHelper.loadAllItems(tag, list);
+        ContainerHelper.loadAllItems(tag, list, registries);
         for (int i = 0; i < 3; i++) items.setItem(i, list.get(i));
         // Worlds from before the screen kept the cylinder on its own.
-        if (tag.contains("cylinder") && items.getItem(CYLINDER).isEmpty()) items.setItem(CYLINDER, ItemStack.of(tag.getCompound("cylinder")));
+        if (tag.contains("cylinder") && items.getItem(CYLINDER).isEmpty()) items.setItem(CYLINDER, ItemStack.parseOptional(registries, tag.getCompound("cylinder")));
     }
 
-    @Override
-    public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side) {
-        if (cap == ForgeCapabilities.ENERGY) return energyCap.cast();
-        if (cap == ForgeCapabilities.ITEM_HANDLER) return itemCap.cast();
-        return super.getCapability(cap, side);
+    /** The energy other mods' cables and generators see; registered in ModBlockEntities. */
+    public EnergyStorage energyStorage() {
+        return energy;
     }
 
-    @Override
-    public void invalidateCaps() {
-        super.invalidateCaps();
-        energyCap.invalidate();
-        itemCap.invalidate();
+    /** The slots hoppers and pipes see. */
+    public InvWrapper itemHandler() {
+        return itemHandler;
     }
 }

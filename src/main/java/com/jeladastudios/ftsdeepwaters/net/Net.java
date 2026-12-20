@@ -1,37 +1,45 @@
 package com.jeladastudios.ftsdeepwaters.net;
 
 import com.jeladastudios.ftsdeepwaters.FtsDeepWaters;
+import com.jeladastudios.ftsdeepwaters.sonar.SideScanPacket;
+import com.jeladastudios.ftsdeepwaters.vehicle.SubKeyPacket;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkDirection;
-import net.minecraftforge.network.NetworkRegistry;
-import net.minecraftforge.network.PacketDistributor;
-import net.minecraftforge.network.simple.SimpleChannel;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 public final class Net {
     private static final String VERSION = "1";
-    private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(new ResourceLocation(FtsDeepWaters.ID, "main"),
-            () -> VERSION, VERSION::equals, VERSION::equals);
 
     private Net() {
     }
 
-    public static void register() {
-        CHANNEL.messageBuilder(DiveSyncPacket.class, 0, NetworkDirection.PLAY_TO_CLIENT)
-                .encoder(DiveSyncPacket::encode).decoder(DiveSyncPacket::decode).consumerMainThread(DiveSyncPacket::handle).add();
-        CHANNEL.messageBuilder(com.jeladastudios.ftsdeepwaters.sonar.SideScanPacket.class, 1, NetworkDirection.PLAY_TO_CLIENT)
-                .encoder(com.jeladastudios.ftsdeepwaters.sonar.SideScanPacket::encode).decoder(com.jeladastudios.ftsdeepwaters.sonar.SideScanPacket::decode)
-                .consumerMainThread(com.jeladastudios.ftsdeepwaters.sonar.SideScanPacket::handle).add();
-        CHANNEL.messageBuilder(com.jeladastudios.ftsdeepwaters.vehicle.SubKeyPacket.class, 2, NetworkDirection.PLAY_TO_SERVER)
-                .encoder(com.jeladastudios.ftsdeepwaters.vehicle.SubKeyPacket::encode).decoder(com.jeladastudios.ftsdeepwaters.vehicle.SubKeyPacket::decode)
-                .consumerMainThread(com.jeladastudios.ftsdeepwaters.vehicle.SubKeyPacket::handle).add();
+    public static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> type(String name) {
+        return new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath(FtsDeepWaters.ID, name));
     }
 
-    public static void toServer(Object packet) {
-        CHANNEL.sendToServer(packet);
+    /** A codec from a packet's own write method and reading constructor. */
+    public static <T> StreamCodec<RegistryFriendlyByteBuf, T> codec(java.util.function.BiConsumer<T, net.minecraft.network.FriendlyByteBuf> write,
+                                                                    java.util.function.Function<net.minecraft.network.FriendlyByteBuf, T> read) {
+        return StreamCodec.of((b, p) -> write.accept(p, b), read::apply);
     }
 
-    public static void toPlayer(ServerPlayer player, Object packet) {
-        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), packet);
+    public static void register(RegisterPayloadHandlersEvent event) {
+        PayloadRegistrar r = event.registrar(VERSION);
+        r.playToClient(DiveSyncPacket.TYPE, DiveSyncPacket.CODEC, DiveSyncPacket::handle);
+        r.playToClient(SideScanPacket.TYPE, SideScanPacket.CODEC, SideScanPacket::handle);
+        r.playToServer(SubKeyPacket.TYPE, SubKeyPacket.CODEC, SubKeyPacket::handle);
+    }
+
+    public static void toServer(CustomPacketPayload packet) {
+        PacketDistributor.sendToServer(packet);
+    }
+
+    public static void toPlayer(ServerPlayer player, CustomPacketPayload packet) {
+        PacketDistributor.sendToPlayer(player, packet);
     }
 }

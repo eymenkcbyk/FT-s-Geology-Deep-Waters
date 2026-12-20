@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "fts_deepwaters:calamari"
+  },
+  "result": {
+    "id": "fts_deepwaters:cooked_calamari"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}

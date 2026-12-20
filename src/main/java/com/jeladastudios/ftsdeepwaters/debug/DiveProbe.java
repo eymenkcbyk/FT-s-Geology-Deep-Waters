@@ -15,9 +15,8 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraftforge.common.util.FakePlayer;
-import net.minecraftforge.common.util.FakePlayerFactory;
-import net.minecraftforge.event.TickEvent;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
 /** Checks of the diving model: against published no-stop times, then a dive by a stand-in player in the world. */
 final class DiveProbe {
@@ -113,7 +112,7 @@ final class DiveProbe {
         for (int i = 0; i < ticks; i++) {
             p.tickCount++;
             p.baseTick();
-            Diving.onPlayerTick(new TickEvent.PlayerTickEvent(TickEvent.Phase.END, p));
+            Diving.onPlayerTick(new net.neoforged.neoforge.event.tick.PlayerTickEvent.Post(p));
         }
     }
 

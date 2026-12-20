@@ -16,11 +16,9 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.FakePlayer;
-import net.minecraftforge.common.util.FakePlayerFactory;
-import net.minecraftforge.event.TickEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
 /**
  * The submarines' rules, on a server: a hull below its rating strains and gives way; plates raise the rating; a dock
@@ -50,15 +48,14 @@ final class VehicleProbe {
         plated = make(level, SubmarineType.BATHYSCAPHE, spot[0] + 8.5, y, spot[1] + 0.5, true);
         crew = FakePlayerFactory.get(level, new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes("crew".getBytes()), "crew"));
         crew.moveTo(bare.getX(), bare.getY(), bare.getZ());
-        crew.startRiding(bare, true);
+        Mount.ride(crew, bare);
         // A dock by a damaged, empty submarine near the surface.
         BlockPos dockAt = new BlockPos(spot[0] + 20, 63, spot[1]);
         level.setBlockAndUpdate(dockAt, ModBlocks.DOCK.get().defaultBlockState());
         dockPos = dockAt;
         // Cables feed a dock 2000 FE a tick at most: fill it as they would.
-        level.getBlockEntity(dockAt).getCapability(ForgeCapabilities.ENERGY).ifPresent(e -> {
-            for (int i = 0; i < 100; i++) e.receiveEnergy(2000, false);
-        });
+        var e = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.EnergyStorage.BLOCK, dockAt, null);
+        for (int i = 0; e != null && i < 100; i++) e.receiveEnergy(2000, false);
         docked = make(level, SubmarineType.EXPLORER, dockAt.getX() + 1.5, dockAt.getY() - 1.0, dockAt.getZ() + 0.5, false);
         docked.hurt(level.damageSources().generic(), 60);
         dockStartEnergy = docked.energy();
@@ -67,7 +64,7 @@ final class VehicleProbe {
         ScubaSetItem.fill(suit, Gas.AIR, 200);
         suited.setItemSlot(EquipmentSlot.CHEST, suit);
         log("floor Y {}; explorer and bathyscaphe at Y {}; dock at {}", floor, y, dockAt);
-        MinecraftForge.EVENT_BUS.addListener(VehicleProbe::tick);
+        NeoForge.EVENT_BUS.addListener(VehicleProbe::tick);
     }
 
     private static Submarine make(ServerLevel level, SubmarineType kind, double x, double y, double z, boolean plates) {
@@ -82,14 +79,13 @@ final class VehicleProbe {
         return s;
     }
 
-    private static void tick(TickEvent.ServerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
+    private static void tick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
         ticks++;
         // The suit at 350 m, then at 1500 m.
         if (ticks % 20 == 0) {
             suited.moveTo(plated.getX() + 4, ticks < 200 ? 30 : -60, plated.getZ());
             suited.baseTick();
-            suited.getItemBySlot(EquipmentSlot.CHEST).onArmorTick(suited.level(), suited);
+            suited.getItemBySlot(EquipmentSlot.CHEST).inventoryTick(suited.level(), suited, 38, false);
         }
         if (ticks % 40 == 0) {
             log("t={}s explorer: {} depth {} m rating {} hull {}; bathyscaphe depth {} m rating {} hull {}; dock sub energy {} hull {}; suit hurt {}",
@@ -97,7 +93,7 @@ final class VehicleProbe {
                     f(plated.depth()), plated.rating(), f(plated.integrity()), docked.energy(), f(docked.integrity()), suited.getLastDamageSource() == null ? "-" : suited.getLastDamageSource().getMsgId());
         }
         if (ticks % 40 == 0) log("  dock sub at {} (dock {}), alive {}, in water {}, dock energy {}", docked.position(), dockPos, docked.isAlive(), docked.isInWater(),
-                docked.level().getBlockEntity(dockPos) == null ? -1 : docked.level().getBlockEntity(dockPos).getCapability(ForgeCapabilities.ENERGY).map(e -> e.getEnergyStored()).orElse(-2));
+                docked.level().getBlockEntity(dockPos) == null ? -1 : ((com.jeladastudios.ftsdeepwaters.vehicle.DockBlockEntity) docked.level().getBlockEntity(dockPos)).energyStorage().getEnergyStored());
         if (ticks == 200) log("suit at 350 m, last damage: {}", suited.getLastDamageSource() == null ? "none" : suited.getLastDamageSource().getMsgId());
         if (ticks >= 400) {
             log("RESULT explorer imploded: {}, crew left riding: {}, bathyscaphe hull {}, dock charged {} FE and mended to {}", !bare.isAlive(),

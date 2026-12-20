@@ -30,26 +30,26 @@ public final class ScubaSetItem extends GearItem implements Cylinder {
     }
 
     public static double bar(ItemStack stack) {
-        CompoundTag t = stack.getTag();
+        CompoundTag t = ItemData.get(stack);
         return t == null ? 0.0 : t.getDouble("bar");
     }
 
     public static Gas gas(ItemStack stack) {
-        CompoundTag t = stack.getTag();
+        CompoundTag t = ItemData.get(stack);
         return t == null || !t.contains("gas") ? Gas.AIR : Gas.load(t.getCompound("gas"));
     }
 
     public static void fill(ItemStack stack, Gas gas, double bar) {
-        CompoundTag t = stack.getOrCreateTag();
-        t.put("gas", gas.save());
-        t.putDouble("bar", Math.max(0.0, Math.min(WORKING, bar)));
+        ItemData.edit(stack, t -> {
+            t.put("gas", gas.save());
+            t.putDouble("bar", Math.max(0.0, Math.min(WORKING, bar)));
+        });
     }
 
     /** Takes {@code surfaceLitres} of gas, as measured at the surface, out of the cylinder. */
     public static void use(ItemStack stack, double surfaceLitres) {
         if (!(stack.getItem() instanceof Cylinder set)) return;
-        CompoundTag t = stack.getOrCreateTag();
-        t.putDouble("bar", Math.max(0.0, t.getDouble("bar") - surfaceLitres / set.litres()));
+        ItemData.edit(stack, t -> t.putDouble("bar", Math.max(0.0, t.getDouble("bar") - surfaceLitres / set.litres())));
     }
 
     public static ItemStack filled(ItemStack stack, Gas gas) {
@@ -74,8 +74,8 @@ public final class ScubaSetItem extends GearItem implements Cylinder {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
-        super.appendHoverText(stack, level, lines, flag);
+    public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, List<Component> lines, TooltipFlag flag) {
+        super.appendHoverText(stack, context, lines, flag);
         Gas gas = gas(stack);
         double bar = bar(stack);
         lines.add(Component.translatable("tooltip.fts_deepwaters.cylinder", String.format(Locale.ROOT, "%.0f", litres), gas.name(),

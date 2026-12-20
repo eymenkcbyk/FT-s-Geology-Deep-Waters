@@ -38,12 +38,11 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LightBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.NetworkHooks;
 import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
@@ -82,14 +81,14 @@ public class Submarine extends Entity implements GeoEntity, HasCustomInventorySc
     }
 
     @Override
-    protected void defineSynchedData() {
-        entityData.define(ENERGY, 0);
-        entityData.define(INTEGRITY, 100.0F);
-        entityData.define(CO2, 0.0F);
-        entityData.define(LAMPS, false);
-        entityData.define(RATING, 0);
-        entityData.define(CAPACITY, 0);
-        entityData.define(DEPTH, 0.0F);
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        builder.define(ENERGY, 0);
+        builder.define(INTEGRITY, 100.0F);
+        builder.define(CO2, 0.0F);
+        builder.define(LAMPS, false);
+        builder.define(RATING, 0);
+        builder.define(CAPACITY, 0);
+        builder.define(DEPTH, 0.0F);
     }
 
     // ---------------------------------------------------------------- what the parts make it
@@ -183,7 +182,7 @@ public class Submarine extends Entity implements GeoEntity, HasCustomInventorySc
     @Override
     public void openCustomInventoryScreen(Player player) {
         if (player instanceof ServerPlayer sp) {
-            NetworkHooks.openScreen(sp, new net.minecraft.world.SimpleMenuProvider(
+            sp.openMenu(new net.minecraft.world.SimpleMenuProvider(
                     (id, inv, p) -> new SubmarineMenu(id, inv, this), getDisplayName()), buf -> buf.writeVarInt(getId()));
         }
     }
@@ -217,7 +216,7 @@ public class Submarine extends Entity implements GeoEntity, HasCustomInventorySc
         float yaw = getYRot() * Mth.DEG_TO_RAD;
         double x = getX() - Mth.sin(yaw) * forward + Mth.cos(yaw) * side;
         double z = getZ() + Mth.cos(yaw) * forward + Mth.sin(yaw) * side;
-        move.accept(passenger, x, getY() + up + passenger.getMyRidingOffset(), z);
+        move.accept(passenger, x, getY() + up + (passenger instanceof net.minecraft.world.entity.player.Player ? -0.35 : 0.0), z);
         if (passenger instanceof LivingEntity l) l.setYBodyRot(getYRot());
     }
 
@@ -260,7 +259,7 @@ public class Submarine extends Entity implements GeoEntity, HasCustomInventorySc
     // ---------------------------------------------------------------- moving
 
     @Override
-    public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps, boolean teleport) {
+    public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps) {
         lerpX = x;
         lerpY = y;
         lerpZ = z;
@@ -479,7 +478,7 @@ public class Submarine extends Entity implements GeoEntity, HasCustomInventorySc
         for (int pass = 0; pass < 2 && !stack.isEmpty(); pass++) {
             for (int i = PARTS; i < PARTS + kind.cargo && !stack.isEmpty(); i++) {
                 ItemStack here = inventory.getItem(i);
-                if (pass == 0 && !here.isEmpty() && ItemStack.isSameItemSameTags(here, stack)) {
+                if (pass == 0 && !here.isEmpty() && ItemStack.isSameItemSameComponents(here, stack)) {
                     int room = Math.min(here.getMaxStackSize(), inventory.getMaxStackSize()) - here.getCount();
                     int move = Math.min(room, stack.getCount());
                     if (move > 0) {
@@ -525,7 +524,7 @@ public class Submarine extends Entity implements GeoEntity, HasCustomInventorySc
         Vec3 ahead = new Vec3(-Mth.sin(yaw), 0, Mth.cos(yaw));
         Vec3 at = position().add(ahead.scale(kind.width * 0.5 + 1.2)).add(0, kind.height * 0.3, 0);
         level().addFreshEntity(new com.jeladastudios.ftsdeepwaters.boss.Torpedo(level(), gunner, at, ahead.add(0, -Mth.sin(gunner.getXRot() * Mth.DEG_TO_RAD) * 0.5, 0)));
-        playSound(SoundEvents.TRIDENT_THROW, 2.0F, 0.5F);
+        playSound(SoundEvents.TRIDENT_THROW.value(), 2.0F, 0.5F);
     }
 
     /** The slot of a work submarine's drill bit, after its hold. */
@@ -569,7 +568,7 @@ public class Submarine extends Entity implements GeoEntity, HasCustomInventorySc
         }
         level().setBlock(p, Blocks.WATER.defaultBlockState(), 3);
         playSound(s.getSoundType().getBreakSound(), 1.0F, 0.8F);
-        if (!bit.isEmpty() && bit.hurt(1, random, null)) inventory.setItem(drillSlot(), ItemStack.EMPTY);
+        if (!bit.isEmpty() && level() instanceof net.minecraft.server.level.ServerLevel bitLevel) bit.hurtAndBreak(1, bitLevel, null, item -> inventory.setItem(drillSlot(), ItemStack.EMPTY));
         stopCutting();
     }
 
@@ -616,7 +615,7 @@ public class Submarine extends Entity implements GeoEntity, HasCustomInventorySc
         for (int i = 0; i < inventory.getContainerSize(); i++) {
             ItemStack s = inventory.getItem(i);
             if (s.isEmpty()) continue;
-            CompoundTag t = s.save(new CompoundTag());
+            CompoundTag t = (CompoundTag) s.save(registryAccess());
             t.putByte("Slot", (byte) i);
             items.add(t);
         }
@@ -629,7 +628,7 @@ public class Submarine extends Entity implements GeoEntity, HasCustomInventorySc
         for (int i = 0; i < items.size(); i++) {
             CompoundTag t = items.getCompound(i);
             int slot = t.getByte("Slot") & 255;
-            if (slot < inventory.getContainerSize()) inventory.setItem(slot, ItemStack.of(t));
+            if (slot < inventory.getContainerSize()) inventory.setItem(slot, ItemStack.parseOptional(registryAccess(), t));
         }
         refit();
         entityData.set(ENERGY, tag.getInt("Energy"));

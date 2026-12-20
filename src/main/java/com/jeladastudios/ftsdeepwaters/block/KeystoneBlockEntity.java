@@ -61,8 +61,8 @@ public final class KeystoneBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
+    protected void saveAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
         tag.putString("Guardian", guardian);
         tag.putInt("FaceX", faceX);
         tag.putInt("FaceZ", faceZ);
@@ -70,8 +70,8 @@ public final class KeystoneBlockEntity extends BlockEntity {
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         guardian = tag.getString("Guardian");
         if (guardian.isEmpty()) guardian = "siren";
         faceX = tag.getInt("FaceX");

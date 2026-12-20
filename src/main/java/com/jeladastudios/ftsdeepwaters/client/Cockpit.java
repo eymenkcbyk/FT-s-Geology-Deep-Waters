@@ -26,7 +26,7 @@ import org.joml.Matrix4f;
  * Everything is laid out round the pilot's eye in the hull's own frame: +Z ahead, +Y up, +X to the left.
  */
 public final class Cockpit {
-    private static final ResourceLocation TEXTURE = new ResourceLocation(FtsDeepWaters.ID, "textures/entity/cockpit.png");
+    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(FtsDeepWaters.ID, "textures/entity/cockpit.png");
     /** The cabin's walls round the eye: half its width, its floor and roof, its back and its nose. */
     private static final float HALF = 1.1F, FLOOR = -1.05F, ROOF = 0.85F, BACK = -1.3F, NOSE = 1.6F;
     /** Where the steel ends and the glass begins. */
@@ -83,17 +83,17 @@ public final class Cockpit {
         if (h <= FLOOR || h >= ROOF) return;
         VertexConsumer mask = buffers.getBuffer(RenderType.waterMask());
         Matrix4f m = pose.last().pose();
-        mask.vertex(m, -HALF, h, BACK).endVertex();
-        mask.vertex(m, HALF, h, BACK).endVertex();
-        mask.vertex(m, HALF, h, NOSE).endVertex();
-        mask.vertex(m, -HALF, h, NOSE).endVertex();
+        mask.addVertex(m, -HALF, h, BACK);
+        mask.addVertex(m, HALF, h, BACK);
+        mask.addVertex(m, HALF, h, NOSE);
+        mask.addVertex(m, -HALF, h, NOSE);
     }
 
     private static void ease(LocalPlayer me) {
         float fwd = me.input == null ? 0 : me.input.forwardImpulse;
         float side = me.input == null ? 0 : me.input.leftImpulse;
         float up = SubInput.ascend ? 1 : SubInput.descend ? -1 : 0;
-        float k = Math.min(1.0F, Minecraft.getInstance().getDeltaFrameTime() * 0.35F);
+        float k = Math.min(1.0F, Minecraft.getInstance().getTimer().getRealtimeDeltaTicks() * 0.35F);
         pitch += (fwd * 14.0F - pitch) * k;
         roll += (side * 18.0F - roll) * k;
         lift += (up * 0.06F - lift) * k;
@@ -189,6 +189,7 @@ public final class Cockpit {
     }
 
     private static void vertex(VertexConsumer v, Matrix4f m, Matrix3f n, float[] p, float u, float w, float nx, float ny, float nz, int light) {
-        v.vertex(m, p[0], p[1], p[2]).color(255, 255, 255, 255).uv(u, w).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, nx, ny, nz).endVertex();
+        org.joml.Vector3f nn = n.transform(new org.joml.Vector3f(nx, ny, nz)).normalize();
+        v.addVertex(m, p[0], p[1], p[2]).setColor(255, 255, 255, 255).setUv(u, w).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(nn.x, nn.y, nn.z);
     }
 }

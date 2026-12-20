@@ -57,7 +57,7 @@ public class BossCreature extends SeaCreature {
     }
 
     @Override
-    public net.minecraftforge.entity.PartEntity<?>[] getParts() {
+    public net.neoforged.neoforge.entity.PartEntity<?>[] getParts() {
         return parts;
     }
 
@@ -205,8 +205,10 @@ public class BossCreature extends SeaCreature {
     }
 
     @Override
-    protected void dropCustomDeathLoot(DamageSource source, int looting, boolean hitByPlayer) {
-        super.dropCustomDeathLoot(source, looting, hitByPlayer);
+    protected void dropCustomDeathLoot(net.minecraft.server.level.ServerLevel level, DamageSource source, boolean hitByPlayer) {
+        super.dropCustomDeathLoot(level, source, hitByPlayer);
+        int looting = source.getEntity() instanceof net.minecraft.world.entity.LivingEntity killer ? net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantmentLevel(
+                level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getOrThrow(net.minecraft.world.item.enchantment.Enchantments.LOOTING), killer) : 0;
         for (net.minecraft.world.item.ItemStack s : brain.trophies(this, looting)) spawnAtLocation(s, getBbHeight() / 2);
     }
 
@@ -217,7 +219,7 @@ public class BossCreature extends SeaCreature {
             String id = data().id;
             for (ServerPlayer p : java.util.List.copyOf(bar.getPlayers())) {
                 com.jeladastudios.ftsdeepwaters.progress.Progress.award(p, "bosses/" + id);
-                var all = p.server.getAdvancements().getAdvancement(new net.minecraft.resources.ResourceLocation("fts_deepwaters", "bosses/all"));
+                var all = p.server.getAdvancements().get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("fts_deepwaters", "bosses/all"));
                 if (all != null) p.getAdvancements().award(all, id);
             }
         }
@@ -236,7 +238,7 @@ public class BossCreature extends SeaCreature {
     }
 
     @Override
-    public boolean canBeLeashed(Player player) {
+    public boolean canBeLeashed() {
         return false;
     }
 

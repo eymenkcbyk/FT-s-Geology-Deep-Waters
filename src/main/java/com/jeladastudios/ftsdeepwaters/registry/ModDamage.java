@@ -18,7 +18,7 @@ public final class ModDamage {
     }
 
     private static ResourceKey<DamageType> key(String name) {
-        return ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(FtsDeepWaters.ID, name));
+        return ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(FtsDeepWaters.ID, name));
     }
 
     public static DamageSource source(Entity entity, ResourceKey<DamageType> type) {

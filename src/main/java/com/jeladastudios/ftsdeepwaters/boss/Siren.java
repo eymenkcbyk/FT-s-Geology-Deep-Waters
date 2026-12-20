@@ -27,7 +27,7 @@ final class Siren implements BossBrain {
     }
 
     static boolean hears(Player p) {
-        return !p.hasEffect(ModEffects.PLUGGED_EARS.get()) && !BossBrain.sealedIn(p);
+        return !p.hasEffect(ModEffects.PLUGGED_EARS) && !BossBrain.sealedIn(p);
     }
 
     @Override

@@ -54,11 +54,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
@@ -109,10 +109,10 @@ public class SeaCreature extends WaterAnimal implements GeoEntity {
     }
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(SCALE, 1.0F);
-        this.entityData.define(RETRACTED, false);
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(SCALE, 1.0F);
+        builder.define(RETRACTED, false);
     }
 
     public float scale() {
@@ -179,8 +179,8 @@ public class SeaCreature extends WaterAnimal implements GeoEntity {
     }
 
     @Override
-    public boolean canBreatheUnderwater() {
-        return !d().has("breathes_air");
+    public boolean canDrownInFluidType(net.neoforged.neoforge.fluids.FluidType type) {
+        return d().has("breathes_air") && super.canDrownInFluidType(type);
     }
 
     @Override
@@ -332,7 +332,7 @@ public class SeaCreature extends WaterAnimal implements GeoEntity {
         return hurt;
     }
 
-    private void cloud(ServerLevel s, net.minecraft.core.particles.ParticleOptions particle, net.minecraft.world.effect.MobEffect effect, int ticks) {
+    private void cloud(ServerLevel s, net.minecraft.core.particles.ParticleOptions particle, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect, int ticks) {
         s.sendParticles(particle, getX(), getY() + getBbHeight() / 2, getZ(), 40, 0.6, 0.6, 0.6, 0.05);
         for (LivingEntity e : s.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.0), x -> x != this && !(x instanceof SeaCreature))) {
             e.addEffect(new MobEffectInstance(effect, ticks, effect == MobEffects.MOVEMENT_SLOWDOWN ? 2 : 0));
@@ -363,11 +363,10 @@ public class SeaCreature extends WaterAnimal implements GeoEntity {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData group,
-                                        @Nullable CompoundTag tag) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData group) {
         this.entityData.set(SCALE, 0.88F + this.random.nextFloat() * 0.24F);
         if (d().has("home") || d().sessile()) home = this.blockPosition();
-        return super.finalizeSpawn(level, difficulty, reason, group, tag);
+        return super.finalizeSpawn(level, difficulty, reason, group);
     }
 
     @Nullable

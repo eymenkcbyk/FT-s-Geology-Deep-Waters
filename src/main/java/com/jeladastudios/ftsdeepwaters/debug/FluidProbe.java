@@ -8,8 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.TickEvent;
+import net.neoforged.neoforge.common.NeoForge;
 
 /** A patch of sea left to tick with whatever fluid mods are loaded: does the water settle, and what does it cost. */
 final class FluidProbe {
@@ -28,11 +27,8 @@ final class FluidProbe {
         ChunkPos c = new ChunkPos(x >> 4, z >> 4);
         for (int i = -5; i <= 5; i++) for (int j = -5; j <= 5; j++) level.setChunkForced(c.x + i, c.z + j, true);
         count(level, "start");
-        MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent e) -> {
-            if (e.phase == TickEvent.Phase.START) {
-                nanos -= System.nanoTime();
-                return;
-            }
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Pre e) -> nanos -= System.nanoTime());
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post e) -> {
             nanos += System.nanoTime();
             ticks++;
             if (ticks % 200 == 0) {

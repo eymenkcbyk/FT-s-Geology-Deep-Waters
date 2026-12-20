@@ -98,7 +98,7 @@ public final class WhaleFall extends Feature<NoneFeatureConfiguration> {
                 SeaCreature c = type.get().create(level.getLevel());
                 if (c == null) continue;
                 c.moveTo(o.getX() + r.nextInt(7) - 3 + 0.5, floor + 1.5 + r.nextFloat(), o.getZ() + r.nextInt(7) - 3 + 0.5, r.nextFloat() * 360, 0);
-                c.finalizeSpawn(level, level.getCurrentDifficultyAt(c.blockPosition()), MobSpawnType.STRUCTURE, null, null);
+                c.finalizeSpawn(level, level.getCurrentDifficultyAt(c.blockPosition()), MobSpawnType.STRUCTURE, null);
                 c.setPersistenceRequired();
                 level.addFreshEntityWithPassengers(c);
             }

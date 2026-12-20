@@ -12,20 +12,20 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
 /** A piece of dive gear worn on the body, drawn with the dive gear model. */
 public abstract class GearItem extends ArmorItem {
     private final String texture;
 
     protected GearItem(DiveGear material, Type type, String texture, Properties properties) {
-        super(material, type, properties);
+        super(material.holder(), type, properties.durability(material.durability));
         this.texture = texture;
     }
 
     @Override
-    public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
-        return FtsDeepWaters.ID + ":textures/models/gear/" + texture + ".png";
+    public net.minecraft.resources.ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, net.minecraft.world.item.ArmorMaterial.Layer layer, boolean inner) {
+        return net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(FtsDeepWaters.ID, "textures/models/gear/" + texture + ".png");
     }
 
     @Override
@@ -34,7 +34,7 @@ public abstract class GearItem extends ArmorItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatable(getDescriptionId() + ".desc").withStyle(ChatFormatting.GRAY));
     }
 }

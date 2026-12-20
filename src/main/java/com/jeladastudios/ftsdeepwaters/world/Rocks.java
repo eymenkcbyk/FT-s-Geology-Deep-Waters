@@ -7,7 +7,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.registries.ForgeRegistries;
 
 /** Geology's rock names to blocks: Geology's own table when it can be read, else the same blocks looked up by name. */
 final class Rocks {
@@ -44,7 +43,7 @@ final class Rocks {
             Block b = null;
             String path = r.name().toLowerCase(java.util.Locale.ROOT);
             for (String id : name != null ? new String[]{name} : new String[]{"fts_geology:" + path, "minecraft:" + path}) {
-                Block c = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(id));
+                Block c = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(ResourceLocation.parse(id));
                 if (c != null && c != Blocks.AIR) {
                     b = c;
                     break;

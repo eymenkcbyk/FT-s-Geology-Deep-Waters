@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "fts_deepwaters:storm_scale"
+    },
+    {
+      "item": "minecraft:trident"
+    }
+  ],
+  "result": {
+    "id": "minecraft:trident",
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "minecraft:channeling": 1,
+          "minecraft:loyalty": 3
+        }
+      }
+    }
+  }
+}

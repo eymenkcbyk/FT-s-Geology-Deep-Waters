@@ -60,10 +60,11 @@ public final class SeaCave extends Feature<NoneFeatureConfiguration> {
         int waterLine = (int) Math.floor(chamber.y) - 1;
         carve(level, o, chamber, 4.2, waterLine);
         carve(level, o, p.add(0, 1.5, 0), 3.0, waterLine);
-        if (r.nextFloat() < 0.35F) {
-            BlockPos ledge = BlockPos.containing(chamber.x, waterLine, chamber.z);
+        BlockPos ledge = BlockPos.containing(chamber.x, waterLine, chamber.z);
+        // Only where this chunk's generation may write: the chamber's carving is clipped the same way.
+        if (r.nextFloat() < 0.35F && Wreck.inRegion(o, ledge.getX() - o.getX(), ledge.getZ() - o.getZ())) {
             level.setBlock(ledge, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.WATERLOGGED, true), 2);
-            RandomizableContainerBlockEntity.setLootTable(level, r, ledge, new ResourceLocation(FtsDeepWaters.ID, "wreck/lost_diver"));
+            net.minecraft.world.RandomizableContainer.setBlockEntityLootTable(level, r, ledge, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(FtsDeepWaters.ID, "wreck/lost_diver")));
         }
         Finds.record("sea_cave", BlockPos.containing(chamber));
         return true;

@@ -180,7 +180,7 @@ public final class Lighthouse extends Feature<NoneFeatureConfiguration> {
         Direction side = door.getClockWise();
         BlockPos chest = o.offset(side.getStepX() * 2, 0, side.getStepZ() * 2).atY(base + 1);
         level.setBlock(chest, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, side.getOpposite()), 2);
-        RandomizableContainerBlockEntity.setLootTable(level, r, chest, new ResourceLocation(FtsDeepWaters.ID, "structure/lighthouse_keeper"));
+        net.minecraft.world.RandomizableContainer.setBlockEntityLootTable(level, r, chest, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(FtsDeepWaters.ID, "structure/lighthouse_keeper")));
         BlockPos other = o.offset(side.getOpposite().getStepX() * 2, 0, side.getOpposite().getStepZ() * 2).atY(base + 1);
         level.setBlock(other, Blocks.BARREL.defaultBlockState(), 2);
         level.setBlock(o.atY(gallery - 1), Blocks.LANTERN.defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true), 2);
@@ -238,7 +238,7 @@ public final class Lighthouse extends Feature<NoneFeatureConfiguration> {
             Direction s = ladder.getClockWise();
             BlockPos c = o.offset(s.getStepX() * 2, 0, s.getStepZ() * 2).atY(y0);
             level.setBlock(c, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, s.getOpposite()), 2);
-            RandomizableContainerBlockEntity.setLootTable(level, r, c, new ResourceLocation(FtsDeepWaters.ID, "structure/lighthouse_lamp"));
+            net.minecraft.world.RandomizableContainer.setBlockEntityLootTable(level, r, c, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(FtsDeepWaters.ID, "structure/lighthouse_lamp")));
         }
     }
 

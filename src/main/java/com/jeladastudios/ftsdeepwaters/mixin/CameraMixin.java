@@ -18,13 +18,13 @@ public abstract class CameraMixin {
         return com.jeladastudios.ftsdeepwaters.client.VehicleClient.zoom();
     }
 
-    @ModifyArg(method = "setup", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;getMaxZoom(D)D"))
-    private double fts_deepwaters$standBack(double distance) {
+    @ModifyArg(method = "setup", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Camera;getMaxZoom(F)F"))
+    private float fts_deepwaters$standBack(float distance) {
         Entity e = ((Camera) (Object) this).getEntity();
         Entity v = e == null ? null : e.getVehicle();
         // The mouse wheel moves it in and out from there, never closer than a step from the hull.
-        if (v instanceof Submarine sub) return Math.max(sub.getBbWidth() * 0.8, distance + 2.0 + sub.getBbWidth() * 1.3 + fts_deepwaters$zoom());
-        if (v instanceof DivingBell) return Math.max(2.0, distance + 3.0 + fts_deepwaters$zoom());
+        if (v instanceof Submarine sub) return (float) Math.max(sub.getBbWidth() * 0.8, distance + 2.0 + sub.getBbWidth() * 1.3 + fts_deepwaters$zoom());
+        if (v instanceof DivingBell) return (float) Math.max(2.0, distance + 3.0 + fts_deepwaters$zoom());
         return distance;
     }
 

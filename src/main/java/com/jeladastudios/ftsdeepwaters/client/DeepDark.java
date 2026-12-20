@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.LightLayer;
-import net.minecraftforge.client.gui.overlay.ForgeGui;
 
 /**
  * The dark of the deep sea while a shader pack draws the world. A pack colours its own water the same at every depth,
@@ -18,7 +17,7 @@ import net.minecraftforge.client.gui.overlay.ForgeGui;
  * in the middle of it, as a lamp does in dark water.
  */
 public final class DeepDark {
-    private static final ResourceLocation POOL = new ResourceLocation(FtsDeepWaters.ID, "deep_dark_pool");
+    private static final ResourceLocation POOL = ResourceLocation.fromNamespaceAndPath(FtsDeepWaters.ID, "deep_dark_pool");
     private static final int SIZE = 256;
     private static boolean made;
     private static float shown;
@@ -38,28 +37,28 @@ public final class DeepDark {
      * would show the deep as bright as a reef. Then it is laid at the end of the frame instead, before the frame is
      * shown, with nothing over it to hide.
      */
-    public static void onRenderTick(net.minecraftforge.event.TickEvent.RenderTickEvent event) {
+    public static void onRenderTick(net.neoforged.neoforge.client.event.RenderFrameEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
-        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END || !mc.options.hideGui || mc.screen != null || mc.level == null) return;
+        if (!mc.options.hideGui || mc.screen != null || mc.level == null) return;
         // The frame's GUI projection, and the view pushed back into it as the game does for its own overlays: without
         // it the quad stands in front of the near plane and is clipped away.
         var window = mc.getWindow();
-        float far = net.minecraftforge.client.ForgeHooksClient.getGuiFarPlane();
+        float far = net.neoforged.neoforge.client.ClientHooks.getGuiFarPlane();
         RenderSystem.setProjectionMatrix(new org.joml.Matrix4f().setOrtho(0.0F, (float) (window.getWidth() / window.getGuiScale()),
                 (float) (window.getHeight() / window.getGuiScale()), 0.0F, 1000.0F, far), com.mojang.blaze3d.vertex.VertexSorting.ORTHOGRAPHIC_Z);
         var view = RenderSystem.getModelViewStack();
-        view.pushPose();
-        view.setIdentity();
+        view.pushMatrix();
+        view.identity();
         view.translate(0.0F, 0.0F, 1000.0F - far);
         RenderSystem.applyModelViewMatrix();
         GuiGraphics g = new GuiGraphics(mc, mc.renderBuffers().bufferSource());
-        render(null, g, event.renderTickTime, window.getGuiScaledWidth(), window.getGuiScaledHeight());
+        render(null, g, event.getPartialTick().getGameTimeDeltaPartialTick(false), window.getGuiScaledWidth(), window.getGuiScaledHeight());
         g.flush();
-        view.popPose();
+        view.popMatrix();
         RenderSystem.applyModelViewMatrix();
     }
 
-    public static void render(ForgeGui gui, GuiGraphics g, float partialTick, int width, int height) {
+    public static void render(Object gui, GuiGraphics g, float partialTick, int width, int height) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null || !Shaders.active()) {
             shown = 0;

@@ -6,7 +6,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.event.entity.EntityMountEvent;
+import net.neoforged.neoforge.event.entity.EntityMountEvent;
 
 /**
  * Getting out of a submarine takes two presses of the sneak key, not one: a hand resting on it to dive, or a slip of

@@ -24,14 +24,14 @@ public class EarplugsItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack s = player.getItemInHand(hand);
-        player.addEffect(new MobEffectInstance(ModEffects.PLUGGED_EARS.get(), 12000, 0, false, false, true));
+        player.addEffect(new MobEffectInstance(ModEffects.PLUGGED_EARS, 12000, 0, false, false, true));
         player.playSound(SoundEvents.HONEYCOMB_WAX_ON, 1.0F, 1.2F);
         if (!player.getAbilities().instabuild) s.shrink(1);
         return InteractionResultHolder.sidedSuccess(s, level.isClientSide);
     }
 
     @Override
-    public void appendHoverText(ItemStack s, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
+    public void appendHoverText(ItemStack s, net.minecraft.world.item.Item.TooltipContext context, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatable(getDescriptionId() + ".desc").withStyle(ChatFormatting.GRAY));
     }
 }

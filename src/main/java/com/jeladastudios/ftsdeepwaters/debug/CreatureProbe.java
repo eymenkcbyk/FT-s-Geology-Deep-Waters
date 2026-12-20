@@ -17,8 +17,7 @@ import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.TickEvent;
+import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Lets every species live for half a minute in one deep column of sea, then reports: did it move, did it keep to its
@@ -65,7 +64,7 @@ final class CreatureProbe {
                 double cx = ox + (n % 4) * 1.2, cz = oz + (n % 3) * 1.2;
                 double cy = d.walker() || d.sessile() ? level.getHeight(Heightmap.Types.OCEAN_FLOOR, (int) Math.floor(cx), (int) Math.floor(cz)) + 0.05 : y + (n / 4) * 0.8;
                 c.moveTo(cx, cy, cz, n * 30, 0);
-                c.finalizeSpawn(level, level.getCurrentDifficultyAt(c.blockPosition()), MobSpawnType.COMMAND, null, null);
+                c.finalizeSpawn(level, level.getCurrentDifficultyAt(c.blockPosition()), MobSpawnType.COMMAND, null);
                 level.addFreshEntity(c);
                 list.add(c);
                 START.put(c, c.position());
@@ -75,8 +74,8 @@ final class CreatureProbe {
             k++;
         }
         log("spawned {} species", SPAWNED.size());
-        MinecraftForge.EVENT_BUS.addListener(CreatureProbe::tick);
-        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.living.LivingDeathEvent e) -> {
+        NeoForge.EVENT_BUS.addListener(CreatureProbe::tick);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) -> {
             if (e.getEntity() instanceof SeaCreature c) log("  died: {} at Y {} from {}", c.data().id, f(c.getY()), e.getSource().getMsgId());
         });
     }
@@ -98,8 +97,7 @@ final class CreatureProbe {
         }
     }
 
-    private static void tick(TickEvent.ServerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
+    private static void tick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
         ticks++;
         if (ticks % 20 == 0) {
             START.forEach((c, at) -> {

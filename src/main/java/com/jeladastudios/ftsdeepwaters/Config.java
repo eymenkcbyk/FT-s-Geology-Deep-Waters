@@ -1,28 +1,28 @@
 package com.jeladastudios.ftsdeepwaters;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class Config {
-    public static final ForgeConfigSpec SERVER_SPEC;
-    public static final ForgeConfigSpec.DoubleValue TISSUE_TIME;
-    public static final ForgeConfigSpec.IntValue GF_LOW;
-    public static final ForgeConfigSpec.IntValue GF_HIGH;
-    public static final ForgeConfigSpec.DoubleValue SAC;
-    public static final ForgeConfigSpec.BooleanValue NARCOSIS;
-    public static final ForgeConfigSpec.BooleanValue OXYGEN_TOXICITY;
-    public static final ForgeConfigSpec.BooleanValue DECOMPRESSION_SICKNESS;
-    public static final ForgeConfigSpec.BooleanValue COLD;
-    public static final ForgeConfigSpec.DoubleValue BODY_DEPTH_SCALE;
-    public static final ForgeConfigSpec.BooleanValue DIVING;
-    public static final ForgeConfigSpec.DoubleValue GEAR;
-    public static final ForgeConfigSpec.DoubleValue STOPS;
-    public static final ForgeConfigSpec.BooleanValue INFINITE_OCEAN;
-    public static final ForgeConfigSpec.BooleanValue BOSSES;
-    public static final ForgeConfigSpec.DoubleValue BOSS_CHANCE;
-    public static final ForgeConfigSpec.IntValue BOSS_COOLDOWN;
+    public static final ModConfigSpec SERVER_SPEC;
+    public static final ModConfigSpec.DoubleValue TISSUE_TIME;
+    public static final ModConfigSpec.IntValue GF_LOW;
+    public static final ModConfigSpec.IntValue GF_HIGH;
+    public static final ModConfigSpec.DoubleValue SAC;
+    public static final ModConfigSpec.BooleanValue NARCOSIS;
+    public static final ModConfigSpec.BooleanValue OXYGEN_TOXICITY;
+    public static final ModConfigSpec.BooleanValue DECOMPRESSION_SICKNESS;
+    public static final ModConfigSpec.BooleanValue COLD;
+    public static final ModConfigSpec.DoubleValue BODY_DEPTH_SCALE;
+    public static final ModConfigSpec.BooleanValue DIVING;
+    public static final ModConfigSpec.DoubleValue GEAR;
+    public static final ModConfigSpec.DoubleValue STOPS;
+    public static final ModConfigSpec.BooleanValue INFINITE_OCEAN;
+    public static final ModConfigSpec.BooleanValue BOSSES;
+    public static final ModConfigSpec.DoubleValue BOSS_CHANCE;
+    public static final ModConfigSpec.IntValue BOSS_COOLDOWN;
 
     static {
-        ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
+        ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.comment("How a diver's body answers the pressure. The defaults are realistic: a minute in the game is a minute",
                 "of nitrogen, a mistake on the way up can kill.").push("diving");
         DIVING = b.comment("The whole diving model. Off, the sea is vanilla for a diver: no pressure, gas, cold or decompression,",
@@ -64,12 +64,12 @@ public final class Config {
     }
 
     /** Settings that apply before any world exists: read by the dedicated server and the world creation screen. */
-    public static final ForgeConfigSpec COMMON_SPEC;
-    public static final ForgeConfigSpec.BooleanValue DEEP_BY_DEFAULT;
-    public static final ForgeConfigSpec.BooleanValue GUIDE;
+    public static final ModConfigSpec COMMON_SPEC;
+    public static final ModConfigSpec.BooleanValue DEEP_BY_DEFAULT;
+    public static final ModConfigSpec.BooleanValue GUIDE;
 
     static {
-        ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
+        ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         DEEP_BY_DEFAULT = b.comment("New worlds are FT's Geology: Deep Waters unless told otherwise: a dedicated server whose server.properties",
                 "leaves level-type at its default, and the Create World screen's world type. Set level-type=fts_geology:geology_relief",
                 "(or minecraft:normal) to make another kind.").define("deepWorldByDefault", true);
@@ -78,12 +78,12 @@ public final class Config {
     }
 
     /** What each player sees, set on their own machine. */
-    public static final ForgeConfigSpec CLIENT_SPEC;
-    public static final ForgeConfigSpec.BooleanValue DARKNESS;
-    public static final ForgeConfigSpec.DoubleValue DARKNESS_STRENGTH;
+    public static final ModConfigSpec CLIENT_SPEC;
+    public static final ModConfigSpec.BooleanValue DARKNESS;
+    public static final ModConfigSpec.DoubleValue DARKNESS_STRENGTH;
 
     static {
-        ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
+        ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.comment("How the deep sea looks.").push("underwater");
         DARKNESS = b.comment("The water darkening with depth: the colour of the water, and with a shader pack the dark laid over the deep.",
                 "Off, the sea keeps vanilla's colour at every depth.").define("depthDarkness", true);

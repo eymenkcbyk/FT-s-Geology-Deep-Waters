@@ -6,12 +6,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.level.material.FogType;
-import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
-import net.minecraftforge.client.event.ViewportEvent;
-import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.ViewportEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.bus.api.IEventBus;
 
 public final class ClientSetup {
     private ClientSetup() {
@@ -21,26 +21,25 @@ public final class ClientSetup {
         mod.addListener(ClientSetup::layers);
         mod.addListener(ClientSetup::renderers);
         mod.addListener(VehicleClient::keys);
-        mod.addListener((net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent e) -> e.enqueueWork(() ->
-                {
-                    net.minecraft.client.gui.screens.MenuScreens.register(com.jeladastudios.ftsdeepwaters.registry.ModMenus.SUBMARINE.get(), VehicleClient.SubmarineScreen::new);
-                    net.minecraft.client.gui.screens.MenuScreens.register(com.jeladastudios.ftsdeepwaters.registry.ModMenus.COMPRESSOR.get(), CompressorScreen::new);
-                }));
-        MinecraftForge.EVENT_BUS.addListener(VehicleClient::onClientTick);
-        MinecraftForge.EVENT_BUS.addListener(VehicleClient::scroll);
+        mod.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent e) -> {
+            e.register(com.jeladastudios.ftsdeepwaters.registry.ModMenus.SUBMARINE.get(), VehicleClient.SubmarineScreen::new);
+            e.register(com.jeladastudios.ftsdeepwaters.registry.ModMenus.COMPRESSOR.get(), CompressorScreen::new);
+        });
+        NeoForge.EVENT_BUS.addListener(VehicleClient::onClientTick);
+        NeoForge.EVENT_BUS.addListener(VehicleClient::scroll);
         // Before anything else at the frame's end: a recording or screenshot of the frame must already have the dark.
-        MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.HIGHEST, DeepDark::onRenderTick);
-        MinecraftForge.EVENT_BUS.addListener(VehicleClient::hideCrew);
-        MinecraftForge.EVENT_BUS.addListener(VehicleClient::bossBar);
-        MinecraftForge.EVENT_BUS.addListener(VehicleClient::frameDone);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, DeepDark::onRenderTick);
+        NeoForge.EVENT_BUS.addListener(VehicleClient::hideCrew);
+        NeoForge.EVENT_BUS.addListener(VehicleClient::bossBar);
+        NeoForge.EVENT_BUS.addListener(VehicleClient::frameDone);
         mod.addListener(ClientSetup::overlays);
         mod.addListener(com.jeladastudios.ftsdeepwaters.client.particle.Sprites::register);
-        MinecraftForge.EVENT_BUS.addListener(Underwater::onClientTick);
-        MinecraftForge.EVENT_BUS.addListener(SonarHud::onClientTick);
-        MinecraftForge.EVENT_BUS.addListener(Underwater::onFogColour);
+        NeoForge.EVENT_BUS.addListener(Underwater::onClientTick);
+        NeoForge.EVENT_BUS.addListener(SonarHud::onClientTick);
+        NeoForge.EVENT_BUS.addListener(Underwater::onFogColour);
         if (System.getenv("DEEPWATERS_SHOTS") != null) com.jeladastudios.ftsdeepwaters.FtsDeepWaters.devHook("com.jeladastudios.ftsdeepwaters.debug.ClientShots");
-        MinecraftForge.EVENT_BUS.addListener(ClientSetup::fog);
-        MinecraftForge.EVENT_BUS.addListener(ClientSetup::sway);
+        NeoForge.EVENT_BUS.addListener(ClientSetup::fog);
+        NeoForge.EVENT_BUS.addListener(ClientSetup::sway);
     }
 
     private static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -64,7 +63,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(com.jeladastudios.ftsdeepwaters.registry.ModEntities.DIVING_BELL.get(), VehicleRenderers.BellRenderer::new);
         event.registerEntityRenderer(com.jeladastudios.ftsdeepwaters.registry.ModEntities.TORPEDO.get(), ctx -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(ctx, 1.6F, true));
         event.registerEntityRenderer(com.jeladastudios.ftsdeepwaters.registry.ModEntities.HARPOON.get(), ctx -> new net.minecraft.client.renderer.entity.ArrowRenderer<com.jeladastudios.ftsdeepwaters.boss.Harpoon>(ctx) {
-            private final net.minecraft.resources.ResourceLocation texture = new net.minecraft.resources.ResourceLocation(com.jeladastudios.ftsdeepwaters.FtsDeepWaters.ID, "textures/entity/harpoon.png");
+            private final net.minecraft.resources.ResourceLocation texture = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(com.jeladastudios.ftsdeepwaters.FtsDeepWaters.ID, "textures/entity/harpoon.png");
 
             @Override
             public net.minecraft.resources.ResourceLocation getTextureLocation(com.jeladastudios.ftsdeepwaters.boss.Harpoon h) {
@@ -73,12 +72,24 @@ public final class ClientSetup {
         });
     }
 
-    private static void overlays(RegisterGuiOverlaysEvent event) {
-        event.registerBelowAll("deep_dark", DeepDark::render);
-        event.registerBelow(VanillaGuiOverlay.HELMET.id(), "mask", DiveHud::mask);
-        event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "instruments", DiveHud::instruments);
-        event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "sonar", SonarHud::render);
-        event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "vehicle", VehicleClient::hud);
+    private interface Hud {
+        void draw(Object gui, net.minecraft.client.gui.GuiGraphics g, float partialTick, int width, int height);
+    }
+
+    private static net.minecraft.client.gui.LayeredDraw.Layer layer(Hud hud) {
+        return (g, delta) -> hud.draw(null, g, delta.getGameTimeDeltaPartialTick(false), g.guiWidth(), g.guiHeight());
+    }
+
+    private static net.minecraft.resources.ResourceLocation id(String name) {
+        return net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(com.jeladastudios.ftsdeepwaters.FtsDeepWaters.ID, name);
+    }
+
+    private static void overlays(RegisterGuiLayersEvent event) {
+        event.registerBelowAll(id("deep_dark"), layer(DeepDark::render));
+        event.registerBelow(VanillaGuiLayers.CAMERA_OVERLAYS, id("mask"), layer(DiveHud::mask));
+        event.registerAbove(VanillaGuiLayers.HOTBAR, id("instruments"), layer(DiveHud::instruments));
+        event.registerAbove(VanillaGuiLayers.HOTBAR, id("sonar"), layer(SonarHud::render));
+        event.registerAbove(VanillaGuiLayers.HOTBAR, id("vehicle"), layer(VehicleClient::hud));
     }
 
     /**

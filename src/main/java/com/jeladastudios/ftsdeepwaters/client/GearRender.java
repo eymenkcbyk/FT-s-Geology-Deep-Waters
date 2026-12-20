@@ -6,7 +6,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
 public final class GearRender {
     private static GearModel inner, outer, hard;
@@ -21,7 +21,7 @@ public final class GearRender {
                 String piece = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
                 if (piece.equals("mask_and_snorkel")) piece = "mask";
                 GearModel model = piece.equals("hard_suit") ? hard() : slot == EquipmentSlot.LEGS || slot == EquipmentSlot.FEET ? inner() : outer();
-                net.minecraftforge.client.ForgeHooksClient.copyModelProperties(original, model);
+                net.neoforged.neoforge.client.ClientHooks.copyModelProperties(original, model);
                 model.show(piece);
                 // A full suit: the sleeves too, which leggings would leave off.
                 if (piece.equals("wetsuit")) model.leftArm.visible = model.rightArm.visible = true;

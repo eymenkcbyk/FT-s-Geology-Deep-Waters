@@ -1,15 +1,22 @@
 package com.jeladastudios.ftsdeepwaters.net;
 
-import java.util.function.Supplier;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** What a diver's instruments show, once a second. */
 public record DiveSyncPacket(boolean inWater, float depth, float maxDepth, int diveSeconds, float bar, String gas, float ppo2, float cns,
                              int noStop, float stopDepth, int stopMinutes, int ascentMinutes, float ascentRate, float narcoticDepth,
-                             float bubbles, float warmth, float waterTemperature, float mapDepth) {
+                             float bubbles, float warmth, float waterTemperature, float mapDepth) implements CustomPacketPayload {
+    public static final Type<DiveSyncPacket> TYPE = com.jeladastudios.ftsdeepwaters.net.Net.type("dive_sync_packet");
+    public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, DiveSyncPacket> CODEC =
+            com.jeladastudios.ftsdeepwaters.net.Net.codec(DiveSyncPacket::encode, DiveSyncPacket::decode);
+
+    @Override
+    public Type<DiveSyncPacket> type() {
+        return TYPE;
+    }
+
 
     public void encode(FriendlyByteBuf b) {
         b.writeBoolean(inWater);
@@ -38,7 +45,7 @@ public record DiveSyncPacket(boolean inWater, float depth, float maxDepth, int d
                 b.readFloat(), b.readFloat(), b.readFloat());
     }
 
-    public void handle(Supplier<NetworkEvent.Context> context) {
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.jeladastudios.ftsdeepwaters.client.ClientDive.receive(this));
+    public void handle(IPayloadContext context) {
+        com.jeladastudios.ftsdeepwaters.client.ClientDive.receive(this);
     }
 }

@@ -20,10 +20,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.util.FakePlayer;
-import net.minecraftforge.common.util.FakePlayerFactory;
-import net.minecraftforge.event.TickEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
 /** The review's fixes, on a running server: blending, the dock's generator, submarine drain, boss parts, data. */
 final class ReviewProbe {
@@ -50,7 +49,7 @@ final class ReviewProbe {
         idle = sub(level, base.west(30), true);
         FakePlayer crew = FakePlayerFactory.get(level, new com.mojang.authlib.GameProfile(java.util.UUID.nameUUIDFromBytes("rev".getBytes()), "rev"));
         crew.moveTo(idle.getX(), idle.getY(), idle.getZ());
-        crew.startRiding(idle, true);
+        Mount.ride(crew, idle);
         idle.toggleLamps();
         idleStart = idle.energy();
         log("docked sub starts at {} FE, idle sub at {} FE", docked.energy(), idleStart);
@@ -59,24 +58,24 @@ final class ReviewProbe {
         // Data: the new recipes and advancements load.
         var recipes = s.getRecipeManager();
         for (String r : new String[]{"storm_trident", "hard_suit_deep", "kraken_torpedoes", "oxygen_cartridge", "helium_cartridge", "hard_suit"}) {
-            var rec = recipes.byKey(new ResourceLocation(FtsDeepWaters.ID, r));
-            log("recipe {}: {}", r, rec.map(x -> x.getResultItem(level.registryAccess()).toString() + " " + x.getResultItem(level.registryAccess()).getTag()).orElse("MISSING"));
+            var rec = recipes.byKey(ResourceLocation.fromNamespaceAndPath(FtsDeepWaters.ID, r));
+            log("recipe {}: {}", r, rec.map(x -> x.value().getResultItem(level.registryAccess()).toString() + " " + x.value().getResultItem(level.registryAccess()).getComponentsPatch()).orElse("MISSING"));
         }
         for (String a : new String[]{"diving/root", "diving/hadal", "diving/shelf_edge", "bosses/root", "bosses/kraken", "bosses/all"}) {
-            var adv = s.getAdvancements().getAdvancement(new ResourceLocation(FtsDeepWaters.ID, a));
-            log("advancement {}: {}", a, adv == null ? "MISSING" : "ok, parent " + (adv.getParent() == null ? "-" : adv.getParent().getId()));
+            var adv = s.getAdvancements().get(ResourceLocation.fromNamespaceAndPath(FtsDeepWaters.ID, a));
+            log("advancement {}: {}", a, adv == null ? "MISSING" : "ok, parent " + adv.value().parent().map(Object::toString).orElse("-"));
         }
         ItemStack book = com.jeladastudios.ftsdeepwaters.progress.Progress.handbook();
-        log("handbook: {} pages", book.getTag().getList("pages", 8).size());
+        log("handbook: {} pages", book.get(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT).pages().size());
         ItemStack deep = new ItemStack(ModItems.HARD_SUIT.get());
-        deep.getOrCreateTag().putBoolean("Deep", true);
+        com.jeladastudios.ftsdeepwaters.item.ItemData.edit(deep, t -> t.putBoolean("Deep", true));
         log("hard suit rating {} / upgraded {}", com.jeladastudios.ftsdeepwaters.item.HardSuitItem.rating(new ItemStack(ModItems.HARD_SUIT.get())),
                 com.jeladastudios.ftsdeepwaters.item.HardSuitItem.rating(deep));
 
         // Boss parts: a blow to the tail reaches the megalodon.
         BossCreature meg = (BossCreature) ModEntities.BY_ID.get("megalodon").get().create(level);
         meg.moveTo(0.5, 150, 40.5, 0, 0);
-        meg.finalizeSpawn(level, level.getCurrentDifficultyAt(meg.blockPosition()), MobSpawnType.COMMAND, null, null);
+        meg.finalizeSpawn(level, level.getCurrentDifficultyAt(meg.blockPosition()), MobSpawnType.COMMAND, null);
         level.addFreshEntity(meg);
         meg.tick();
         var parts = meg.getParts();
@@ -89,7 +88,7 @@ final class ReviewProbe {
             var found = level.getEntities(crew, new net.minecraft.world.phys.AABB(parts[parts.length - 1].blockPosition()).inflate(1));
             log("entities found at the tail: {}", found.stream().map(e -> e.getClass().getSimpleName()).toList());
         }
-        MinecraftForge.EVENT_BUS.addListener(ReviewProbe::tick);
+        NeoForge.EVENT_BUS.addListener(ReviewProbe::tick);
     }
 
     private static CompressorBlockEntity compressor(ServerLevel level, BlockPos at, int presses, net.minecraft.world.item.Item cartridge) {
@@ -138,8 +137,7 @@ final class ReviewProbe {
         return s;
     }
 
-    private static void tick(TickEvent.ServerTickEvent e) {
-        if (e.phase != TickEvent.Phase.END) return;
+    private static void tick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post e) {
         ticks++;
         if (ticks == 200 || ticks == 1200) {
             for (var be : new CompressorBlockEntity[]{nitrox, trimix}) {
@@ -147,6 +145,7 @@ final class ReviewProbe {
                 log("t{} compressor {}: {} at {} bar, cartridges left {}", ticks, be.blend().label(), ScubaSetItem.gas(c).label(), String.format("%.0f", ScubaSetItem.bar(c)),
                         be.items.getItem(CompressorBlockEntity.CARTRIDGE).getCount());
             }
+            log("t{} idle sub: passengers {}, lamps {}, removed {}", ticks, idle.getPassengers().size(), idle.lamps(), idle.isRemoved());
             log("t{} docked sub {} FE, dock fuel {}; idle sub with lamps used {} FE in {} s", ticks, docked.energy(), dock.fuel.getItem(0).getCount(),
                     idleStart - idle.energy(), ticks / 20);
         }

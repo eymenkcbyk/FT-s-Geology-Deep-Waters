@@ -6,8 +6,8 @@ import com.jeladastudios.ftsgeology.worldgen.relief.ReliefGround;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.dimension.LevelStem;
-import net.minecraftforge.event.server.ServerAboutToStartEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 /**
  * The deep sea of a Deep Waters world: where FT's Geology's ground, which is modelled in metres, lands in blocks.

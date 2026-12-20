@@ -74,7 +74,7 @@ final class SeaSerpent implements BossBrain {
         BossBrain.line(b, charged > 0 ? ParticleTypes.ELECTRIC_SPARK : ParticleTypes.SPLASH, mouth, p.getEyePosition(), 0.4);
         BossBrain.line(b, ParticleTypes.BUBBLE_POP, mouth, p.getEyePosition(), 0.8);
         b.triggerAnim("action", "attack");
-        b.playSound(SoundEvents.TRIDENT_RIPTIDE_3, 3.0F, 0.6F);
+        b.playSound(SoundEvents.TRIDENT_RIPTIDE_3.value(), 3.0F, 0.6F);
         b.strike(p, (float) b.data().damage * 0.6F * (charged > 0 ? 1.5F : 1.0F));
         if (p.getVehicle() != null && !BossBrain.sealedIn(p) && b.getRandom().nextInt(3) == 0) p.stopRiding();
         BossBrain.pull(p, mouth, -0.8);

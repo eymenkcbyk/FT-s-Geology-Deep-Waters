@@ -16,10 +16,8 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
-import net.minecraftforge.client.gui.overlay.ForgeGui;
-import net.minecraftforge.client.settings.KeyConflictContext;
-import net.minecraftforge.event.TickEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import org.lwjgl.glfw.GLFW;
 
 /** The pilot's keys and instruments, and the fitting-out screen. */
@@ -51,22 +49,21 @@ public final class VehicleClient {
     }
 
     /** Aboard a submarine or the bell, in third person, the mouse wheel moves the camera in and out instead of the hotbar. */
-    public static void scroll(net.minecraftforge.client.event.InputEvent.MouseScrollingEvent event) {
+    public static void scroll(net.neoforged.neoforge.client.event.InputEvent.MouseScrollingEvent event) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer p = mc.player;
         if (p == null || mc.screen != null || mc.options.getCameraType().isFirstPerson()) return;
         if (!(p.getVehicle() instanceof Submarine) && !(p.getVehicle() instanceof DivingBell)) return;
-        zoom = Math.max(-6.0, Math.min(24.0, zoom - event.getScrollDelta() * 1.5));
+        zoom = Math.max(-6.0, Math.min(24.0, zoom - event.getScrollDeltaY() * 1.5));
         event.setCanceled(true);
     }
 
     /** Whoever sits in a submarine is inside its hull: not drawn sitting on top of it. */
-    public static void hideCrew(net.minecraftforge.client.event.RenderLivingEvent.Pre<?, ?> event) {
+    public static void hideCrew(net.neoforged.neoforge.client.event.RenderLivingEvent.Pre<?, ?> event) {
         if (event.getEntity().getVehicle() instanceof Submarine) event.setCanceled(true);
     }
 
-    public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
+    public static void onClientTick(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
         LocalPlayer p = Minecraft.getInstance().player;
         if (p == null) return;
         boolean jump = p.input != null && p.input.jumping;
@@ -90,16 +87,16 @@ public final class VehicleClient {
     private static int bossBottom, bossBottomNow;
 
     /** Where the boss bars end: the vehicle panels sit under them rather than over them. */
-    public static void bossBar(net.minecraftforge.client.event.CustomizeGuiOverlayEvent.BossEventProgress event) {
+    public static void bossBar(net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent.BossEventProgress event) {
         bossBottomNow = Math.max(bossBottomNow, event.getY() + event.getIncrement());
     }
 
-    public static void frameDone(net.minecraftforge.client.event.RenderGuiEvent.Post event) {
+    public static void frameDone(net.neoforged.neoforge.client.event.RenderGuiEvent.Post event) {
         bossBottom = bossBottomNow;
         bossBottomNow = 0;
     }
 
-    public static void hud(ForgeGui gui, GuiGraphics g, float partialTick, int width, int height) {
+    public static void hud(Object gui, GuiGraphics g, float partialTick, int width, int height) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.options.hideGui || mc.player == null) return;
         if (mc.player.getVehicle() instanceof DivingBell bell) {
@@ -175,7 +172,6 @@ public final class VehicleClient {
 
         @Override
         public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-            renderBackground(g);
             super.render(g, mouseX, mouseY, partialTick);
             renderTooltip(g, mouseX, mouseY);
         }

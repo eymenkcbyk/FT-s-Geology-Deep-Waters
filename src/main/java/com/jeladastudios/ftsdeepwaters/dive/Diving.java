@@ -15,8 +15,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 /**
  * A diver's body, once a second: the gas taken up and given off at the pressure around it, what the gas breathed does
@@ -26,8 +25,8 @@ public final class Diving {
     private Diving() {
     }
 
-    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player) || player.isSpectator()) return;
+    public static void onPlayerTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.isSpectator()) return;
         ItemStack scuba = player.getItemBySlot(EquipmentSlot.CHEST);
         boolean sheltered = sheltered(player);
         boolean underwater = player.isEyeInFluid(FluidTags.WATER) && !sheltered;

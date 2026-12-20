@@ -27,7 +27,7 @@ public final class Treasure extends Feature<NoneFeatureConfiguration> {
         BlockPos chest = new BlockPos(o.getX(), floor, o.getZ());
         level.setBlock(chest, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.WATERLOGGED, false)
                 .setValue(ChestBlock.FACING, net.minecraft.core.Direction.Plane.HORIZONTAL.getRandomDirection(r)), 2);
-        RandomizableContainerBlockEntity.setLootTable(level, r, chest, Ships.loot("treasure"));
+        net.minecraft.world.RandomizableContainer.setBlockEntityLootTable(level, r, chest, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, Ships.loot("treasure")));
         if (r.nextBoolean()) level.setBlock(chest.above().relative(net.minecraft.core.Direction.Plane.HORIZONTAL.getRandomDirection(r)), Blocks.RAW_GOLD_BLOCK.defaultBlockState(), 2);
         Wreck.finds(level, chest, 4, 4 + r.nextInt(4), Ships.loot("treasure_coins"), r);
         Finds.record("treasure", chest);

@@ -17,7 +17,7 @@ public final class Ships {
     }
 
     static ResourceLocation loot(String name) {
-        return new ResourceLocation(FtsDeepWaters.ID, "wreck/" + name);
+        return ResourceLocation.fromNamespaceAndPath(FtsDeepWaters.ID, "wreck/" + name);
     }
 
     /** Half the beam at a height and a station: narrow at the keel, fine at the bow, fuller at the stern. */

@@ -26,3 +26,4 @@ bin/
 
 # Release files too large for the repository: the trailer, the built jars to upload
 release/
+run-neo/

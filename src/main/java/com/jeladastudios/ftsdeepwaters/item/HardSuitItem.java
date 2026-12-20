@@ -1,14 +1,12 @@
 package com.jeladastudios.ftsdeepwaters.item;
 
-import com.google.common.collect.ImmutableMultimap;
-import com.google.common.collect.Multimap;
 import com.jeladastudios.ftsdeepwaters.dive.Pressure;
 import com.jeladastudios.ftsdeepwaters.registry.ModDamage;
 import java.util.List;
 import java.util.Locale;
-import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -19,7 +17,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.ForgeMod;
+import net.neoforged.neoforge.common.NeoForgeMod;
 
 /**
  * An atmospheric diving suit: a jointed shell that holds the surface's pressure inside, so the diver neither takes up
@@ -31,11 +29,9 @@ public final class HardSuitItem extends GearItem implements Cylinder {
     public static final double RATING = 300.0, DEEP_RATING = 700.0;
 
     public static double rating(ItemStack stack) {
-        return stack.hasTag() && stack.getTag().getBoolean("Deep") ? DEEP_RATING : RATING;
+        CompoundTag t = ItemData.get(stack);
+        return t != null && t.getBoolean("Deep") ? DEEP_RATING : RATING;
     }
-    private static final UUID SLOW = UUID.fromString("2a0f6c0e-1d43-4b33-8c11-6f2b9a3e5d71");
-    private static final UUID SWIM = UUID.fromString("9c1d4e7a-55b2-4e8b-a3f0-0b8f2d6c7e42");
-    private static final UUID ARMOR = UUID.fromString("e7b3a1c2-9d4f-4a6e-8b5c-1f2e3d4c5b6a");
 
     public HardSuitItem(Properties properties) {
         super(DiveGear.STEEL_CYLINDER, Type.CHESTPLATE, "hard_suit", properties);
@@ -52,8 +48,8 @@ public final class HardSuitItem extends GearItem implements Cylinder {
     }
 
     @Override
-    public void onArmorTick(ItemStack stack, Level level, Player player) {
-        if (!player.isInWater()) return;
+    public void inventoryTick(ItemStack stack, Level level, net.minecraft.world.entity.Entity entity, int slot, boolean selected) {
+        if (!(entity instanceof Player player) || player.getItemBySlot(EquipmentSlot.CHEST) != stack || !player.isInWater()) return;
         // Heavy: it settles to the floor unless the thrusters are used. The player moves on their own client.
         if (level.isClientSide) {
             boolean thrust = com.jeladastudios.ftsdeepwaters.vehicle.SubInput.ascend;
@@ -77,18 +73,22 @@ public final class HardSuitItem extends GearItem implements Cylinder {
     }
 
     @Override
-    public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot slot, ItemStack stack) {
-        if (slot != EquipmentSlot.CHEST) return super.getAttributeModifiers(slot, stack);
-        return ImmutableMultimap.<Attribute, AttributeModifier>builder()
-                .put(Attributes.ARMOR, new AttributeModifier(ARMOR, "Hard suit", 10, AttributeModifier.Operation.ADDITION))
-                .put(Attributes.MOVEMENT_SPEED, new AttributeModifier(SLOW, "Hard suit", -0.5, AttributeModifier.Operation.MULTIPLY_TOTAL))
-                .put(ForgeMod.SWIM_SPEED.get(), new AttributeModifier(SWIM, "Hard suit", -0.55, AttributeModifier.Operation.MULTIPLY_TOTAL))
+    public net.minecraft.world.item.component.ItemAttributeModifiers getDefaultAttributeModifiers(ItemStack stack) {
+        var chest = net.minecraft.world.entity.EquipmentSlotGroup.CHEST;
+        return net.minecraft.world.item.component.ItemAttributeModifiers.builder()
+                .add(Attributes.ARMOR, new AttributeModifier(id("hard_suit_armor"), 10, AttributeModifier.Operation.ADD_VALUE), chest)
+                .add(Attributes.MOVEMENT_SPEED, new AttributeModifier(id("hard_suit_slow"), -0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), chest)
+                .add(NeoForgeMod.SWIM_SPEED, new AttributeModifier(id("hard_suit_swim"), -0.55, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), chest)
                 .build();
     }
 
+    private static net.minecraft.resources.ResourceLocation id(String name) {
+        return net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(com.jeladastudios.ftsdeepwaters.FtsDeepWaters.ID, name);
+    }
+
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
-        super.appendHoverText(stack, level, lines, flag);
+    public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, List<Component> lines, TooltipFlag flag) {
+        super.appendHoverText(stack, context, lines, flag);
         lines.add(Component.translatable("tooltip.fts_deepwaters.hard_suit", String.format(Locale.ROOT, "%.0f", ScubaSetItem.bar(stack)), (int) rating(stack))
                 .withStyle(ChatFormatting.AQUA));
     }

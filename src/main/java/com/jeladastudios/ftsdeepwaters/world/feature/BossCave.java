@@ -248,7 +248,7 @@ public final class BossCave extends Feature<NoneFeatureConfiguration> {
             if (!Wreck.inRegion(o, at.getX() - o.getX(), at.getZ() - o.getZ())) continue;
             level.setBlock(at.below(), Blocks.SMOOTH_STONE.defaultBlockState(), 2);
             level.setBlock(at, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.WATERLOGGED, true), 2);
-            RandomizableContainerBlockEntity.setLootTable(level, r, at, new ResourceLocation(FtsDeepWaters.ID, "structure/cave_hoard"));
+            net.minecraft.world.RandomizableContainer.setBlockEntityLootTable(level, r, at, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(FtsDeepWaters.ID, "structure/cave_hoard")));
         }
         for (int k = 0; k < 6; k++) {
             BlockPos at = BlockPos.containing(dome.x + r.nextInt(7) - 3, waterLine - 1, dome.z + r.nextInt(7) - 3);

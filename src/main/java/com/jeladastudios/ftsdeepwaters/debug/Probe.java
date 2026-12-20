@@ -15,15 +15,14 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.event.server.ServerStartedEvent;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 
 /**
  * A check of the deep world from a headless server, run when the environment has DEEPWATERS_PROBE set: it looks for
  * the deepest sea within reach, generates it and a piece of land, writes what stands in their columns and stops.
  */
 public final class Probe {
-    private static final TagKey<Block> ORES = BlockTags.create(new ResourceLocation("forge", "ores"));
+    private static final TagKey<Block> ORES = BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores"));
 
     private static final int[] BANDS = {-4300, -4600, -5000, -5500, -6000, -6500};
 
@@ -31,7 +30,7 @@ public final class Probe {
     }
 
     public static void register() {
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(Probe::onServerStarted);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Probe::onServerStarted);
     }
 
     public static void onServerStarted(ServerStartedEvent event) {
@@ -90,6 +89,10 @@ public final class Probe {
         }
         if (System.getenv("DEEPWATERS_PROBE_ONLY_DIVE") != null) {
             DiveProbe.run(level);
+            return;
+        }
+        if (System.getenv("DEEPWATERS_PROBE_UNDERGROUND") != null) {
+            UndergroundProbe.run(level);
             return;
         }
         String spot = System.getenv("DEEPWATERS_PROBE_SPOT");
@@ -202,7 +205,7 @@ public final class Probe {
                     BlockState s = level.getBlockState(at.set(bx, y, bz));
                     if (s.is(ORES)) {
                         ores.merge(Math.floorDiv(y, 32) * 32, 1, Integer::sum);
-                        kinds.merge(ForgeRegistries.BLOCKS.getKey(s.getBlock()).toString(), 1, Integer::sum);
+                        kinds.merge(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString(), 1, Integer::sum);
                         lowestOre = Math.min(lowestOre, y);
                     }
                     if (s.isAir() && y < -64) air++;
@@ -219,7 +222,7 @@ public final class Probe {
             for (int bz = (cz - 1) << 4; bz < (cz + 2) << 4; bz++) {
                 int y = 62;
                 while (y > level.getMinBuildHeight() && (level.getBlockState(at.set(bx, y, bz)).isAir() || !level.getBlockState(at).getFluidState().isEmpty())) y--;
-                tops.merge(ForgeRegistries.BLOCKS.getKey(level.getBlockState(at.set(bx, y, bz)).getBlock()).getPath(), 1, Integer::sum);
+                tops.merge(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(at.set(bx, y, bz)).getBlock()).getPath(), 1, Integer::sum);
                 fmin = Math.min(fmin, y);
                 fmax = Math.max(fmax, y);
                 sum += y;
@@ -272,9 +275,9 @@ public final class Probe {
                 if (Math.abs(y - planned) > worst) { worst = Math.abs(y - planned); wx = bx; wz = bz; }
                 int ny = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, bx + 1, bz) - 1;
                 if (Math.abs(ny - y) > 12) jumps++;
-                top.merge(String.valueOf(net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(level.getBlockState(at.set(bx, y, bz)).getBlock())), 1, Integer::sum);
+                top.merge(String.valueOf(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(at.set(bx, y, bz)).getBlock())), 1, Integer::sum);
                 for (int d = 1; d <= 40; d++) {
-                    under.merge(d / 10 * 10 + ":" + net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(level.getBlockState(at.set(bx, y - d, bz)).getBlock()), 1, Integer::sum);
+                    under.merge(d / 10 * 10 + ":" + net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(at.set(bx, y - d, bz)).getBlock()), 1, Integer::sum);
                 }
             }
         }
@@ -296,7 +299,7 @@ public final class Probe {
             String last = null;
             int run = 0, from = 70;
             for (int y = 70; y >= -200; y--) {
-                String b = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(level.getBlockState(at.set(c[0], y, c[1])).getBlock()).getPath();
+                String b = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(at.set(c[0], y, c[1])).getBlock()).getPath();
                 if (!b.equals(last)) {
                     if (last != null) t.append(last).append(' ').append(from).append("..").append(y + 1).append(", ");
                     last = b;
@@ -333,7 +336,7 @@ public final class Probe {
                         if (st.isAir()) k = "air";
                         else if (fl.is(net.minecraft.tags.FluidTags.WATER) && !fl.isSource()) k = "flowing";
                         if (k != null) {
-                            holes.merge(k + " y" + (y / 8 * 8) + " " + net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(level.getBlockState(at.set(bx, y + 1, bz)).getBlock()).getPath(), 1, Integer::sum);
+                            holes.merge(k + " y" + (y / 8 * 8) + " " + net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(at.set(bx, y + 1, bz)).getBlock()).getPath(), 1, Integer::sum);
                             any = true;
                         }
                     }
@@ -356,7 +359,7 @@ public final class Probe {
                         }
                         if (!wet) continue;
                         leaking++;
-                        String what = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(st.getBlock()).getPath();
+                        String what = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath();
                         leaks.merge(what + " y" + Math.floorDiv(y, 20) * 20, 1, Integer::sum);
                         if (leaking <= 8) log("  LEAK at {},{},{} {}", bx, y, bz, what);
                     }
@@ -368,7 +371,7 @@ public final class Probe {
         }
         StringBuilder col = new StringBuilder();
         int y0 = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, x, z) - 1;
-        for (int d = 0; d < 60; d++) col.append(net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(level.getBlockState(at.set(x, y0 - d, z)).getBlock()).getPath()).append(d % 6 == 5 ? "\n    " : " ");
+        for (int d = 0; d < 60; d++) col.append(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(at.set(x, y0 - d, z)).getBlock()).getPath()).append(d % 6 == 5 ? "\n    " : " ");
         log("  column at floor Y {} ({} m):\n    {}", y0, (int) DeepWorld.metres(y0), col);
     }
 
@@ -440,7 +443,7 @@ public final class Probe {
         // /locate: the nearest of each new structure from the world's middle, as the command finds it.
         for (String id : new String[]{"lighthouse", "guarded_cave"}) {
             var reg = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
-            var holder = reg.getHolder(net.minecraft.resources.ResourceKey.create(Registries.STRUCTURE, new net.minecraft.resources.ResourceLocation(FtsDeepWaters.ID, id)));
+            var holder = reg.getHolder(net.minecraft.resources.ResourceKey.create(Registries.STRUCTURE, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(FtsDeepWaters.ID, id)));
             if (holder.isEmpty()) {
                 log("  LOCATE {}: not registered", id);
                 continue;
@@ -466,13 +469,13 @@ public final class Probe {
             int[] spot = findTop(Integer.parseInt(t[1]), Integer.parseInt(t[2]));
             if (spot == null) continue;
             for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) level.getChunk((spot[0] >> 4) + i, (spot[1] >> 4) + j);
-            var cf = level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE).get(new net.minecraft.resources.ResourceLocation(FtsDeepWaters.ID, t[0]));
+            var cf = level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE).get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(FtsDeepWaters.ID, t[0]));
             BlockPos at = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, new BlockPos(spot[0], 0, spot[1]));
             boolean ok = cf != null && cf.place(level, level.getChunkSource().getGenerator(), level.getRandom(), at);
             log("  PLACE {} at {}: {}", t[0], at.toShortString(), ok);
         }
         // Each guarded cave's keystone: there, set to its guardian, and able to wake it in the water before the mouth.
-        var fake = net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(level);
+        var fake = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
         com.jeladastudios.ftsdeepwaters.world.feature.Finds.PLACED.forEach((what, list) -> {
             if (!what.startsWith("boss_cave_")) return;
             for (BlockPos mouth : list) {
@@ -547,7 +550,7 @@ public final class Probe {
             for (int z = at.getZ() - 40; z <= at.getZ() + 40; z++) {
                 for (int y = 60; y > level.getMinBuildHeight(); y--) {
                     BlockState s = level.getBlockState(p.set(x, y, z));
-                    if (ForgeRegistries.BLOCKS.getKey(s.getBlock()).getPath().contains("prismarine")) {
+                    if (net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath().contains("prismarine")) {
                         blocks++;
                         lowest = Math.min(lowest, y);
                     } else if (y < 39 && !s.isAir() && s.getFluidState().isEmpty()) {
@@ -566,7 +569,7 @@ public final class Probe {
         String run = null;
         int from = 0;
         for (int y = 70; y >= level.getMinBuildHeight(); y--) {
-            String id = ForgeRegistries.BLOCKS.getKey(level.getBlockState(at.set(x, y, z)).getBlock()).getPath();
+            String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(at.set(x, y, z)).getBlock()).getPath();
             if (!id.equals(run)) {
                 if (run != null) out.append(run).append(' ').append(from).append("..").append(y + 1).append(" | ");
                 run = id;

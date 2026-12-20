@@ -43,7 +43,7 @@ public final class SubmarineItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext context, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatable(getDescriptionId() + ".desc").withStyle(ChatFormatting.GRAY));
         lines.add(Component.translatable("tooltip.fts_deepwaters.sub", kind.seats, kind.baseDepth, kind.maxDepth).withStyle(ChatFormatting.AQUA));
     }

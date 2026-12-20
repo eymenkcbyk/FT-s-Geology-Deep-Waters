@@ -32,7 +32,7 @@ public final class ScavengeGoal extends Goal {
     }
 
     private static boolean edible(ItemEntity i) {
-        return i.getItem().isEdible() || i.getItem().is(ItemTags.FISHES);
+        return i.getItem().has(net.minecraft.core.component.DataComponents.FOOD) || i.getItem().is(ItemTags.FISHES);
     }
 
     @Override

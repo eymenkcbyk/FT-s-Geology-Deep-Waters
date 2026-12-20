@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 /** The Create World screen opens on Deep Waters where Geology would open it on its relief world. */
 @Mixin(targets = "com.jeladastudios.ftsgeology.client.ReliefByDefault", remap = false)
 public abstract class DeepByDefaultClientMixin {
-    private static final ResourceKey<WorldPreset> DEEP = ResourceKey.create(Registries.WORLD_PRESET, new ResourceLocation("fts_deepwaters", "deep_waters"));
+    private static final ResourceKey<WorldPreset> DEEP = ResourceKey.create(Registries.WORLD_PRESET, ResourceLocation.fromNamespaceAndPath("fts_deepwaters", "deep_waters"));
 
     @Redirect(method = "apply", at = @At(value = "FIELD", target = "Lcom/jeladastudios/ftsgeology/client/ReliefByDefault;RELIEF:Lnet/minecraft/resources/ResourceKey;"))
     private static ResourceKey<WorldPreset> fts_deepwaters$deep() {
@@ -22,6 +22,6 @@ public abstract class DeepByDefaultClientMixin {
         } catch (IllegalStateException notLoaded) {
             deep = true;
         }
-        return deep ? DEEP : ResourceKey.create(Registries.WORLD_PRESET, new ResourceLocation("fts_geology", "geology_relief"));
+        return deep ? DEEP : ResourceKey.create(Registries.WORLD_PRESET, ResourceLocation.fromNamespaceAndPath("fts_geology", "geology_relief"));
     }
 }

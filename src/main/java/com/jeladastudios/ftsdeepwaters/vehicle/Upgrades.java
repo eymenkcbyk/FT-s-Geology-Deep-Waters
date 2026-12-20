@@ -2,7 +2,6 @@ package com.jeladastudios.ftsdeepwaters.vehicle;
 
 import java.util.Map;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * What each part does in a submarine's slots. Immersive Aircraft's parts fit where they make sense when that mod is
@@ -33,7 +32,7 @@ public final class Upgrades {
     }
 
     private static String id(ItemStack s) {
-        return String.valueOf(ForgeRegistries.ITEMS.getKey(s.getItem()));
+        return String.valueOf(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()));
     }
 
     public static boolean fits(Slot slot, ItemStack s) {

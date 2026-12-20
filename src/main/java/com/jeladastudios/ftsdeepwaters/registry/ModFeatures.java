@@ -7,11 +7,10 @@ import com.jeladastudios.ftsdeepwaters.world.feature.Ships;
 import com.jeladastudios.ftsdeepwaters.world.feature.Treasure;
 import com.jeladastudios.ftsdeepwaters.world.feature.WhaleFall;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModFeatures {
-    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(ForgeRegistries.FEATURES, FtsDeepWaters.ID);
+    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(net.minecraft.core.registries.Registries.FEATURE, FtsDeepWaters.ID);
 
     static {
         FEATURES.register("galley_wreck", Ships.Galley::new);

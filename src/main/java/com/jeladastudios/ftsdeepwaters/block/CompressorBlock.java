@@ -32,6 +32,13 @@ public final class CompressorBlock extends BaseEntityBlock {
     public static final BooleanProperty RUNNING = BooleanProperty.create("running");
     private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 13, 15);
 
+    public static final com.mojang.serialization.MapCodec<CompressorBlock> CODEC = simpleCodec(CompressorBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec() {
+        return CODEC;
+    }
+
     public CompressorBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(RUNNING, false));
@@ -58,10 +65,11 @@ public final class CompressorBlock extends BaseEntityBlock {
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        net.minecraft.world.InteractionHand hand = net.minecraft.world.InteractionHand.MAIN_HAND;
         if (!(level.getBlockEntity(pos) instanceof CompressorBlockEntity be)) return InteractionResult.PASS;
         if (level.isClientSide) return InteractionResult.SUCCESS;
-        if (player instanceof net.minecraft.server.level.ServerPlayer sp) net.minecraftforge.network.NetworkHooks.openScreen(sp, be, pos);
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) sp.openMenu(be, pos);
         return InteractionResult.CONSUME;
     }
 
