@@ -9,7 +9,7 @@ continental shelf the floor falls away: down the slope, across abyssal plains ne
 6,000 m. Getting there takes what real diving takes: the right gas, the right gear, a careful ascent, and a hull that
 can stand the pressure.
 
-**Minecraft 1.20.1 · Forge 47 · requires FT's Geology 0.11.4–0.12 and GeckoLib**
+**Minecraft 1.20.1 (Forge) and 1.21.1 (NeoForge) · requires FT's Geology and GeckoLib**
 
 ---
 
@@ -73,6 +73,8 @@ Each has its own home, its own way of fighting, and its own trophy to take home.
 - **Lighthouses** on offshore skerries, their lamps lit at night
 - **Guarded caves**, their mouths ringed in glowing stone: come close and the guardian wakes; beat it and the hoard at
   the end of the tunnel is yours
+- Strongholds, mineshafts, ancient cities and trial chambers under the sea are set in the rock below the floor, never
+  left hanging in the water
 
 `/locate structure fts_deepwaters:lighthouse` · `/locate structure fts_deepwaters:guarded_cave`
 
@@ -87,8 +89,9 @@ bottom of a trench. A full guide is on the wiki: https://eymenkcbyk.github.io/FT
 
 | | |
 |---|---|
-| **Required** | Minecraft Forge 47 (1.20.1), FT's Geology 0.11.4–0.12, GeckoLib 4.8+ |
-| **Shaders** | Works with Oculus and shader packs; the deep stays dark under a shader too |
+| **Minecraft 1.20.1** | Forge 47, FT's Geology 0.11.4–0.12, GeckoLib 4.8+ |
+| **Minecraft 1.21.1** | NeoForge 21.1, FT's Geology 0.12.0-beta.2 or newer 0.12, GeckoLib 4.9+ |
+| **Shaders** | On 1.20.1, works with Oculus and shader packs; the deep stays dark under a shader too |
 | **Flowing Fluids** | Supported: the deep world's oceans stay infinite |
 | **Immersive Aircraft, Small Ships** | Their parts fit the submarines, and the diving bell hangs from a ship |
 | **Servers** | Needed on both the server and every client |

@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
+
+A version for Minecraft 1.21.1 (NeoForge) is out alongside this one, with the same content.
 
 - Underground structures stay underground: strongholds (with their end portal), mineshafts and ancient cities no
   longer hang in the open water over the deep sea. They are set in the rock under the sea floor, with rock around them
